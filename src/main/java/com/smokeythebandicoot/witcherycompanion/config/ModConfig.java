@@ -1387,6 +1387,12 @@ public class ModConfig {
             @Config.Name("Vampire Mob - Fix AI")
             public static boolean vampireMob_fixAI = true;
 
+            @Config.Comment("If true, Vampire mobs spawn the red particles of drinking blood (the same ones that spawn when a " +
+                    "player drinks the blood of a villager) every time they hit a villager. Witchery only spawns them when " +
+                    "the blood drain succeeds, which happens on one hit out of ten")
+            @Config.Name("Vampire Mob - Tweak Blood Drink Particles")
+            public static boolean vampireMob_tweakBloodDrinkParticles = true;
+
             @Config.Comment("Fixes a multitude of bugs related to the AI of Winged Monkey: Sitting behavior, Crash when " +
                     "interacted with some items, not carrying entities and players, not defending owners")
             @Config.Name("Winged Monkey - Fix AI")
