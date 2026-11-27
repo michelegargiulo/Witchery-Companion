@@ -1,12 +1,10 @@
 package com.smokeythebandicoot.witcherycompanion.config;
 
 import com.smokeythebandicoot.witcherycompanion.WitcheryCompanion;
-import com.smokeythebandicoot.witcherycompanion.integrations.patchouli.PatchouliApiIntegration;
 import com.smokeythebandicoot.witcherycompanion.utils.Mods;
 import net.minecraftforge.common.config.Config;
 import net.minecraftforge.common.config.ConfigManager;
 import net.minecraftforge.fml.client.event.ConfigChangedEvent;
-import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
@@ -818,7 +816,6 @@ public class ModConfig {
                     "of the quests and without a Familiar. Meant for testing. The size goes from 0 to the maximum coven size, see " +
                     "'Coven Witch - Tweak Max Coven Size'")
             @Config.Name("Creative Medallion - Tweak Coven Size Tab")
-            @Config.RequiresMcRestart
             public static boolean creativeMedallion_tweakCovenSizeTab = true;
 
             @Config.Comment("If true, Spectral Stones won't dupe the entity they contain")
@@ -1726,10 +1723,6 @@ public class ModConfig {
         @Config.Name("Quark Integration - Configuration")
         public static QuarkIntegration quarkIntegrationConfig;
 
-        @Config.Comment("Configuration related to Patchouli integration")
-        @Config.Name("Patchouli Integration - Configuration")
-        public static PatchouliIntegration patchouliIntegrationConfig;
-
         @Config.Comment("Configuration related to The One Probe integration")
         @Config.Name("TOP Integration - Configuration")
         public static TopIntegration TOPIntegrationConfig;
@@ -1938,268 +1931,6 @@ public class ModConfig {
 
         }
 
-        public static class PatchouliIntegration {
-
-            public static Flags flags;
-
-            public static class Flags {
-
-                @Config.Comment("If true, shows a page in the Altar section detailing the effects of the Infinity Egg (Creative Item)")
-                @Config.Name("Altar - Show Infinity Booster")
-                public static boolean altar_enableInfinity = false;
-
-                @Config.Comment("If true, shows a page describing the Bottle of Warm Blood. Non-craftable item")
-                @Config.Name("Artifacts - Enable Bottle of Warm Blood")
-                public static boolean artifacts_enableBottleWarmBlood = false;
-
-                @Config.Comment("If true, shows a page describing the Bottle of Lilith's Blood. Non-craftable item")
-                @Config.Name("Artifacts - Enable Lilith's Blood")
-                public static boolean artifacts_enableLilithsBlood = false;
-
-                @Config.Comment("If true, shows a page describing the workings of the Silver Vat")
-                @Config.Name("Artifacts - Enable Silver Vat")
-                public static boolean artifacts_enableSilverVat = false;
-
-                @Config.Comment("If true, shows more info for Bottling Skill and Expertise")
-                @Config.Name("Brewing - Expertise Extension")
-                public static boolean brewing_enableExpertiseExtension = false;
-
-                @Config.Comment("If true, shows ritual details in the Brew book")
-                @Config.Name("Brewing - Ritual Details Extension")
-                public static boolean brewing_enableRitualsExtension = false;
-
-                @Config.Comment("If true, shows which Capacity ingredients also remove ceiling, allowing for more powerful potions")
-                @Config.Name("Brewing - Reveal Remove Ceiling")
-                public static boolean brewing_revealRemoveCeiling = false; // Not a flag, used by CauldronCapacityProcessor
-
-                @Config.Comment("If true, shows how much power a Cauldron recipe requires")
-                @Config.Name("Brewing - Show Required Power")
-                public static boolean brewing_showRequiredPower = false;
-
-                @Config.Comment("If true, shows more information about Instant, Liquid and Gas dispersals, as Witchery does for Triggered dispersal")
-                @Config.Name("Brewing - Dispersal Details Extension")
-                public static boolean brewing_extendedDispersal = false;
-
-                @Config.Comment("If true, shows an additional page for Inferno Brew Effect detailing how to summon a Demon")
-                @Config.Name("Brew Effects - Inferno Details Extension")
-                public static boolean brewEffects_infernoExtendedDetails = false;
-
-                @Config.Comment("If true, the Blight effect will show in the Brew Effects List")
-                @Config.Name("Brew Effects - Show Blight")
-                public static boolean brewEffects_showBlight = false;
-
-                @Config.Comment("If true, the Floating effect will show in the Brew Effects List")
-                @Config.Name("Brew Effects - Show Floating")
-                public static boolean brewEffects_showFloating = false;
-
-                @Config.Comment("If true, the Healing effect will show in the Brew Effects List")
-                @Config.Name("Brew Effects - Show Healing")
-                public static boolean brewEffects_showHealing = false;
-
-                @Config.Comment("If true, the Lava Hold effect will show in the Brew Effects List")
-                @Config.Name("Brew Effects - Show Lava Hold")
-                public static boolean brewEffects_showLavaHold = false;
-
-                @Config.Comment("If true, the Decanting effect will show in the Brew Effects List")
-                @Config.Name("Brew Effects - Show Decanting")
-                public static boolean brewEffects_showDecanting = false;
-
-                @Config.Comment("If true, the Raise Land effect will show in the Brew Effects List")
-                @Config.Name("Brew Effects - Show Raise Land")
-                public static boolean brewEffects_showRaiseLand = false;
-
-                @Config.Comment("If true, the Repell Attacker effect will show in the Brew Effects List")
-                @Config.Name("Brew Effects - Show Repell Attacker")
-                public static boolean brewEffects_showRepellAttacker = false;
-
-                @Config.Comment("If true, the Weaken Vampires effect will show in the Brew Effects List")
-                @Config.Name("Brew Effects - Show Weaken Vampires")
-                public static boolean brewEffects_showWeakenVampires = false;
-
-                @Config.Comment("If true, shows an additional page for the Rite of Shifting Seasons listing the Foci")
-                @Config.Name("Circle Magic - Show Shifting Sesons Foci")
-                public static boolean circleMagic_showShiftingSeasonsFoci = false;
-
-                @Config.Comment("If true, adds a few more pages about how Brazier works")
-                @Config.Name("Conjuring - Enable Extended Intro")
-                public static boolean conjuring_enableExtendedIntro = false;
-
-                @Config.Comment("Some Brazier Summoning Recipes can summon an extra entity. Set this to true to show this info in the manual")
-                @Config.Name("Conjuring - Show Extra Entity")
-                public static boolean conjuring_showExtraEntity = false;
-
-                @Config.Comment("If true, adds a few pages explaining what blocks are ideal to be bound to spectral entities and their recipes")
-                @Config.Name("Fetish - Details Extension")
-                public static boolean conjuring_enableFetishExtension = false;
-
-                @Config.Comment("If true, adds some pages that vaguely explain the predictions that the Crystal Ball might foresee")
-                @Config.Name("Constructs - Show Crystal Ball Predictions")
-                public static boolean constructs_revealCrystalBallPredictions = false;
-
-                @Config.Comment("If true, adds a new entry that explains Fume Funnels and their role in upgrading the Witches' Oven")
-                @Config.Name("Fumes - Explain Funnels")
-                public static boolean fumes_enableFunnels = false;
-
-                @Config.Comment("If true, adds an entry to the Observations chapter, adding new lore to the Werewolf transformation in a similar way " +
-                        "to how Witchery does for Vampirism (in Observations of an Immortal). Content is original.")
-                @Config.Name("Observations - Add Observations of a Lycanthrope")
-                public static boolean observations_enableLycanthropyLore = false;
-
-                @Config.Comment("If true, adds an entry to the Lycanthropy section in Observations chapter, with an introduction on lycanthropy in general.")
-                @Config.Name("Observations - Add Lycanthropy Intro")
-                public static boolean observations_enableLycanthropyIntro = false;
-
-                @Config.Comment("If true, adds an entry to the Observations chapter, documenting the progression of becoming a werewolf. Each page will be " +
-                        "unlocked after reaching a higher level in lycanthropy.")
-                @Config.Name("Observations - Add Lycanthropy Progress")
-                public static boolean observations_enableLycanthropyProgress = false;
-
-                @Config.Comment("If true, adds an entry to the Vampirism section in Observations chapter, with an introduction on vampirism in general.")
-                @Config.Name("Observations - Add Vampirism Intro")
-                public static boolean observations_enableVampirismIntro = false;
-
-                @Config.Comment("If true, adds an entry to the Observations chapter, documenting the progression of becoming a vampire. Each page will be " +
-                        "unlocked after reaching a higher level in vampirism.")
-                @Config.Name("Observations - Add Vampirism Progress")
-                public static boolean observations_enableVampirismProgress = false;
-
-                @Config.Comment("If true, adds an entry to the Resources section, describing Silver Deposits.")
-                @Config.Name("Resources - Enable Silver Deposits")
-                public static boolean resources_enableSilverDeposits = false;
-
-                @Config.Comment("If true, adds a page regarding the Statue of The Goddess. Being considered an almost-creative item, some pack makers " +
-                        "might want to disable its recipe or hide it altogether. Keep this flag to false if it's the case.")
-                @Config.Name("Statues - Show Statue of The Goddess")
-                public static boolean statues_showGoddess = false;
-
-                @Config.Comment("If true, adds a page regarding the Statue of Broken Curses. Being considered an almost-creative item, some pack makers " +
-                        "might want to disable its recipe or hide it altogether. Keep this flag to false if it's the case.")
-                @Config.Name("Statues - Show Statue of Broken Curses")
-                public static boolean statues_showBrokenCurses = false;
-
-                @Config.Comment("If true, adds a page regarding the Statue of Occluded Summons. Being considered an almost-creative item, some pack makers " +
-                        "might want to disable its recipe or hide it altogether. Keep this flag to false if it's the case.")
-                @Config.Name("Statues - Show Statue of Broken Curses")
-                public static boolean statues_showOccludedSummons = false;
-
-                @Config.Comment("If true, shows more information about how to get into symbology and how it works in general")
-                @Config.Name("Symbology - Extended Intro")
-                public static boolean symbology_enableExtendedIntro = false;
-
-                @Config.Comment("If true, shows the drawn symbol inside the book pages")
-                @Config.Name("Symbology - Stroke Visualization")
-                public static boolean symbology_enableStrokeVisualization = false;
-
-                @Config.Comment("If true, shows a small text indicating that the spell is secret")
-                @Config.Name("Symbology - Show Secret")
-                public static boolean symbology_showSecret = false;
-
-                @Config.Comment("If true, shows a small text indicating that the spell requires knowledge")
-                @Config.Name("Symbology - Show Knowledge")
-                public static boolean symbology_showKnowledge = false;
-
-            }
-
-            @Config.RequiresWorldRestart
-            @Config.Comment("Defines the rules for which secret Witchery content is shown in the Patchouli book.\n" +
-                    "ALWAYS_SHOW -> Secret content is always shown in the book.\n" +
-                    "PROGRESS (default) -> Secret content is locked behind advancements. Players will discover the " +
-                    "secret by themselves, gaining the advancement and permanently revealing the knowledge in the book.\n" +
-                    "DISABLED -> Secret content is always hidden.")
-            @Config.Name("Patchouli Integration - Secret Policy")
-            public static EPatchouliSecretPolicy common_showSecretsPolicy = EPatchouliSecretPolicy.PROGRESS;
-
-            @Config.RequiresWorldRestart
-            @Config.Comment("Defines the stretegy used to hide secret elements.\n" +
-                    "OBFUSCATE (default) -> Text will be obfuscated (unreadable), Items will show question marks, etc. " +
-                    "Players will know that a secret is there, but pages will never be empty.\n" +
-                    "INVISIBLE -> Hidden itemelements will not show. If all elements of a page are secret (a recipe page " +
-                    "for a secret recipe, for example) the page will simply be white")
-            @Config.Name("Patchouli Integration - Obfuscation Strategy")
-            public static EPatchouliObfuscationStrategy common_obfuscationStrategy = EPatchouliObfuscationStrategy.OBFUSCATE;
-
-            @Config.RequiresMcRestart
-            @Config.Comment("[WIP] If true, WitcheryCompanion will replace the Witchery mechanic of crafting Torn Pages with " +
-                    "the Observations of an Immortal book with its own, including it in the Patchouli Guide. Torn Page " +
-                    "will be replaced with a new, transparent-to-players item (and compatible with old worlds) that can " +
-                    "be right-clicked to add a new page to the Observations section of the Patchouli guide. Can still be " +
-                    "combined with Witchery Observations book. If false, this section will be hidden altogether and old " +
-                    "mechanic will still work.")
-            @Config.Name("Patchouli Integration - Revamp Vampire Book")
-            public static boolean common_replaceImmortalsBook = false;
-
-            @Config.Comment("If true, Torn Pages will only have a chance of unlocking new knowledge, as it may contain " +
-                    "duplicate pages. Pages will always be unlocked sequentially, but later pages will be increasingly harder " +
-                    "to unlock")
-            @Config.Name("Patchouli Integration - Harder Immortal Pages")
-            public static boolean common_harderImmortalPages = false;
-
-            public enum EPatchouliSecretPolicy {
-                ALWAYS_SHOW,
-                PROGRESS,
-                DISABLED
-            }
-
-            public enum EPatchouliObfuscationStrategy {
-                OBFUSCATE,
-                INVISIBLE
-            }
-
-            public static void reloadPatchouliFlags() {
-                // This method maps each flag's ID to the corresponding config value
-                // PatchouliApiIntegration is responsible for:
-                // - prefixing the flag ids with the namespace
-                // - checking if Patchouli is loaded before making calls to the API
-                // - reloading book contents once only, after all flags are set
-                HashMap<String, Boolean> flags = new HashMap<>();
-
-                // Companion Flags
-                flags.put("altar/show_infinity", Flags.altar_enableInfinity);
-                flags.put("artifacts/devices/enable_silver_vat", Flags.artifacts_enableSilverVat);
-                flags.put("artifacts/misc/enable_bottle_warm_blood", Flags.artifacts_enableBottleWarmBlood);
-                flags.put("artifacts/misc/enable_bottle_lilith_blood", Flags.artifacts_enableLilithsBlood);
-                flags.put("brewing/expertise", Flags.brewing_enableExpertiseExtension);
-                flags.put("brewing/extended_dispersal", Flags.brewing_extendedDispersal);
-                flags.put("brewing/rituals", Flags.brewing_enableRitualsExtension);
-                flags.put("brewing/show_ceiling", Flags.brewing_revealRemoveCeiling);
-                flags.put("brewing/show_power", Flags.brewing_showRequiredPower);
-                flags.put("brew_effects/inferno_details", Flags.brewEffects_infernoExtendedDetails);
-                flags.put("brew_effects/show_blight", Flags.brewEffects_showBlight);
-                flags.put("brew_effects/show_floating", Flags.brewEffects_showFloating);
-                flags.put("brew_effects/show_healing", Flags.brewEffects_showHealing);
-                flags.put("brew_effects/show_lavahold", Flags.brewEffects_showLavaHold);
-                flags.put("brew_effects/show_decanting", Flags.brewEffects_showDecanting);
-                flags.put("brew_effects/show_raiseland", Flags.brewEffects_showRaiseLand);
-                flags.put("brew_effects/show_repellattacker", Flags.brewEffects_showRepellAttacker);
-                flags.put("brew_effects/show_weakenvampires", Flags.brewEffects_showWeakenVampires);
-                flags.put("circle_magic/shifting_seasons_foci", Flags.circleMagic_showShiftingSeasonsFoci);
-                flags.put("conjuring/show_extra", Flags.conjuring_showExtraEntity);
-                flags.put("conjuring/extended_intro", Flags.conjuring_enableExtendedIntro);
-                flags.put("conjuring/extended_fetish", Flags.conjuring_enableFetishExtension);
-                flags.put("crystal_ball/reveal_predictions", Flags.constructs_revealCrystalBallPredictions);
-                flags.put("fumes/funnels", Flags.fumes_enableFunnels);
-                flags.put("observations/add_werewolf", Flags.observations_enableLycanthropyLore);
-                flags.put("observations/show_lycanthropy_intro", Flags.observations_enableLycanthropyIntro);
-                flags.put("observations/show_lycanthropy_progress", Flags.observations_enableLycanthropyProgress);
-                flags.put("observations/revamp_book", PatchouliIntegration.common_replaceImmortalsBook);
-                flags.put("observations/show_vampirism_intro", Flags.observations_enableVampirismIntro);
-                flags.put("observations/show_vampirism_progress", Flags.observations_enableVampirismProgress);
-                flags.put("resources/enable_silver_deposits", Flags.resources_enableSilverDeposits);
-                flags.put("statues/show_goddess", Flags.statues_showGoddess);
-                flags.put("statues/show_broken_curses", Flags.statues_showBrokenCurses);
-                flags.put("statues/show_occluded_summons", Flags.statues_showOccludedSummons);
-                flags.put("symbology/extended_intro", Flags.symbology_enableExtendedIntro);
-                flags.put("symbology/stroke_visualization", Flags.symbology_enableStrokeVisualization);
-                flags.put("symbology/show_secret", Flags.symbology_showSecret);
-                flags.put("symbology/show_knowledge", Flags.symbology_showKnowledge);
-
-                PatchouliApiIntegration.updateFlags(flags);
-                PatchouliApiIntegration.reloadBook();
-
-            }
-
-        }
-
     }
 
     @Mod.EventBusSubscriber(modid = WitcheryCompanion.MODID)
@@ -2214,13 +1945,7 @@ public class ModConfig {
         }
 
         public static void reloadConfig() {
-            // Flags are always reloaded, but Book Contents won't be triggered
-            // Content is reloaded only when PatchouliAPIIntegration 'readyToReload'
-            // is true, which is set as such only on PlayerJoinedWorldEvent
-            if (Loader.isModLoaded(Mods.PATCHOULI)) {
-                IntegrationConfigurations.PatchouliIntegration.reloadPatchouliFlags();
-            }
-
+            // Nothing to refresh at the moment
         }
 
     }

@@ -138,9 +138,6 @@ dependencies {
     // Morph
     compileOnly rfg.deobf('curse.maven:morph-229080:2995522')
 
-    // Patchouli
-    compileOnly rfg.deobf('curse.maven:patchouli-306770:3162874')
-
     // Thaumcraft
     compileOnly rfg.deobf('curse.maven:thaumcraft-223628:2629023')
 
@@ -275,9 +272,6 @@ idea {
                 "4. Run Obfuscated Server"(Gradle) {
                     taskNames = ["runObfServer"]
                 }
-                "5. Copy Patchouli Books"(Gradle) {
-                    taskNames = ["copyPatchouliBooks"]
-                }
             }
             compiler.javac {
                 afterEvaluate {
@@ -336,24 +330,6 @@ tasks.withType(JavaCompile).configureEach {
 tasks.register('cleanroomAfterSync') {
     group 'cleanroom helpers'
     dependsOn 'injectTags', 'generateMixinJson'
-}
-
-tasks.register('copyPatchouliBooksToResources') {
-    group 'build'
-    // Copy Patchouli Book contents from in-game reloadable /run folder to /resources folder
-    copy {
-        from("run/patchouli_books")
-        into("src/main/resources/assets/" + propertyString('mod_id') + "/patchouli_books")
-    }
-}
-
-tasks.register('copyPatchouliBooksToRunFolder') {
-    group 'build'
-    // Copy Patchouli Book contents from in-game reloadable /run folder to /resources folder
-    copy {
-        into("run/patchouli_books")
-        from("src/main/resources/assets/" + propertyString('mod_id') + "/patchouli_books")
-    }
 }
 
 if (propertyBool('use_modern_java_syntax')) {

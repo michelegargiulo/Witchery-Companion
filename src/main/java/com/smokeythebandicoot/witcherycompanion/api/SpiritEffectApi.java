@@ -1,10 +1,9 @@
 package com.smokeythebandicoot.witcherycompanion.api;
 
+import net.minecraftforge.common.MinecraftForge;
+import com.smokeythebandicoot.witcherycompanion.api.content.WitcheryContentReloadEvent;
 import com.smokeythebandicoot.witcherycompanion.api.accessors.spiriteffect.ISpiritEffectRecipeAccessor;
-import com.smokeythebandicoot.witcherycompanion.integrations.patchouli.PatchouliApiIntegration;
-import com.smokeythebandicoot.witcherycompanion.utils.Mods;
 import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.fml.common.Loader;
 import net.msrandom.witchery.infusion.spirit.SpiritEffectRecipe;
 
 import java.util.HashMap;
@@ -25,9 +24,7 @@ public class SpiritEffectApi {
                 spiritEffectRecipeMap.put(id, effectRecipe);
             }
         }
-        if (Loader.isModLoaded(Mods.PATCHOULI)) {
-            PatchouliApiIntegration.spiritEffectReloader.reloadFlags();
-        }
+        MinecraftForge.EVENT_BUS.post(new WitcheryContentReloadEvent(WitcheryContentReloadEvent.EContentType.SPIRIT_EFFECTS));
     }
 
     /** Returns a SpiritEffectRecipe from ID **/

@@ -11,7 +11,6 @@ public class Mods {
     public static final String JEI = "jei";
     public static final String JER = "jeresources";
     public static final String MORPH = "morph";
-    public static final String PATCHOULI = "patchouli";
     public static final String QUARK = "quark";
     public static final String TINKERS_CONSTRUCT = "tconstruct";
     public static final String THAUMCRAFT = "thaumcraft";

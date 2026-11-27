@@ -1,15 +1,14 @@
 package com.smokeythebandicoot.witcherycompanion.mixins.witchery.resources;
 
+import net.minecraftforge.common.MinecraftForge;
+import com.smokeythebandicoot.witcherycompanion.api.content.WitcheryContentReloadEvent;
 import com.google.gson.JsonElement;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.smokeythebandicoot.witcherycompanion.api.CustomRiteApi;
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig;
-import com.smokeythebandicoot.witcherycompanion.integrations.patchouli.PatchouliApiIntegration;
-import com.smokeythebandicoot.witcherycompanion.utils.Mods;
 import net.minecraft.resources.ResourceManager;
 import net.minecraft.util.ResourceLocation;
-import net.minecraftforge.fml.common.Loader;
 import net.msrandom.witchery.resources.RiteManager;
 import net.msrandom.witchery.rite.Rite;
 import org.spongepowered.asm.mixin.Mixin;
@@ -24,8 +23,8 @@ import java.util.Map;
 
 /**
  * Mixin:
- * [Integration] Patchouli flag reloading for disabled rites
  * [Tweak] Disable Rite of Prior Incarnation
+ * [Feature] Fires a WitcheryContentReloadEvent when rites are updated
  * [Integration] CraftTweaker Custom Rites: custom rites are appended to the rite data that is about to be loaded, and are
  *      not replaced by the copy received from the server when client and server share the RiteManager (singleplayer)
  */
@@ -77,20 +76,16 @@ public abstract class RiteManagerMixin {
         return CustomRiteApi.restoreParsedRites(incoming);
     }
 
-    /** Injects at the end of apply() in RiteManager when it finished reloading all the rites to update Patchouli Flags **/
+    /** Injects at the end of apply() in RiteManager when it finished reloading all the rites, and fires an event **/
     @Inject(method = "apply(Ljava/util/Map;Lnet/minecraft/resources/ResourceManager;)V", remap = false, at = @At("RETURN"))
-    private void injectRiteFlagReloader(Map<ResourceLocation, ? extends JsonElement> value, ResourceManager resourceManager, CallbackInfo ci) {
-        if (Loader.isModLoaded(Mods.PATCHOULI)) {
-            PatchouliApiIntegration.riteReloader.reloadFlags();
-        }
+    private void fireRitesReloadEvent(Map<ResourceLocation, ? extends JsonElement> value, ResourceManager resourceManager, CallbackInfo ci) {
+        MinecraftForge.EVENT_BUS.post(new WitcheryContentReloadEvent(WitcheryContentReloadEvent.EContentType.RITES));
     }
 
-    /** Injects at the end of apply() in RiteManager when it finished reloading all the rites to update Patchouli Flags **/
+    /** Injects at the end of updateRites() (rites received from the server), and fires an event **/
     @Inject(method = "updateRites$WitcheryResurrected", remap = false, at = @At("RETURN"))
-    private void injectRiteFlagReloaderInUpdate(Map<ResourceLocation, List<Rite>> map, CallbackInfo ci) {
-        if (Loader.isModLoaded(Mods.PATCHOULI)) {
-            PatchouliApiIntegration.riteReloader.reloadFlags();
-        }
+    private void fireRitesReloadEventInUpdate(Map<ResourceLocation, List<Rite>> map, CallbackInfo ci) {
+        MinecraftForge.EVENT_BUS.post(new WitcheryContentReloadEvent(WitcheryContentReloadEvent.EContentType.RITES));
     }
 
 }

@@ -11,7 +11,6 @@ import com.smokeythebandicoot.witcherycompanion.config.ModConfig;
 import com.smokeythebandicoot.witcherycompanion.integrations.baubles.spiritworld.BaublesExtraSlotsProvider;
 import com.smokeythebandicoot.witcherycompanion.integrations.cosmeticarmor.spiritworld.CosmeticArmorExtraSlotsProvider;
 import com.smokeythebandicoot.witcherycompanion.integrations.justenoughresources.JERIntegration;
-import com.smokeythebandicoot.witcherycompanion.integrations.patchouli.PatchouliApiIntegration;
 import com.smokeythebandicoot.witcherycompanion.integrations.quark.BlockMandrakeCropIntegration;
 import com.smokeythebandicoot.witcherycompanion.integrations.quark.RowanDoorIntegration;
 import com.smokeythebandicoot.witcherycompanion.integrations.thaumcraft.ThaumcraftIntegration;
@@ -25,19 +24,11 @@ import com.smokeythebandicoot.witcherycompanion.patches.infusion.symbol.SymbolEf
 import com.smokeythebandicoot.witcherycompanion.patches.triggerdispersal.TileEntityCursedTrigger;
 import com.smokeythebandicoot.witcherycompanion.utils.LootConditionKilledInSpiritWorld;
 import com.smokeythebandicoot.witcherycompanion.utils.Mods;
-import net.minecraft.init.Items;
-import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.storage.loot.conditions.LootConditionManager;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.event.*;
 import net.minecraftforge.fml.common.registry.GameRegistry;
-import net.msrandom.witchery.init.WitcheryBlocks;
-import net.msrandom.witchery.init.items.WitcheryBrewItems;
-import net.msrandom.witchery.init.items.WitcheryGeneralItems;
-import net.msrandom.witchery.init.items.WitcheryIngredientItems;
-import vazkii.patchouli.api.PatchouliAPI;
 
 public class CommonProxy {
 
@@ -91,8 +82,6 @@ public class CommonProxy {
         // Reload configs
         ModConfig.ConfigSyncHandler.reloadConfig();
 
-        registerRecipes();
-
         // Init compats
         if (Loader.isModLoaded(Mods.JER) &&
                 ModConfig.IntegrationConfigurations.JerIntegration.enableJerIntegration) {
@@ -105,11 +94,6 @@ public class CommonProxy {
         }
         if (Loader.isModLoaded(Mods.COSMETIC_ARMOR)) {
             SpiritWorldTransferApi.registerExtraSlotsProvider(new CosmeticArmorExtraSlotsProvider());
-        }
-
-        // Does not have a config to disable, as it just registers the flags
-        if (Loader.isModLoaded(Mods.PATCHOULI)) {
-            MinecraftForge.EVENT_BUS.register(PatchouliApiIntegration.class);
         }
     }
 
@@ -143,21 +127,6 @@ public class CommonProxy {
 
     protected void registerLootConditions() {
         LootConditionManager.registerCondition(new LootConditionKilledInSpiritWorld.Serializer());
-    }
-
-    protected void registerRecipes() {
-        if (Loader.isModLoaded(Mods.PATCHOULI)) {
-            GameRegistry.addShapedRecipe(
-                    new ResourceLocation(WitcheryCompanion.MODID, "witchs_book"),
-                    null,
-                    PatchouliAPI.instance.getBookStack(WitcheryCompanion.prefix("witches_companion")),
-                    " A ", "BXC", " D ",
-                    'A', new ItemStack(WitcheryIngredientItems.BELLADONNA),
-                    'B', new ItemStack(WitcheryBlocks.GARLIC),
-                    'C', new ItemStack(WitcheryIngredientItems.WOLFSBANE),
-                    'D', new ItemStack(WitcheryIngredientItems.SNOWBELL_FLOWER),
-                    'X', new ItemStack(Items.BOOK));
-        }
     }
 
 }
