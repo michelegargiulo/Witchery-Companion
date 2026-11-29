@@ -19,7 +19,7 @@ public class PotionEnslavedMixin {
     @SuppressWarnings("ConstantValue")
     @Inject(method = "setEnslaverForMob", remap = false, cancellable = true, at = @At("HEAD"))
     private static void setEnslaverForMob(EntityLiving entity, EntityPlayer player, CallbackInfoReturnable<Boolean> cir) {
-        if (!ModConfig.PatchesConfiguration.BrewsTweaks.raising_fixNullPlayerName) {
+        if (!ModConfig.PatchesConfiguration.BrewsTweaks.OtherBrewTweaks.raising_fixNullPlayerName) {
             return;
         }
 

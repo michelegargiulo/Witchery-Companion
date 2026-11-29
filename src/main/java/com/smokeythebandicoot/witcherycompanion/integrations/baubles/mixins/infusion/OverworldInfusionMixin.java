@@ -28,7 +28,7 @@ public abstract class OverworldInfusionMixin {
     @WrapOperation(method = "onLeftClickEntity", remap = false, at = @At(value = "INVOKE", remap = true, ordinal = 0,
             target = "Lnet/minecraft/entity/EntityLivingBase;getItemStackFromSlot(Lnet/minecraft/inventory/EntityEquipmentSlot;)Lnet/minecraft/item/ItemStack;"))
     private ItemStack injectMetalBaubles(EntityLivingBase instance, EntityEquipmentSlot entityEquipmentSlot, Operation<ItemStack> original) {
-        if (ModConfig.PatchesConfiguration.InfusionTweaks.overworldInfusion_tweakEnableCrafttweakerCompat) {
+        if (ModConfig.PatchesConfiguration.InfusionTweaks.OverworldInfusionTweaks.overworldInfusion_tweakEnableCrafttweakerCompat) {
             if (instance instanceof EntityPlayer) {
                 EntityPlayer player = (EntityPlayer) instance;
 

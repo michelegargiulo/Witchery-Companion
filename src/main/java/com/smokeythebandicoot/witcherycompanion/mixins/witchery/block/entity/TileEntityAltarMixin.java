@@ -93,7 +93,7 @@ public abstract class TileEntityAltarMixin extends WitcheryTileEntity implements
      * This causes a desync in what appears in the Altar GUI and the actual power levels */
     @Inject(method = "consumePower", at = @At("RETURN"), remap = false)
     private void WPconsumePower(float power, CallbackInfoReturnable<Boolean> cir) {
-        if (BlockTweaks.altar_fixPowerSourcePersistency) {
+        if (BlockTweaks.AltarTweaks.altar_fixPowerSourcePersistency) {
             BlockUtil.notifyBlockUpdate(this.world, this.getPos());
         }
     }
@@ -101,7 +101,7 @@ public abstract class TileEntityAltarMixin extends WitcheryTileEntity implements
     /** This method fixes an inverse condition, as only "core" AltarTEs should update their power */
     @Inject(method = "updatePower()V", remap = false, cancellable = true, at = @At("HEAD"))
     private void updatePowerCheckValid(CallbackInfo ci) {
-        if (BlockTweaks.altar_fixPowerSourcePersistency) {
+        if (BlockTweaks.AltarTweaks.altar_fixPowerSourcePersistency) {
             if (!this.core) return;
             PowerSources.instance().registerPowerSource(this);
             this.updateArtifacts();
@@ -113,7 +113,7 @@ public abstract class TileEntityAltarMixin extends WitcheryTileEntity implements
     /** This Mixin sets the TileEntity as invalid if it is not a Core Altar  */
     @Inject(method = "readFromNBT", remap = true, at = @At("TAIL"))
     private void updateInvalidationOnReadFromNBT(NBTTagCompound nbtTag, CallbackInfo ci) {
-        if (BlockTweaks.altar_fixPowerSourcePersistency) {
+        if (BlockTweaks.AltarTweaks.altar_fixPowerSourcePersistency) {
             if (!nbtTag.hasKey("Core")) return;
             boolean newValue = nbtTag.getBoolean("Core");
             if (this.core != newValue) {
@@ -218,7 +218,7 @@ public abstract class TileEntityAltarMixin extends WitcheryTileEntity implements
     /** Rewrites the Power updating logic to factor in CraftTweaker integration and caching to improve performance by caching */
     @Inject(method = "updatePower(Z)V", remap = false, cancellable = true, at = @At("HEAD"))
     private void WPupdatePowerCached(boolean throttle, CallbackInfo ci) {
-        if (BlockTweaks.altar_tweakEnableCrafttweakerCompat) {
+        if (BlockTweaks.AltarTweaks.altar_tweakEnableCrafttweakerCompat) {
             if (!this.world.isRemote && (!throttle || this.ticks - this.lastPowerUpdate <= 0L || this.ticks - this.lastPowerUpdate > 75L)) {
                 this.lastPowerUpdate = this.ticks;
                 witcherycompanion$scanSurroundings();
@@ -267,7 +267,7 @@ public abstract class TileEntityAltarMixin extends WitcheryTileEntity implements
     @Inject(method = "updateArtifacts", remap = false, at = @At("HEAD"), cancellable = true)
     private void injectNewArtifacts(CallbackInfo ci) {
 
-        if (!BlockTweaks.altar_tweakEnableCrafttweakerCompat) {
+        if (!BlockTweaks.AltarTweaks.altar_tweakEnableCrafttweakerCompat) {
             return;
         }
 
@@ -330,7 +330,7 @@ public abstract class TileEntityAltarMixin extends WitcheryTileEntity implements
                 TileEntityPlacedItem item = WitcheryTileEntities.PLACED_ITEM.getAt(world, offset);
                 if (item != null) {
                     ItemStack placedStack = item.getStack();
-                    PlacedItemApi.PlacedItemBooster booster = BlockTweaks.placedItems_tweakEnableCrafttweakerCompat ?
+                    PlacedItemApi.PlacedItemBooster booster = BlockTweaks.AltarTweaks.placedItems_tweakEnableCrafttweakerCompat ?
                             PlacedItemApi.getBooster(placedStack) : PlacedItemApi.getDefaultBooster(placedStack);
                     if (booster != null && appliedPlacedItemBoosters.add(booster)) {
                         booster.apply(placedStack, info);

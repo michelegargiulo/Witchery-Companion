@@ -1,16 +1,13 @@
 package com.smokeythebandicoot.witcherycompanion.config;
 
 import com.smokeythebandicoot.witcherycompanion.WitcheryCompanion;
-import com.smokeythebandicoot.witcherycompanion.utils.Mods;
 import net.minecraftforge.common.config.Config;
 import net.minecraftforge.common.config.ConfigManager;
 import net.minecraftforge.fml.client.event.ConfigChangedEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
-import java.util.HashMap;
-
-@Config(modid = WitcheryCompanion.MODID, name = "witchery_patches")
+@Config(modid = WitcheryCompanion.MODID, name = "witchery_companion")
 @Mod.EventBusSubscriber(modid = WitcheryCompanion.MODID)
 public class ModConfig {
 
@@ -30,45 +27,61 @@ public class ModConfig {
         @Config.Name("Common Tweaks")
         public static CommonTweaks common;
 
-        @Config.Comment("Configuration for patches related to brews and brew effects")
-        @Config.Name("Brews Tweaks")
-        public static BrewsTweaks brews;
-
-        @Config.Comment("Configuration for patches related to infusions")
-        @Config.Name("Infusion Tweaks")
-        public static InfusionTweaks infusions;
-
         @Config.Comment("Configuration for patches related to Blocks")
         @Config.Name("Block Tweaks")
         public static BlockTweaks blocks;
-
-        @Config.Comment("Configuration for patches related to Items")
-        @Config.Name("Item Tweaks")
-        public static ItemTweaks items;
-
-        @Config.Comment("Configuration for patches related to Rites")
-        @Config.Name("Rites Tweaks")
-        public static RitesTweaks rites;
-
-        @Config.Comment("Configuration for patches related to Potions")
-        @Config.Name("Potion Tweaks")
-        public static PotionTweaks potions;
 
         @Config.Comment("Configuration for patches related to Books")
         @Config.Name("Book Tweaks")
         public static BookTweaks books;
 
+        @Config.Comment("Configuration for patches related to Brews")
+        @Config.Name("Brews Tweaks")
+        public static BrewsTweaks brews;
+
+        @Config.Comment("Configuration for patches related to Circle Magic")
+        @Config.Name("Circle Magic Tweaks")
+        public static CircleMagicTweaks circleMagic;
+
+        @Config.Comment("Configuration for patches related to Dimensions")
+        @Config.Name("Dimension Tweaks")
+        public static DimensionTweaks dimensions;
+
         @Config.Comment("Configuration for patches related to Entities")
         @Config.Name("Entity Tweaks")
         public static EntityTweaks entities;
+
+        @Config.Comment("Configuration for patches related to Fetishes")
+        @Config.Name("Fetish Tweaks")
+        public static FetishTweaks fetishes;
+
+        @Config.Comment("Configuration for patches related to Infusions")
+        @Config.Name("Infusion Tweaks")
+        public static InfusionTweaks infusions;
+
+        @Config.Comment("Configuration for patches related to Items")
+        @Config.Name("Item Tweaks")
+        public static ItemTweaks items;
 
         @Config.Comment("Configuration for patches related to Loot")
         @Config.Name("Loot Tweaks")
         public static LootTweaks loot;
 
-        @Config.Comment("Configuration for patches related to Dimensions")
-        @Config.Name("Dimension Tweaks")
-        public static DimensionTweaks dimensions;
+        @Config.Comment("Configuration for patches related to Potions")
+        @Config.Name("Potion Tweaks")
+        public static PotionTweaks potions;
+
+        @Config.Comment("Configuration for patches related to Rites")
+        @Config.Name("Rites Tweaks")
+        public static RitesTweaks rites;
+
+        @Config.Comment("Configuration for patches related to Spells")
+        @Config.Name("Spells Tweaks")
+        public static SpellTweaks spells;
+
+        @Config.Comment("Configuration for patches related to Shape Shifting")
+        @Config.Name("Shape Shifting Tweaks")
+        public static ShapeShiftingTweaks shapeShifting;
 
         @Config.Comment("Configuration for patches related to Transformations")
         @Config.Name("Transformation Tweaks")
@@ -78,259 +91,6 @@ public class ModConfig {
         @Config.Name("Worldgen Tweaks")
         public static WorldGenTweaks worldgen;
 
-
-        public static class BrewsTweaks {
-
-            @Config.Comment("Configuration for patches related to Triggered Dispersal")
-            @Config.Name("Triggered Dispersal Tweaks")
-            public static TriggeredDispersalTweaks triggeredDispersal;
-
-            @Config.Comment("Factor of the range at which a Brew Ritual can be cast from the circle. With a coven of N witches (less " +
-                    "than 6) the maximum distance is 2 * ((N + 1) * factor)^2 blocks, in the same dimension. Default: 4, as in " +
-                    "Witchery. Lower values mean that more witches are needed to reach the same range. A coven of 6 or more witches " +
-                    "has no distance limit (and no dimension limit, with a Leonard's potion), whatever this value")
-            @Config.Name("Brew Ritual - Tweak Range Factor Per Witch")
-            @Config.RangeInt(min = 1, max = 1000)
-            public static int brewRitual_tweakRangeFactorPerWitch = 4;
-
-            @Config.Comment("Needs to be enabled for some Brew Patches to work. Enabled for extended flexibility on when certain" +
-                    "brews should be applied")
-            @Config.Name("Common - Extend Flexibility")
-            public static boolean common_tweakBrewApplications = true;
-
-            @Config.Comment("Disables Strength Ceiling. Fixes some 'non-bugs' related to Potion Brews not scaling their " +
-                    "effects despite their power increasing (Harm I deals same damage as Harm III)")
-            @Config.Name("Common - Disable Strength Ceiling")
-            public static boolean common_tweakDisableStrengthCeiling = true;
-
-            @Config.Comment("By default, Witchery puts a hard cap to the total amount of power (number and strength of effects) that can " +
-                    "be put into a brew. After such amount, a Nether Star (by default) is required to disable this ceiling. Witchery Default Ceiling is 7. " +
-                    "Can be set to Integer.MAX_VALUE (" + Integer.MAX_VALUE + ") to disable Power Ceiling altogether")
-            @Config.Name("Common - Tweak Custom Power Ceiling")
-            @Config.RangeInt(min = 1)
-            public static int common_tweakCustomPowerCeiling = 7;
-
-            @Config.Comment("If true, completes implementation of the throwing skill, that is used to throw splash brews further. To improve " +
-                    "this skill, launch more splash brews. Max distance is controlled by the Tweak Throwing Skill Max Power config")
-            @Config.Name("Common - Fix Throwing Skill")
-            public static boolean common_fixThrowingSkill = true;
-
-            @Config.Comment("Controls how powerful the throws of a lvl100 throwing skill compared to a lvl1. Defaults to 2.0. " +
-                    "Higher values may result in weird behavior, so it's capped at 3.0")
-            @Config.RangeDouble(min = 1.0f, max = 3.0f)
-            @Config.Name("Common - Tweak Throwing Skill Max Power")
-            public static float common_tweakThrowingSkillMaxPower = 2.0f;
-
-            @Config.Comment("If true, fixes Cauldron rituals with Liquid Dispersal not having any effect. Also" +
-                    " should improve performance and memory usage by 0.00000001%")
-            @Config.Name("Liquid Dispersal - Fix Cauldron Ritual No Effect")
-            public static boolean common_fixCauldronRitualLiquidDispersalNoEffect = true;
-
-            @Config.Comment("If true, fixes the brew from breaking blocks even if the 'ignore blocks' modifier has been added")
-            @Config.Name("Brew of Blast - Fix Terrain Damage")
-            public static boolean blast_fixExplosionBreakingBlocks = true;
-
-            @Config.Comment("Fixes brew of erosion crash while attempting to generate a random int with a negative bound")
-            @Config.Name("Brew of Erosion - Fix Random Integer Bound Crash")
-            public static boolean erosion_fixRandomIntegerCrash = true;
-
-            @Config.Comment("If true, it adds more blocks to the unbreakable blocks list (Torment floor and portal, Mirror walls, etc.)")
-            @Config.Name("Brew of Erosion - Fix Breaking Unbreakable Blocks")
-            public static boolean erosion_fixUnbreakables = true;
-
-            @Config.Comment("If true, gives CraftTweaker integration total control about which blocks can be mined or destroyed, " +
-                    "enabling a much more in-depth customizability. If set to True, but no script changes it, behaviour is default Witchery")
-            @Config.Name("Brew of Erosion - Tweak Effect With Crafttweaker")
-            public static boolean erosion_tweakEnableCrafttweaker = true;
-
-            @Config.Comment("If true, gives CraftTweaker integration total control about which blocks are considered flowers and " +
-                    "can be spawned by the brew. Crafttweaker also gives control about which biomes can spawn which flowers.")
-            @Config.Name("Brew of Flowers - Tweak Effect With Crafttweaker")
-            public static boolean flowers_tweakEnableCrafttweakerCompat = true;
-
-            @Config.Comment("Fixes crash if players accidentally drink the potion instead of throwing it")
-            @Config.Name("Brew of Frogs Tongue - Fix Pull Null Entity Crash")
-            public static boolean frogsTongue_fixPullNullEntity = true;
-
-            @Config.Comment("Fixes entities suffocating while traversing blocks removed by Tidal Hold brew")
-            @Config.Name("Brew of Tidal Hold - Fix Entity Suffocation")
-            public static boolean tidalHold_fixEntitySuffocation = true;
-
-            @Config.Comment("Fixes some dispersal methods of the brew of raising causing a crash")
-            @Config.Name("Brew of Raising - Fix Null Player Name Crash")
-            public static boolean raising_fixNullPlayerName = true;
-
-            public static class TriggeredDispersalTweaks {
-
-                @Config.Comment("If true, Companion will replace the entire logic and inner workings of the Triggered " +
-                        "Dispersal. This will make this dispersal work in the first place and improves several aspects")
-                @Config.Name("Common - Enable Trigger Dispersal Rework")
-                public static boolean enable_dispersalRework = true;
-
-                @Config.Comment("If true, Doors will be able to be cursed with Triggered Dispersal brews")
-                @Config.Name("Triggered Dispersal - Door")
-                public static boolean enable_door = true;
-
-                @Config.Comment("If true, Trap Doors will be able to be cursed with Triggered Dispersal brews")
-                @Config.Name("Triggered Dispersal - Trap Door")
-                public static boolean enable_trapdoor = true;
-
-                @Config.Comment("If true, Levers will be able to be cursed with Triggered Dispersal brews")
-                @Config.Name("Triggered Dispersal - Lever")
-                public static boolean enable_lever = true;
-
-                @Config.Comment("If true, Buttons will be able to be cursed with Triggered Dispersal brews")
-                @Config.Name("Triggered Dispersal - Button")
-                public static boolean enable_button = true;
-
-                @Config.Comment("If true, Pressure Plates will be able to be cursed with Triggered Dispersal brews")
-                @Config.Name("Triggered Dispersal - Pressure Plate")
-                public static boolean enable_pressurePlate = true;
-
-                @Config.Comment("If true, Fence Gates will be able to be cursed with Triggered Dispersal brews")
-                @Config.Name("Triggered Dispersal - Fence Gate")
-                public static boolean enable_fenceGate = true;
-
-                @Config.Comment("If true, Tripwires will be able to be cursed with Triggered Dispersal brews")
-                @Config.Name("Triggered Dispersal - Tripwire")
-                public static boolean enable_tripwireHook = true;
-
-                @Config.Comment("If true, Chests will be able to be cursed with Triggered Dispersal brews")
-                @Config.Name("Triggered Dispersal - Chest")
-                public static boolean enable_chest = true;
-
-                @Config.Comment("If true, Ender Chests will be able to be cursed with Triggered Dispersal brews")
-                @Config.Name("Triggered Dispersal - Ender Chest")
-                public static boolean enable_enderChest = true;
-
-                @Config.Comment("If true, Crafting Tables will be able to be cursed with Triggered Dispersal brews")
-                @Config.Name("Triggered Dispersal - Crafting Table")
-                public static boolean enable_craftingTable = true;
-
-                @Config.Comment("If true, Beds will be able to be cursed with Triggered Dispersal brews")
-                @Config.Name("Triggered Dispersal - Bed")
-                public static boolean enable_beds = true;
-
-                @Config.Comment("If true, Grasspers will be able to be cursed with Triggered Dispersal brews")
-                @Config.Name("Triggered Dispersal - Grassper")
-                public static boolean enable_grasspers = true;
-
-            }
-        }
-
-        public static class InfusionTweaks {
-
-            @Config.Comment("Fixes weird behaviour when Alohomora is used on Rowan Doors")
-            @Config.Name("Alohomora Symbol Effect - Fix Effect On Rowan Doors")
-            @Config.RequiresMcRestart
-            public static boolean alohomora_fixOnRowanDoors = true;
-
-            @Config.Comment("If true, players in creative can kill everything with Avada Kedavra")
-            @Config.Name("Avada Kadavra Symbol Effect - Tweak Creative Instakill")
-            @Config.RequiresMcRestart
-            public static boolean avadaKedavra_tweakAlwaysInstakillWhenInCreative = true;
-
-            @Config.Comment("Sets the behavior for when an Avada Kedavra hits Players. Set to -1 to insta-kill, 0 to do " +
-                    "nothing, or specify an amount of damage. Default -1")
-            @Config.Name("Avada Kadavra Symbol Effect - Player Damage")
-            @Config.RequiresMcRestart
-            public static float avadaKedavra_tweakPlayerDamage = -1.0f;
-
-            @Config.Comment("Sets the behavior for when an Avada Kedavra hits Golems. Set to -1 to insta-kill, 0 to do " +
-                    "nothing, or specify an amount of damage. Default 200")
-            @Config.Name("Avada Kadavra Symbol Effect - Golem Damage")
-            @Config.RequiresMcRestart
-            public static float avadaKedavra_tweakGolemDamage = 200.0f;
-
-            @Config.Comment("Sets the behavior for when an Avada Kedavra hits Witches. Set to -1 to insta-kill, 0 to do " +
-                    "nothing, or specify an amount of damage. Default -1")
-            @Config.Name("Avada Kadavra Symbol Effect - Witch Damage")
-            @Config.RequiresMcRestart
-            public static float avadaKedavra_tweakWitchDamage = 200.0f;
-
-            @Config.Comment("Sets the behavior for when an Avada Kedavra hits Demons. Set to -1 to insta-kill, 0 to do " +
-                    "nothing, or specify an amount of damage")
-            @Config.Name("Avada Kadavra Symbol Effect - Demon Damage")
-            @Config.RequiresMcRestart
-            public static float avadaKedavra_tweakDemonDamage = 25.0f;
-
-            @Config.Comment("Sets the behavior for when an Avada Kedavra hits Bosses. Set to -1 to insta-kill, 0 to do " +
-                    "nothing, or specify an amount of damage")
-            @Config.Name("Avada Kadavra Symbol Effect - Boss Damage")
-            @Config.RequiresMcRestart
-            public static float avadaKedavra_tweakBossDamage = 25.0f;
-
-            @Config.Comment("Sets the behavior for when an Avada Kedavra hits anything else from the above. Set to -1 " +
-                    "to insta-kill, 0 to do nothing, or specify an amount of damage")
-            @Config.Name("Avada Kadavra Symbol Effect - Standard Damage")
-            @Config.RequiresMcRestart
-            public static float avadaKedavra_tweakNormalDamage = 200.0f;
-
-            @Config.Comment("Fixes doors having different hinge position and facing on transformation")
-            @Config.Name("Colloportus Symbol Effect - Fix Preserve Door Properties")
-            @Config.RequiresMcRestart
-            public static boolean colloportus_fixPreserveDoorProperties = true;
-
-            @Config.Comment("Fix Soul Infusions progress reset when player dies")
-            @Config.Name("Soul Brews - Fix Persistency After Death")
-            @Config.RequiresMcRestart
-            public static boolean soulBrews_fixPersistency = true;
-
-            @Config.Comment("If true, enables CraftTweaker compat for Earth Infusion")
-            @Config.Name("Overworld Infusion - Tweak Enable Crafttweaker Compat")
-            @Config.RequiresMcRestart
-            public static boolean overworldInfusion_tweakEnableCrafttweakerCompat = true;
-
-            @Config.Comment("If true, adds more items that are considered 'metallic' and thus can be stolen from other entities/players " +
-                    "using Earth Infusion powers. CraftTweaker compat can remove the added items. Complete list in the Wiki")
-            @Config.Name("Overworld Infusion - Tweak Attract Extra Items")
-            @Config.RequiresMcRestart
-            public static boolean overworldInfusion_tweakAttractExtraItems = true;
-
-            @Config.Comment("If true, adds more blocks that are considered 'rocky' and thus can be thrown as rocks")
-            @Config.Name("Overworld Infusion - Tweak Throw Extra Blocks")
-            @Config.RequiresMcRestart
-            public static boolean overworldInfusion_tweakThrowExtraBlocks = true;
-
-            @Config.Comment("If true, the Overworld Infusion can knockback Metal entities (by default only Iron Golems) " +
-                    "even if they are not working any metal armor. More entities can be added using CraftTweaker.")
-            @Config.Name("Overworld Infusion - Tweak Knockback Metal Entities")
-            public static boolean overworldInfusion_tweakKnockbackMetalEntities = true;
-
-            @Config.Comment("Add here any Ore Dictionary prefixes that might be useful in Ore Transformation. " +
-                    "Witchery only uses 'ingot', which means it transforms oreAbc into ingotAbc. Add more to another fallbacks " +
-                    "so that if ingotAbc does not exist, something else can be returned, like dustAbc. " +
-                    "NOTE: Requires 'Earth Infusion - Tweak Enable Crafttweaker Compat' to be enabled. " +
-                    "NOTE: Blocks transformed by fallback transformation will always be replaced by Stone")
-            @Config.Name("Overworld Infusion - Tweak Ore To Ingot Fallbacks")
-            @Config.RequiresMcRestart
-            public static String[] overworldInfusion_tweakOreToIngotFallbacks = new String[] { "ingot" };
-
-            @Config.Comment("Sets the amount of ticks between Sentinel effect activations")
-            @Config.Name("Sentinel Effect - Tweak Cooldown")
-            public static int infusedSpiritSentinel_tweakCooldown = 600;
-
-            @Config.Comment("Sets the amount of ticks between Twister effect activations")
-            @Config.Name("Twister Effect - Tweak Cooldown")
-            public static int infusedSpiritTwister_tweakCooldown = 10;
-
-            @Config.Comment("Sets the amount of ticks between Twister effect activations")
-            @Config.Name("Infusion Energy Bar - Offset X")
-            public static float infusion_tweakEnergyBarOffsetX = 0;
-
-            @Config.Comment("Sets the amount of ticks between Twister effect activations")
-            @Config.Name("Infusion Energy Bar - Offset Y")
-            public static float infusion_tweakEnergyBarOffsetY = 0;
-
-            @Config.Comment("Sets the amount of ticks between Twister effect activations")
-            @Config.Name("Infusion Creature Energy Bar - Offset X")
-            public static float infusion_tweakCreatureBarOffsetX = 0;
-
-            @Config.Comment("Sets the amount of ticks between Twister effect activations")
-            @Config.Name("Infusion Creature Energy Bar - Offset Y")
-            public static float infusion_tweakCreatureBarOffsetY = 0;
-
-        }
 
         public static class CommonTweaks {
 
@@ -349,38 +109,11 @@ public class ModConfig {
             @Config.Name("Loot Utils - Fix NPE on JER Integration")
             public static boolean levelledRandomEnchant_fixCrashNullRandom = true;
 
-            @Config.Comment("Fix crash an Entity (such as Lord of Torment, or Lilith) uses a Spell that has been disabled. " +
-                    "As a side effect of enabling this, spell projectiles will have a default size and a random color.")
-            @Config.Name("Spell Effect Render - Fix Crash On Disabled Spell Cast")
-            public static boolean renderSpellEffect_fixCrashOnDisabledSpell = true;
-
-            @Config.Comment("If true, reduces to a single line an exception logging occuring because a Spell Effect " +
-                    "has been disabled in config. As the log spam only happens at load-time, this option requires a MC restart")
-            @Config.Name("Spell Effect - Tweak Reduce Logging On Disabled Effects")
-            @Config.RequiresMcRestart
-            public static boolean spellEffect_tweakMuteLogSpamOnDisable = true;
-
-            @Config.Comment("Fix 'ghost entities' being rendered in world when player changes dimension")
-            @Config.Name("Shape Shifting - Fix Floating Entities")
-            public static boolean shapeShift_fixFloatingEntities = true;
-
-            @Config.Comment("If true, when player shapeshifts into a form that has more HP, its health percentage is perserved")
-            @Config.Name("Shape Shifting - Tweak Preserve HP Ratio on Trasform")
-            public static boolean shapeShift_tweakPreserveHpPercentOnTransform = false;
-
-            @Config.Comment("If true, when player transforms back into its normal form, its health percentage is perserved")
-            @Config.Name("Shape Shifting - Tweak Preserve HP Ratio on Detransform")
-            public static boolean shapeShift_tweakPreserveHpPercentOnDetransform = false;
-
             @Config.Comment("Fixes an edge-case crash that happens when villagers try to sleep")
             @Config.Name("Villager - Fix Crash On Sleeping")
             public static boolean villagerExtendedData_fixCrashOnSleeping = true;
 
-            @Config.Comment("Disallow Elytra usage when the entity is Resized or Transformed")
-            @Config.Name("Elytra - Disallow When Resized Or Transformed")
-            public static boolean tweak_disallowElytraWhenTransformedOrResized = true;
-
-            @Config.Comment("Prevents the `/locate` command to be fully replaced by Witchery, and instead modifies the" +
+            @Config.Comment("Prevents the '/locate' command to be fully replaced by Witchery, and instead modifies the" +
                     "Vanilla one for better compatibility with other mods that may interact with it")
             @Config.Name("Commands - Less Invasive Locate Command")
             @Config.RequiresMcRestart
@@ -388,15 +121,185 @@ public class ModConfig {
 
         }
 
+        public static class BrewsTweaks {
+
+            @Config.Comment("Configuration for patches related to Triggered Dispersal")
+            @Config.Name("Triggered Dispersal Tweaks")
+            public static TriggeredDispersalTweaks triggeredDispersal;
+
+            @Config.Comment("Configuration for patches related to Brew of Erosion")
+            @Config.Name("Brew of Erosion")
+            public static ErosionBrewTweaks erosion;
+
+            @Config.Comment("Configuration for patches related to Other Brews")
+            @Config.Name("Others")
+            public static OtherBrewTweaks others;
+
+
+            @Config.Comment("Needs to be enabled for some Brew Patches to work. Enabled for extended flexibility on when certain" +
+                    "brews should be applied")
+            @Config.Name("Common - Extend Flexibility")
+            public static boolean common_tweakBrewApplications = true;
+
+            @Config.Comment("By default, Witchery puts a hard cap to the total amount of power (number and strength of effects) that can " +
+                    "be put into a brew. After such amount, a Nether Star (by default) is required to disable this ceiling. Witchery Default Ceiling is 7. " +
+                    "Can be set to Integer.MAX_VALUE (" + Integer.MAX_VALUE + ") to disable Power Ceiling altogether")
+            @Config.Name("Common - Tweak Custom Power Ceiling")
+            @Config.RangeInt(min = 1)
+            public static int common_tweakCustomPowerCeiling = 7;
+
+            @Config.Comment("If true, completes implementation of the throwing skill, that is used to throw splash brews further. To improve " +
+                    "this skill, throw more splash brews. Max distance is controlled by the Tweak Throwing Skill Max Power config")
+            @Config.Name("Common - Fix Throwing Skill")
+            public static boolean common_fixThrowingSkill = true;
+
+            @Config.Comment("Controls how powerful the throws of a lvl100 throwing skill compared to a lvl1. Defaults to 2.0. " +
+                    "Higher values may result in weird behavior, so it's capped at 3.0")
+            @Config.RangeDouble(min = 1.0f, max = 3.0f)
+            @Config.Name("Common - Tweak Throwing Skill Max Power")
+            public static float common_tweakThrowingSkillMaxPower = 2.0f;
+
+            @Config.Comment("If true, fixes Cauldron rituals with Liquid Dispersal not having any effect. Also" +
+                    " should improve performance and memory usage by 0.00000001%")
+            @Config.Name("Liquid Dispersal - Fix Cauldron Ritual No Effect")
+            public static boolean common_fixCauldronRitualLiquidDispersalNoEffect = true;
+
+            @Config.Comment("Factor of the range at which a Brew Ritual can be cast from the circle. With a coven of N witches (less " +
+                    "than 6) the maximum distance is 2 * ((N + 1) * factor)^2 blocks, in the same dimension. Default: 4, as in " +
+                    "Witchery. Lower values mean that more witches are needed to reach the same range. A coven of 6 or more witches " +
+                    "has no distance limit (and no dimension limit, with a Leonard's potion), whatever this value")
+            @Config.Name("Cauldron Rituals - Tweak Range Factor Per Witch")
+            @Config.RangeInt(min = 1, max = 1000)
+            public static int brewRitual_tweakRangeFactorPerWitch = 4;
+
+
+            public static class TriggeredDispersalTweaks {
+
+                @Config.Comment("If true, Companion will replace the entire logic and inner workings of the Triggered " +
+                        "Dispersal. This will make this dispersal work in the first place and improves several aspects")
+                @Config.Name("Common - Enable Trigger Dispersal Rework")
+                public static boolean triggeredDispersal_enableRework = true;
+
+                @Config.Comment("If true, Doors will be able to be cursed with Triggered Dispersal brews")
+                @Config.Name("Triggered Dispersal - Door")
+                public static boolean triggeredDispersal_enableDoor = true;
+
+                @Config.Comment("If true, Trap Doors will be able to be cursed with Triggered Dispersal brews")
+                @Config.Name("Triggered Dispersal - Trap Door")
+                public static boolean triggeredDispersal_enableTrapdoor = true;
+
+                @Config.Comment("If true, Levers will be able to be cursed with Triggered Dispersal brews")
+                @Config.Name("Triggered Dispersal - Lever")
+                public static boolean triggeredDispersal_enableLever = true;
+
+                @Config.Comment("If true, Buttons will be able to be cursed with Triggered Dispersal brews")
+                @Config.Name("Triggered Dispersal - Button")
+                public static boolean triggeredDispersal_enableButton = true;
+
+                @Config.Comment("If true, Pressure Plates will be able to be cursed with Triggered Dispersal brews")
+                @Config.Name("Triggered Dispersal - Pressure Plate")
+                public static boolean triggeredDispersal_enablePressurePlate = true;
+
+                @Config.Comment("If true, Fence Gates will be able to be cursed with Triggered Dispersal brews")
+                @Config.Name("Triggered Dispersal - Fence Gate")
+                public static boolean triggeredDispersal_enableFenceGate = true;
+
+                @Config.Comment("If true, Tripwires will be able to be cursed with Triggered Dispersal brews")
+                @Config.Name("Triggered Dispersal - Tripwire")
+                public static boolean triggeredDispersal_enableTripwireHook = true;
+
+                @Config.Comment("If true, Chests will be able to be cursed with Triggered Dispersal brews")
+                @Config.Name("Triggered Dispersal - Chest")
+                public static boolean triggeredDispersal_enableChest = true;
+
+                @Config.Comment("If true, Ender Chests will be able to be cursed with Triggered Dispersal brews")
+                @Config.Name("Triggered Dispersal - Ender Chest")
+                public static boolean triggeredDispersal_enableEnderChest = true;
+
+                @Config.Comment("If true, Crafting Tables will be able to be cursed with Triggered Dispersal brews")
+                @Config.Name("Triggered Dispersal - Crafting Table")
+                public static boolean triggeredDispersal_enableCraftingTable = true;
+
+                @Config.Comment("If true, Beds will be able to be cursed with Triggered Dispersal brews")
+                @Config.Name("Triggered Dispersal - Bed")
+                public static boolean triggeredDispersal_enableBeds = true;
+
+                @Config.Comment("If true, Grasspers will be able to be cursed with Triggered Dispersal brews")
+                @Config.Name("Triggered Dispersal - Grassper")
+                public static boolean triggeredDispersal_enableGrasspers = true;
+
+            }
+
+            public static class ErosionBrewTweaks {
+
+                @Config.Comment("Fixes brew of erosion crash while attempting to generate a random int with a negative bound")
+                @Config.Name("Brew of Erosion - Fix Random Integer Bound Crash")
+                public static boolean erosion_fixRandomIntegerCrash = true;
+
+                @Config.Comment("If true, it adds more blocks to the unbreakable blocks list (Torment floor and portal, Mirror walls, etc.)")
+                @Config.Name("Brew of Erosion - Fix Breaking Unbreakable Blocks")
+                public static boolean erosion_fixUnbreakables = true;
+
+                @Config.Comment("If true, gives CraftTweaker integration total control about which blocks can be mined or destroyed, " +
+                        "enabling a much more in-depth customizability. If set to True, but no script changes it, behaviour is default Witchery")
+                @Config.Name("Brew of Erosion - Tweak Effect With Crafttweaker")
+                public static boolean erosion_tweakEnableCrafttweaker = true;
+
+            }
+
+            public static class OtherBrewTweaks {
+
+                @Config.Comment("If true, fixes the brew from breaking blocks even if the 'ignore blocks' modifier has been added")
+                @Config.Name("Brew of Blast - Fix Terrain Damage")
+                public static boolean blast_fixExplosionBreakingBlocks = true;
+
+                @Config.Comment("If true, gives CraftTweaker integration total control about which blocks are considered flowers and " +
+                        "can be spawned by the brew. Crafttweaker also gives control about which biomes can spawn which flowers.")
+                @Config.Name("Brew of Flowers - Tweak Effect With Crafttweaker")
+                public static boolean flowers_tweakEnableCrafttweakerCompat = true;
+
+                @Config.Comment("Fixes crash if players accidentally drink the potion instead of throwing it")
+                @Config.Name("Brew of Frogs Tongue - Fix Pull Null Entity Crash")
+                public static boolean frogsTongue_fixPullNullEntity = true;
+
+                @Config.Comment("Fixes entities suffocating while traversing blocks removed by Tidal Hold brew")
+                @Config.Name("Brew of Tidal Hold - Fix Entity Suffocation")
+                public static boolean tidalHold_fixEntitySuffocation = true;
+
+                @Config.Comment("Fixes some dispersal methods of the brew of raising causing a crash")
+                @Config.Name("Brew of Raising - Fix Null Player Name Crash")
+                public static boolean raising_fixNullPlayerName = true;
+
+            }
+
+        }
+
         public static class BlockTweaks {
 
-            @Config.Comment("Configuration for patches related to Kettle")
-            @Config.Name("Kettle Tweaks")
-            public static KettleTweaks kettleTweaks;
+            @Config.Comment("Configuration for patches related to Altars")
+            @Config.Name("Altar Tweaks")
+            public static AltarTweaks altar;
+
+            @Config.Comment("Configuration for patches related to Crops")
+            @Config.Name("Crop Tweaks")
+            public static CropTweaks crops;
+
+            @Config.Comment("Configuration for patches related to Crystal Balls")
+            @Config.Name("Crystal Ball Tweaks")
+            public static CrystalBallTweaks crystalBall;
 
             @Config.Comment("Configuration for patches related to Dream Weavers")
             @Config.Name("Dream Weaver Tweaks")
-            public static DreamweaverTweaks dreamweaverTweaks;
+            public static DreamweaverTweaks dreamweaver;
+
+            @Config.Comment("Configuration for patches related to Kettle")
+            @Config.Name("Kettle Tweaks")
+            public static KettleTweaks kettle;
+
+            @Config.Comment("Configuration for patches related to Witches' Oven")
+            @Config.Name("Witches Oven Tweaks")
+            public static WitchesOvenTweaks witchesOven;
+
 
             @Config.Comment("Fix Alder Door rendering when disguised, as the rendering of the door does not reflect its state " +
                     "(for example it renders open while it is closed, etc.)")
@@ -407,21 +310,6 @@ public class ModConfig {
                     "inert to it. Pressure plates, levers etc should never open/close the door, only right-clicking it")
             @Config.Name("Alder Door - Fix Redstone Behavior")
             public static boolean alderDoor_fixRedstoneBehavior = true;
-
-            @Config.Comment("Fix Altar blocks requiring to get broken and re-placed to work properly again")
-            @Config.Name("Altar - Fix Power Source Persistence")
-            public static boolean altar_fixPowerSourcePersistency = true;
-
-            @Config.Comment("If true, enables CraftTweaker integration for Altar." +
-                    "NOTE: Also enables some improvements, such as caching the Power Source Map, improving TPS")
-            @Config.Name("Altar - Tweak Enable Crafttweaker Compat")
-            public static boolean altar_tweakEnableCrafttweakerCompat = true;
-
-            @Config.Comment("If true, the cloth of the Altar can be dyed: shift + right click on the Altar with a dye in hand. " +
-                    "All the blocks of the Altar are dyed together, one dye is used (not in creative). The Altar looks the same " +
-                    "as in Witchery until it is dyed. If false, Altars can not be dyed (already dyed Altars keep their color)")
-            @Config.Name("Altar - Tweak Dyeable Cloth")
-            public static boolean altar_tweakDyeableCloth = true;
 
             @Config.Comment("Fixes fetish blocks not dropping when they are harvested due to TileEntity being null " +
                     "when the getDrops method is called")
@@ -454,21 +342,6 @@ public class ModConfig {
             @Config.Comment("Tightens bounding boxes around the Statue of Broken Curse and Statue of Occluded Summons.")
             @Config.Name("Creative Statues - Tweak Tighten Bounding Boxes")
             public static boolean creativeStatues_tweakTightenBoundingBoxes = true;
-
-            @Config.Comment("Sets the Altar Power required for a Crystal Ball prediciton. Witchery default is 500.")
-            @Config.Name("Crystal Ball - Tweak Required Power")
-            @Config.RangeInt(min = 1, max = 10000)
-            public static int crystalBall_tweakRequiredPower = 500;
-
-            @Config.Comment("Sets the cooldown in ticks between each Crystal Ball usage. Witchery default is 100 (5 seconds).")
-            @Config.Name("Crystal Ball - Tweak Cooldown")
-            @Config.RangeInt(min = 1, max = 10000)
-            public static int crystalBall_tweakCooldown = 100;
-
-            @Config.Comment("If true, the time of the last Crystal Ball usage is sent to the clients, so that the cooldown is correct on the " +
-                    "client side too (for example, for The One Probe). Witchery never sends it, so clients always see a Crystal Ball that is ready")
-            @Config.Name("Crystal Ball - Fix Cooldown Sync")
-            public static boolean crystalBall_fixCooldownSync = true;
 
             @Config.Comment("Cursed Blocks are not fully implemented. If you enable this, they still won't work, but " +
                     "at least they should not crash the game as often")
@@ -604,30 +477,6 @@ public class ModConfig {
             @Config.Name("Perpetual Ice Slab - Fix No Slipperiness")
             public static boolean perpetualIceSlabs_fixSlipperiness = true;
 
-            @Config.Comment("Fix Arthana, Pentacle and other items placed on top of the altar not dropping when " +
-                    "the altar block below them is broken.")
-            @Config.Name("Placed Items - Fix No Drops")
-            public static boolean placedItems_fixNoDrops = true;
-
-            @Config.Comment("If true, fixes a crash the player joins a world where an Altar with placed items on top are " +
-                    "in its view in the first rendered frame.")
-            @Config.Name("Placed Items - Fix Not Initialized Crash")
-            public static boolean placedItems_fixNotInitializedCrash = true;
-
-            @Config.Comment("If true, fixes the Altar GUI opening when placing the Arthana or the Mystic Branch on top of " +
-                    "the Altar. On the client, Witchery lets the right click go on with the other (empty) hand, which " +
-                    "opens the Altar GUI right after the item has been placed.")
-            @Config.Name("Placed Items - Fix Opens Altar GUI")
-            public static boolean placedItems_fixOpensAltarGui = true;
-
-            @Config.Comment("If true, enables CraftTweaker integration for Placed Items, the items that can be placed on " +
-                    "top of the Altar, and for the Altar boosts they give. By default only Arthana, Mystic Branch and Kobolite " +
-                    "Pentacle can be placed (and boost the Altar), as in Witchery, until a script changes the list. If false, " +
-                    "Witchery's hardcoded logic is used and scripts have no effect. The boosts also need the Altar " +
-                    "CraftTweaker integration to be enabled. NOTE: scripts must be loaded on both client and server")
-            @Config.Name("Placed Items - Tweak Enable Crafttweaker Compat")
-            public static boolean placedItems_tweakEnableCrafttweakerCompat = true;
-
             @Config.Comment("If true, fix popper rendering, displaying them the right way up")
             @Config.Name("Poppet Shelf - Fix Upside-down Poppets")
             public static boolean poppetShelf_fixUpsideDownPoppetRendering = true;
@@ -665,71 +514,6 @@ public class ModConfig {
             @Config.Name("Spinning Wheel - Tweak Enable Item Handler Capability")
             public static boolean spinningWheel_tweakEnableItemHandlerCap = true;
 
-            @Config.Comment("If true, fix player bottling skill increase, which won't happen otherwise.")
-            @Config.Name("Witch's Cauldron - Fix Bottling Skill Increase")
-            public static boolean witchsCauldron_fixBottlingSkillIncrease = true;
-
-            @Config.Comment("If true, fix right-clicking on the cauldron with a bucket voiding its contents.")
-            @Config.Name("Witch's Cauldron - Fix Bucket Voiding Brew")
-            public static boolean witchsCauldron_fixBucketVoidingBrew = true;
-
-            @Config.Comment("If true, fixes Cauldron crafting for custom recipes (Crafttweaker, mods' data folders): " +
-                    "ingredients that are also brewing ingredients are no longer refused by the brewing rules, " +
-                    "ingredients that are not brewing ingredients are no longer swallowed without counting, and " +
-                    "recipes that need the same ingredient more than once work instead of miscounting or crashing. " +
-                    "Witchery's own recipes keep their behaviour, except for the crash")
-            @Config.Name("Witch's Cauldron - Fix Custom Recipe Ingredients")
-            public static boolean witchsCauldron_fixCustomRecipeIngredients = true;
-
-            @Config.Comment("If true, fixes a dupe where the same item can be tossed into multiple adjacent cauldrons.")
-            @Config.Name("Witch's Cauldron - Fix Multiple Cauldron Dupe")
-            public static boolean witchsCauldron_fixMultipleCauldronDupe = true;
-
-            @Config.Comment("If true, fixes an infinite water exploit that works by right-clicking with an empty " +
-                    "bucket an empty cauldron, filling the bucket with water.")
-            @Config.Name("Witch's Cauldron - Fix Unlimited Water")
-            public static boolean witchsCauldron_fixUnlimitedWaterWhenEmpty = true;
-
-            @Config.Comment("If true, enables Crafttweaker integration for Witch's Cauldron. Defaults to true, " +
-                    "as if enabled and not used does not alter Witchery behaviour")
-            @Config.Name("Witch's Cauldron - Tweak Enable Crafttweaker Integration")
-            public static boolean witchsCauldron_tweakCustomHeatSources = true;
-
-            @Config.Comment("If true, disables Forge capability system that other mods might add to fluid containers " +
-                    "such as Glass Bottles, as they can create some incompatibilities. This disables such capability " +
-                    "only for Witch's Cauldron, causing it to ignore the capability, rather than disabling it")
-            @Config.Name("Witch's Cauldron - Tweak Disable Fluid Handler Capability")
-            public static boolean witchsCauldron_tweakIgnoreFluidHandlers = false;
-
-            @Config.Comment("If true, sets the glass bottle fluid size to 250 instead of the default 333/334 (depending " +
-                    "if the action is filling or draining the cauldron). This makes numbers cleaner, as now 4 bottles " +
-                    "make up a bucket. Recommended to set to true")
-            @Config.Name("Witch's Cauldron - Tweak Smaller Bottle")
-            public static boolean witchsCauldron_tweakSmallerBottle = false;
-
-            @Config.Comment("If true, backports from 0.6 a fix to spawn burning particles at the correct height")
-            @Config.Name("Witches Oven - Fix Burning Particles")
-            public static boolean witchesOven_fixBurningParticlesHeight = true;
-
-            @Config.Comment("If true, fixes the voiding of Lava Buckets when used as fuel")
-            @Config.Name("Witches Oven - Fix Lava Buckets Voiding")
-            public static boolean witchesOven_fixVoidingLavaBuckets = true;
-
-            @Config.Comment("If true, makes the Oven interact better with things like Pipes, conduits, etc.")
-            @Config.Name("Witches Oven - Tweak Enable Item Handler Capability")
-            public static boolean witchesOven_tweakEnableItemHandlerCap = true;
-
-            @Config.Comment("If true, makes pipes able to extract both outputs from the sides and non-fuel items from the bottom" +
-                    "NOTE: Requires 'Witches Oven - Tweak Enable Item Handler Capability' tweak to be enabled")
-            @Config.Name("Witches Oven - Fix Inventory Sidedness")
-            public static boolean witchesOven_fixInventorySidedness = true;
-
-            @Config.Comment("If true, the Oven remembers the result of the last Furnace recipe lookup instead of scanning the whole " +
-                    "smelting recipe list on every tick. Improves performance in big modpacks with a lot of smelting recipes. " +
-                    "It does not change the behaviour of the Oven")
-            @Config.Name("Witches Oven - Tweak Cache Smelting Result")
-            public static boolean witchesOven_tweakCacheSmeltingResult = true;
-
             @Config.Comment("If true, fixes fences connecting to the statue, and buttons and levers cannot be placed " +
                     "anymore on the statue")
             @Config.Name("Wolf Altar - Fix Face Shape")
@@ -750,6 +534,67 @@ public class ModConfig {
                     "makes the wolf trap impossible to relocate once placed")
             @Config.Name("Wolf Trap - Tweak Drop On Break")
             public static boolean wolfTrap_tweakDropOnBreak = false;
+
+
+
+            public static class AltarTweaks {
+
+                @Config.Comment("Fix Altar blocks requiring to get broken and re-placed to work properly again")
+                @Config.Name("Altar - Fix Power Source Persistence")
+                public static boolean altar_fixPowerSourcePersistency = true;
+
+                @Config.Comment("If true, enables CraftTweaker integration for Altar." +
+                        "NOTE: Also enables some improvements, such as caching the Power Source Map, improving TPS")
+                @Config.Name("Altar - Tweak Enable Crafttweaker Compat")
+                public static boolean altar_tweakEnableCrafttweakerCompat = true;
+
+                @Config.Comment("If true, the cloth of the Altar can be dyed: shift + right click on the Altar with a dye in hand. " +
+                        "All the blocks of the Altar are dyed together, one dye is used (not in creative). The Altar looks the same " +
+                        "as in Witchery until it is dyed. If false, Altars can not be dyed (already dyed Altars keep their color)")
+                @Config.Name("Altar - Tweak Dyeable Cloth")
+                public static boolean altar_tweakDyeableCloth = true;
+
+                @Config.Comment("Fix Arthana, Pentacle and other items placed on top of the altar not dropping when " +
+                        "the altar block below them is broken.")
+                @Config.Name("Placed Items - Fix No Drops")
+                public static boolean placedItems_fixNoDrops = true;
+
+                @Config.Comment("If true, fixes a crash the player joins a world where an Altar with placed items on top are " +
+                        "in its view in the first rendered frame.")
+                @Config.Name("Placed Items - Fix Not Initialized Crash")
+                public static boolean placedItems_fixNotInitializedCrash = true;
+
+                @Config.Comment("If true, fixes the Altar GUI opening when placing the Arthana or the Mystic Branch on top of " +
+                        "the Altar. On the client, Witchery lets the right click go on with the other (empty) hand, which " +
+                        "opens the Altar GUI right after the item has been placed.")
+                @Config.Name("Placed Items - Fix Opens Altar GUI")
+                public static boolean placedItems_fixOpensAltarGui = true;
+
+                @Config.Comment("If true, enables CraftTweaker integration for Placed Items, the items that can be placed on " +
+                        "top of the Altar, and for the Altar boosts they give. By default only Arthana, Mystic Branch and Kobolite " +
+                        "Pentacle can be placed (and boost the Altar), as in Witchery, until a script changes the list. If false, " +
+                        "Witchery's hardcoded logic is used and scripts have no effect. The boosts also need the Altar " +
+                        "CraftTweaker integration to be enabled. NOTE: scripts must be loaded on both client and server")
+                @Config.Name("Placed Items - Tweak Enable Crafttweaker Compat")
+                public static boolean placedItems_tweakEnableCrafttweakerCompat = true;
+
+            }
+
+            public static class CrystalBallTweaks {
+
+                @Config.Comment("Sets the Altar Power required for a Crystal Ball prediciton. Witchery default is 500.")
+                @Config.Name("Crystal Ball - Tweak Required Power")
+                @Config.RangeInt(min = 1, max = 10000)
+                public static int crystalBall_tweakRequiredPower = 500;
+                @Config.Comment("Sets the cooldown in ticks between each Crystal Ball usage. Witchery default is 100 (5 seconds).")
+                @Config.Name("Crystal Ball - Tweak Cooldown")
+                @Config.RangeInt(min = 1, max = 10000)
+                public static int crystalBall_tweakCooldown = 100;
+                @Config.Comment("If true, the time of the last Crystal Ball usage is sent to the clients, so that the cooldown is correct on the " +
+                        "client side too (for example, for The One Probe). Witchery never sends it, so clients always see a Crystal Ball that is ready")
+                @Config.Name("Crystal Ball - Fix Cooldown Sync")
+                public static boolean crystalBall_fixCooldownSync = true;
+            }
 
             public static class DreamweaverTweaks {
 
@@ -795,267 +640,167 @@ public class ModConfig {
                 public static double toadFamiliarAndBabaHat_tweakKettleBonus = 0.05;
             }
 
-        }
+            public static class WitchesOvenTweaks {
 
-        public static class ItemTweaks {
+                @Config.Comment("If true, backports from 0.6 a fix to spawn burning particles at the correct height")
+                @Config.Name("Witches Oven - Fix Burning Particles")
+                public static boolean witchesOven_fixBurningParticlesHeight = true;
 
-            @Config.Comment("If true, allows CraftTweaker integration with Bark Belt")
-            @Config.Name("Bark Belt - Tweak Enable Crafttweaker Integration")
-            public static boolean barkBelt_tweakCraftTweakerIntegration = true;
+                @Config.Comment("If true, fixes the voiding of Lava Buckets when used as fuel")
+                @Config.Name("Witches Oven - Fix Lava Buckets Voiding")
+                public static boolean witchesOven_fixVoidingLavaBuckets = true;
 
-            @Config.Comment("If true, Cane Sword will retain its damage when sheathing/unsheathing")
-            @Config.Name("Cane Sword - Fix Preserve Damage on Unsheathing")
-            public static boolean caneSword_fixDamageOnSheathe = true;
+                @Config.Comment("If true, makes the Oven interact better with things like Pipes, conduits, etc.")
+                @Config.Name("Witches Oven - Tweak Enable Item Handler Capability")
+                public static boolean witchesOven_tweakEnableItemHandlerCap = true;
 
-            @Config.Comment("If true, players will be able to use the Creative Medallion even if not in creative mode")
-            @Config.Name("Creative Medallion - Tweak Disable Creative Requirement")
-            public static boolean creativeMedallion_tweakDisableCreativeRequirement = false;
+                @Config.Comment("If true, makes pipes able to extract both outputs from the sides and non-fuel items from the bottom" +
+                        "NOTE: Requires 'Witches Oven - Tweak Enable Item Handler Capability' tweak to be enabled")
+                @Config.Name("Witches Oven - Fix Inventory Sidedness")
+                public static boolean witchesOven_fixInventorySidedness = true;
 
-            @Config.Comment("If true, the Creative Medallion has a Coven tab to set the number of witches in the player's coven (also " +
-                    "through the server, so it must be enabled there too). The size is set directly, ignoring the requirements " +
-                    "of the quests and without a Familiar. Meant for testing. The size goes from 0 to the maximum coven size, see " +
-                    "'Coven Witch - Tweak Max Coven Size'")
-            @Config.Name("Creative Medallion - Tweak Coven Size Tab")
-            public static boolean creativeMedallion_tweakCovenSizeTab = true;
+                @Config.Comment("If true, the Oven remembers the result of the last Furnace recipe lookup instead of scanning the whole " +
+                        "smelting recipe list on every tick. Improves performance in big modpacks with a lot of smelting recipes. " +
+                        "It does not change the behaviour of the Oven")
+                @Config.Name("Witches Oven - Tweak Cache Smelting Result")
+                public static boolean witchesOven_tweakCacheSmeltingResult = true;
 
-            @Config.Comment("If true, Spectral Stones won't dupe the entity they contain")
-            @Config.Name("Spectral Stone - Fix Entity Dupe Exploit")
-            public static boolean spectralStone_fixEntityReleaseExploit = true;
+            }
 
-            @Config.Comment("If true, the Icy Needle can also be used in the air instead of having to be used on a block")
-            @Config.Name("Icy Needle - Fix Right-Click in Air")
-            public static boolean icyNeedle_fixRightClickInAir = true;
+            public static class WitchsCauldronTweaks {
 
-            @Config.Comment("If true, set max stack size of all chalk items to 1, regardless of damage. " +
-                    "Workaround for some chalk-stacking related bugs")
-            @Config.Name("Chalk - Tweak Unstackable Chalk")
-            public static boolean itemChalk_tweakUnstackableChalk = false;
+                @Config.Comment("If true, fix player bottling skill increase, which won't happen otherwise.")
+                @Config.Name("Witch's Cauldron - Fix Bottling Skill Increase")
+                public static boolean witchsCauldron_fixBottlingSkillIncrease = true;
 
-            @Config.Comment("If true, the Brew of Erosion item crafted in the kettle will behave exactly like the " +
-                    "Brew of Erosion crafted into the Witch's Cauldron")
-            @Config.Name("Brew of Erosion Item - Tweak Emulate Erosion Brew")
-            public static boolean itemErosionBrew_tweakEmulateBrewEffects = false;
+                @Config.Comment("If true, fix right-clicking on the cauldron with a bucket voiding its contents.")
+                @Config.Name("Witch's Cauldron - Fix Bucket Voiding Brew")
+                public static boolean witchsCauldron_fixBucketVoidingBrew = true;
 
-            @Config.Comment("If true, the Brew of Frost will correctly generate Ice Shields when they hit the upper face of solid ground, " +
-                    "instead of generating 3 floating blocks of ice.")
-            @Config.Name("Brew of Frost Item - Fix Ice Column Generation")
-            public static boolean itemFrostBrew_fixIceColumn = true;
+                @Config.Comment("If true, fixes Cauldron crafting for custom recipes (Crafttweaker, mods' data folders): " +
+                        "ingredients that are also brewing ingredients are no longer refused by the brewing rules, " +
+                        "ingredients that are not brewing ingredients are no longer swallowed without counting, and " +
+                        "recipes that need the same ingredient more than once work instead of miscounting or crashing. " +
+                        "Witchery's own recipes keep their behaviour, except for the crash")
+                @Config.Name("Witch's Cauldron - Fix Custom Recipe Ingredients")
+                public static boolean witchsCauldron_fixCustomRecipeIngredients = true;
 
-            @Config.Comment("If true, enables CraftTweaker integration for all types of Mutandis conversions")
-            @Config.Name("Mutandis - Tweak Enable CraftTweaker Integration")
-            public static boolean mutandis_tweakEnableCraftTweaker = true;
+                @Config.Comment("If true, fixes a dupe where the same item can be tossed into multiple adjacent cauldrons.")
+                @Config.Name("Witch's Cauldron - Fix Multiple Cauldron Dupe")
+                public static boolean witchsCauldron_fixMultipleCauldronDupe = true;
 
-            @Config.Comment("If true, this poppet won't be able to affect players")
-            @Config.Name("Poppet Item - Disable PVP")
-            public static boolean poppetItem_tweakDisablePvP = false;
+                @Config.Comment("If true, fixes an infinite water exploit that works by right-clicking with an empty " +
+                        "bucket an empty cauldron, filling the bucket with water.")
+                @Config.Name("Witch's Cauldron - Fix Unlimited Water")
+                public static boolean witchsCauldron_fixUnlimitedWaterWhenEmpty = true;
 
-            @Config.Comment("If true, this poppet won't be able to affect non-player entities")
-            @Config.Name("Poppet Item - Disable PVE")
-            public static boolean poppetItem_tweakDisablePvE = false;
+                @Config.Comment("If true, enables Crafttweaker integration for Witch's Cauldron. Defaults to true, " +
+                        "as if enabled and not used does not alter Witchery behaviour")
+                @Config.Name("Witch's Cauldron - Tweak Enable Crafttweaker Integration")
+                public static boolean witchsCauldron_tweakCustomHeatSources = true;
 
-            @Config.Comment("If true, a tooltip will be added to all Poppets informing the players about what entities " +
-                    "are affected by the poppet")
-            @Config.Name("Poppet Item - Disable PVE")
-            public static boolean poppetItem_tweakAddTargetRestrictionTooltip = false;
+                @Config.Comment("If true, disables Forge capability system that other mods might add to fluid containers " +
+                        "such as Glass Bottles, as they can create some incompatibilities. This disables such capability " +
+                        "only for Witch's Cauldron, causing it to ignore the capability, rather than disabling it")
+                @Config.Name("Witch's Cauldron - Tweak Disable Fluid Handler Capability")
+                public static boolean witchsCauldron_tweakIgnoreFluidHandlers = false;
 
-            @Config.Comment("If true, fixes a crash that happens when a Poppet Protection Poppet protects its owner")
-            @Config.Name("Poppet Protection Poppet - Fix Crash on Protect")
-            public static boolean poppetProtectionPoppet_fixCrashOnProtect = true;
+                @Config.Comment("If true, sets the glass bottle fluid size to 250 instead of the default 333/334 (depending " +
+                        "if the action is filling or draining the cauldron). This makes numbers cleaner, as now 4 bottles " +
+                        "make up a bucket. Recommended to set to true")
+                @Config.Name("Witch's Cauldron - Tweak Smaller Bottle")
+                public static boolean witchsCauldron_tweakSmallerBottle = false;
 
-            @Config.Comment("Represents the amount of damage that the poppet takes when it protects its owner from a " +
-                    "curse. Default 350 (Vanilla Witchery value). Needs voodooProtectionPoppet_fixCrashOnCurseProtect=true to work")
-            @Config.Name("Poppet Protection Poppet - Tweak Damage Taken on Protect")
-            public static int poppetProtectionPoppet_tweakDamageTakenOnProtect = 350;
+            }
 
-            @Config.Comment("If true, when the Seer Stone is shift-right-clicked Throwing Skills won't be printed, " +
-                    "as it is a mechanic not yet implemented in Witchery: Resurrected")
-            @Config.Name("Seer Stone - Tweak Unprint Throwing Skills")
-            public static boolean seerStone_tweakUnprintThrowingSkill = false;
 
-            @Config.Comment("Tweaks the max item use duration (how many ticks can the item be used for) for Taglock Kits. Used only in conjunction " +
-                    "with Crystal Balls divining feature. Larger values will allow divining a creature for longer")
-            @Config.Name("Seer Stone - Tweak Unprint Throwing Skills")
-            @Config.RangeInt(min = 1, max = 12000)
-            public static int tweakMaxItemUseDuration = 1200;
-
-            @Config.Comment("If true, fixes a crash that happens when a Voodoo Protection Poppet protects its owner")
-            @Config.Name("Voodoo Protection Poppet - Fix Crash on Protect")
-            public static boolean voodooProtectionPoppet_fixCrashOnCurseProtect = true;
-
-            @Config.Comment("Represents the amount of damage that the poppet takes when it protects its owner from a " +
-                    "curse. Default 350 (Vanilla Witchery value). Needs voodooProtectionPoppet_fixCrashOnCurseProtect=true to work")
-            @Config.Name("Voodoo Protection Poppet - Tweak Damage Taken on Protect")
-            public static int voodooProtectionPoppet_tweakDamageTaken = 350;
 
         }
 
-        public static class RitesTweaks {
+        public static class BookTweaks {
 
-            @Config.Comment("Multiplies the damage taken by a Voodoo Protection Poppet when the owner is protected by " +
-                    "this ritual. Default: 6")
-            @Config.Name("Rite of Blight - Tweak Strength")
-            @Config.RangeInt(min = 1, max = 16)
-            public static int blight_tweakStrength = 6;
+            @Config.Comment("If true, tries to fix the placement of the plant rendering in the Herbology Book")
+            @Config.Name("Herbology Book - Fix Plant Rendering")
+            public static boolean herbologyBook_fixPlantRendering = true;
+        }
 
-            @Config.Comment("Multiplies the damage taken by a Voodoo Protection Poppet when the owner is protected by " +
-                    "this ritual. Default: 6")
-            @Config.Name("Rite of Blindness - Tweak Strength")
-            @Config.RangeInt(min = 1, max = 16)
-            public static int blindness_tweakStrength = 6;
+        public static class CircleMagicTweaks {
 
-            @Config.Comment("If true, fixes an edge case when it was not possible to determine the rite's foci's block location")
-            @Config.Name("Rite of Broken Earth - Fix NPE on Null Foci Location")
-            public static boolean brokenEarth_fixNPEOnNullFociLocation = true;
+            
 
-            @Config.Comment("If true, fixes rite conditions that are negated (\"negate\": true) always passing, because the " +
-                    "negation was never applied. With this fix, Rite of Total Eclipse and its portable version can only be " +
-                    "performed during the day, as their data intends. Setting this to false restores the previous behaviour")
-            @Config.Name("Rite Conditions - Fix Negated Conditions")
-            public static boolean riteConditions_fixNegatedConditions = true;
+        }
 
-            @Config.Comment("If true, fixes the 'witchery:copy_data' item return of rites not copying the NBT of the " +
-                    "sacrificed item (the NBT was passed as capability data). The returned item now keeps the NBT of the " +
-                    "sacrificed item. This also affects the rites of W:R that use it (for example, the portable rites that " +
-                    "return an Attuned Stone for a Charged Attuned Stone)")
-            @Config.Name("Rite Item Returns - Fix Copy Data NBT")
-            public static boolean copyDataReturn_fixCopyNbt = true;
+        public static class DimensionTweaks {
 
-            @Config.Comment("If true, fixes the crash that happens when a rite is started with a Seer Stone by a player that " +
-                    "has no coven members (IndexOutOfBoundsException in processCovenSummon). Without coven members the rite " +
-                    "simply starts without the coven summoning stage")
-            @Config.Name("Circle - Fix Seer Stone Crash Without Coven")
-            public static boolean circle_fixCovenSummonWithoutCoven = true;
+            @Config.Comment("Fixes endless Nightmares spawning around players in Spirit World")
+            @Config.Name("Spirit World - Fix Endless Nightmare Spawning")
+            public static boolean spiritWorld_fixNightmareSpawning = true;
 
-            @Config.Comment("If true, a circle can summon more than 6 Coven Witches before a rite (only possible when the " +
-                    "maximum coven size is raised): Witchery only has a position and facing for six witches, and with a " +
-                    "bigger coven the summoning stage crashes the game (ArrayIndexOutOfBoundsException). The additional " +
-                    "witches stand on concentric rings around the circle, looking at its center")
-            @Config.Name("Circle - Fix Summon More Than Six Coven Witches")
-            public static boolean circle_fixCovenSummonPositions = true;
+            @Config.Comment("Tweaks the maximum amount of Nightmares that can spawn around a player in the Spirit World. " +
+                    "The cap is computed per-player, so more players will actually make the cap increase proportionally." +
+                    "NOTE: requires spiritWorld_fixNightmareSpawning set to true, otherwise this does nothing")
+            @Config.Name("Spirit World - Tweak Nightmare Spawn Cap")
+            @Config.RangeInt(min = 0, max = 20)
+            public static int spiritWorld_tweakNightmareSpawnCap = 1;
 
-            @Config.Comment("Blocks of range that each witch of the coven adds to the maximum range at which a rite can be " +
-                    "performed from the circle: the range is (coven size + 1) times this value. Default: 50, as in " +
-                    "Witchery. Lower values mean that more witches are needed to reach the same range. Does not affect " +
-                    "the range of rituals performed with brews")
-            @Config.Name("Circle - Tweak Rite Range Per Witch")
-            @Config.RangeInt(min = 1, max = 100000)
-            public static int circle_tweakRiteRangePerWitch = 50;
+            @Config.Comment("By default, Witchery won't spawn Nightmares if the player has killed one recently. This " +
+                    "tweak allows customizing such delay, expressed in ticks. Default value is 600 ticks")
+            @Config.Name("Spirit World - Tweak Nightmare Spawn Cooldown")
+            @Config.RangeInt(min = 0, max = 6000)
+            public static int spiritWorld_tweakNightmareSpawnCooldown = 600;
 
-            @Config.Comment("If true, fixes circles being recognized as complete when most of the chalk is missing: a single " +
-                    "chalk in the right place was enough for the rite to start. With this fix every piece of the circle " +
-                    "must be drawn, or the rite does not start. Setting this to false restores the previous behaviour")
-            @Config.Name("Circle - Fix Incomplete Circles Recognized")
-            public static boolean circle_fixIncompleteCirclesRecognized = true;
+            @Config.Comment("If true, the items in the extra inventory slots that other mods add to the player (Baubles, Bring Me The Rings " +
+                    "through it, and Cosmetic Armor Reworked) are treated like the rest of the inventory when crossing the Spirit World barrier: the ones that are not allowed " +
+                    "to cross (see the CraftTweaker lists mods.smokeythebandicoot.witcherycompanion.SpiritWorld) are stored and given back when " +
+                    "the player comes back. If false, items in those slots always cross, as in Witchery")
+            @Config.Name("Spirit World - Tweak Extra Slots Follow Transfer Lists")
+            public static boolean spiritWorld_tweakExtraSlotsFollowTransferLists = false;
 
-            @Config.Comment("If true, Rite of Broken Earth will only break things that can be broken with a Brew of " +
-                    "Erosion, including (if enabled) CraftTweaker-defined blockstates")
-            @Config.Name("Rite of Broken Earth - Tweak Align Breakables With Erosion")
-            public static boolean brokenEarth_tweakAlignBreakablesWithErosion = false;
+            @Config.Comment("If true, every Spirit World crossing writes in the log whether the extra slots tweak is enabled, which extra slot " +
+                    "providers (Baubles, Cosmetic Armor...) are registered and which items are stored and given back. Very verbose: use it " +
+                    "only to investigate a problem")
+            @Config.Name("Spirit World - Debug Transfer")
+            public static boolean spiritWorld_debugTransfer = false;
 
-            @Config.Comment("If true, backports from 0.6 a bugfix for the Rite of Binding (Copy Waystone type) where a player " +
-                    "tries to duplicate a bound waystone but the result of the rite is a bound waystone with no location data")
-            @Config.Name("Rite of Binding (Copy Waystone) - Fix Result")
-            public static boolean copyWaystone_fixResult = true;
-
-            @Config.Comment("Multiplies the damage taken by a Voodoo Protection Poppet when the owner is protected by " +
-                    "this ritual. Default: 1. Witchery applies a strength of 1, if the levelBuff is zero, 3 otherwise. " +
-                    "This factor multiplies the value given by Witchery")
-            @Config.Name("Rite Curse Creature - Tweak Strength")
-            @Config.RangeInt(min = 1, max = 16)
-            public static int curseCreature_tweakStrength = 1;
-
-            @Config.Comment("If true, fixes the full coven bonus of the Rite Curse Creature being granted only when the coven " +
-                    "has exactly 6 witches: with a bigger coven (maximum coven size raised) the rite got the smaller " +
-                    "bonus of a coven of 3 or more, so more witches meant a weaker curse. With this fix a coven of 6 or " +
-                    "more gets the full coven bonus. No effect with the default maximum coven size")
-            @Config.Name("Rite Curse Creature - Fix Bonus With Large Coven")
-            public static boolean curseCreature_fixLargeCovenBonus = true;
-
-            @Config.Comment("Multiplies the damage taken by a Voodoo Protection Poppet when the owner is protected by " +
-                    "this ritual. Default: 3")
-            @Config.Name("Rite Curse of The Wolf - Tweak Strength")
-            @Config.RangeInt(min = 1, max = 16)
-            public static int curseOfTheWolf_tweakStrength = 3;
-
-            @Config.Comment("If true, the Rite of Moving Earth disables moving TileEntities, preventing crashes, bugs and dupes")
-            @Config.Name("Rite of Moving Earth - Fix Crash/Dupes while Moving TileEntities")
-            public static boolean movingEarth_tweakDisableMovingTEs = true;
-
-            @Config.Comment("If true, the Rite of Moving Earth won't shift blocks upwards if there are obstructions. This will prevent voiding blocks")
-            @Config.Name("Rite of Moving Earth - Fix Destroying Blocks")
-            public static boolean movingEarth_tweakDisableVoidingBlocks = true;
-
-            @Config.Comment("Set the Ritual of Moving Earth refund policy. Below, the valid values:\n" +
-                    "0: never refound the player (default Witchery Behavior)\n" +
-                    "1: if the ritual doesn't move the upwards by its full extent, refund the player\n" +
-                    "2: refund only if the rite has not moved any block")
-            @Config.Name("Rite of Moving Earth - Tweak Rite Refund Policy")
-            public static int movingEarth_tweakRefundPolicy = 0;
-
-            @Config.Comment("If true, smoke particles and sounds will be played for blocks that won't be moved")
-            @Config.Name("Rite of Moving Earth - Tweak Show Particles On Failure")
-            public static boolean movingEarth_tweakFailIndicators = false;
-
-            @Config.Comment("If true, when player opens a container the Witchery-added NBT for rite of Prior " +
-                    "Incarnation is removed, as it wouldn't be of any use regardless")
-            @Config.Name("Rite of Prior Incarnation - Fix NBT Persisting After Pickup")
+            @Config.Comment("Sets the dimension ID for the Spirit World dimension")
+            @Config.Name("Spirit World - Tweak Dimension ID")
             @Config.RequiresMcRestart
-            public static boolean ritePriorIncarnation_fixNbtNotRemoved = true;
+            public static int spiritWorld_tweakID = 11;
 
-            @Config.Comment("If true, the Rite of Prior Incarnation won't be registered at all. Useful if you have other " +
-                    "mods that provide the same functionality (Open Blocks, Tomb Many Graves, etc)")
-            @Config.Name("Rite of Prior Incarnation - Tweak Disable Rite")
+            @Config.Comment("Sets the dimension ID for the Torment dimension")
+            @Config.Name("Torment - Tweak Dimension ID")
             @Config.RequiresMcRestart
-            public static boolean priorIncarnation_tweakDisableRite = false;
-        }
+            public static int torment_tweakID = 12;
 
-        public static class PotionTweaks {
+            @Config.Comment("If true, nothing can send players to the Torment dimension: not the Lord of Torment, " +
+                    "nor the Torment Portal, nor the Tormentum spell symbol. Players that are already in the Torment " +
+                    "dimension can still leave it. 'Lord of Torment - Tweak Disable Teleportation to Torment' only " +
+                    "covers the Lord of Torment\n. NOTE: if this option is enabled, the 'Lord of Torment - " +
+                    "Tweak Disable Teleportation to Torment' option is ignored, and player won't be teleported to Torment")
+            @Config.Name("Torment - Tweak Disable Teleportation to Torment (All Sources)")
+            public static boolean torment_tweakDisableTeleportation = false;
 
-            @Config.Comment("If true, fixes entities not moving after they have been spawned")
-            @Config.Name("Insanity Potion - Fix Ghost Entities")
-            public static boolean insanity_fixGhostEntities = true;
+            @Config.Comment("Sets the dimension ID for the Mirror dimension")
+            @Config.Name("Mirror - Tweak Dimension ID")
+            @Config.RequiresMcRestart
+            public static int mirror_tweakID = 13;
 
-            @Config.Comment("Tweaks the minimum amplifier level required for the Ill Fitting potion to be able to remove " +
-                    "armor cursed with Curse of Binding. Witchery default is 0 (always able to unequip). Set to -1 to prevent " +
-                    "this potion effect from removing cursed armor.")
-            @Config.Name("Ill Fitting - Tweak Min Strength Curse Of Binding Unequip")
-            public static int illFitting_tweakCurseBindingUnequip = 0;
+            @Config.Comment("Specify a list of Dimension IDs where circle magic (rituals started from Circle Glyphs) is " +
+                    "disabled, like Witchery already does for the Spirit World. Players get the same 'circle magic is being " +
+                    "nullified' message. Rituals that are already active can still be deactivated. An empty list " +
+                    "disables this feature\n. NOTE: Dimensions added by Mystcraft Ages get a different ID every time, so " +
+                    "they can't be listed: use the 'Circle Magic - Tweak Dimension List Is Whitelist' option for them")
+            @Config.Name("Circle Magic - Tweak Dimension List")
+            public static int[] circleMagic_tweakDimensionList = new int[] { };
 
-            @Config.Comment("Fixes Potion of Fortune not working because of wrong TileEntity check")
-            @Config.Name("Fortune Potion - Fix No Effect")
-            public static boolean fortunePotion_fixNoEffect = true;
+            @Config.Comment("If true, 'Circle Magic - Tweak Dimension List' becomes a whitelist: circle magic only works " +
+                    "in the listed Dimensions, and is disabled in all the others (Mystcraft Ages included). For example, " +
+                    "set the list to 0 (Overworld) to only allow circle magic in the Overworld. NOTE: if the list is " +
+                    "empty this option does nothing, so circle magic is never disabled everywhere by mistake")
+            @Config.Name("Circle Magic - Tweak Dimension List Is Whitelist")
+            public static boolean circleMagic_tweakDimensionListIsWhitelist = false;
 
-            @Config.Comment("If true, player in Spectator Mode won't be killed by the Mortal Coil potion, like players in Creative mode")
-            @Config.Name("Mortal Coil - Tweak Spare Spectators")
-            public static boolean mortalCoil_tweakSpareSpectators = false;
 
-            @Config.Comment("Fixes Potion of Resizing not working on players")
-            @Config.Name("Resizing Potion - Fix No Effect On Players")
-            public static boolean resizing_fixEffectOnPlayers = true;
-
-            @Config.Comment("If true, enables custom sizes for the Resizing Potion. Values are defined in this config. " +
-                    "NOTE 1: Enabling this will already chance Witchery default sizes, as they are determined by a formula." +
-                    "NOTE 2: If this value is set to below ~0.42f, the players can x-ray through blocks they are directly " +
-                    "touching and looking towards. Setting values to below this threshold is not recommended." +
-                    "NOTE 3: If this value is set to ~10.0f or higher, the camera will clip into the player's head")
-            @Config.Name("Resizing Potion - Tweak Custom Sizes")
-            public static boolean resizing_tweakCustomSizes = false;
-
-            @Config.Comment("Sets the custom scale for the Smallest size of the resizing potion")
-            @Config.Name("Resizing Potion - Tweak Size Smallest")
-            public static float resizing_tweakCustomSizeSmallest = 0.5f;
-
-            @Config.Comment("Sets the custom scale for the Smaller size of the resizing potion")
-            @Config.Name("Resizing Potion - Tweak Size Smaller")
-            public static float resizing_tweakCustomSizeSmaller = 0.75f;
-
-            @Config.Comment("Sets the custom scale for the Bigger size of the resizing potion")
-            @Config.Name("Resizing Potion - Tweak Size Bigger")
-            public static float resizing_tweakCustomSizeBigger = 1.5f;
-
-            @Config.Comment("Sets the custom scale for the Biggest size of the resizing potion")
-            @Config.Name("Resizing Potion - Tweak Size Biggest")
-            public static float resizing_tweakCustomSizeBiggest = 2.0f;
         }
 
         public static class EntityTweaks {
@@ -1396,11 +1141,172 @@ public class ModConfig {
             public static boolean wingedMonkey_fixAI = true;
         }
 
-        public static class BookTweaks {
+        public static class FetishTweaks {
 
-            @Config.Comment("If true, tries to fix the placement of the plant rendering in the Herbology Book")
-            @Config.Name("Herbology Book - Fix Plant Rendering")
-            public static boolean herbologyBook_fixPlantRendering = true;
+            @Config.Comment("Sets the amount of ticks between Sentinel effect activations")
+            @Config.Name("Sentinel Effect - Tweak Cooldown")
+            public static int infusedSpiritSentinel_tweakCooldown = 600;
+
+            @Config.Comment("Sets the amount of ticks between Twister effect activations")
+            @Config.Name("Twister Effect - Tweak Cooldown")
+            public static int infusedSpiritTwister_tweakCooldown = 10;
+
+        }
+
+        public static class InfusionTweaks {
+
+            @Config.Comment("Configuration for patches related to Overworld Infusion")
+            @Config.Name("Overworld Infusion Tweaks")
+            public static OverworldInfusionTweaks overworldInfusionTweaks;
+
+            @Config.Comment("Fix Soul Infusions progress reset when player dies")
+            @Config.Name("Soul Brews - Fix Persistency After Death")
+            @Config.RequiresMcRestart
+            public static boolean soulBrews_fixPersistency = true;
+
+            @Config.Comment("X-Offset in pixels for the Infusion Energy Bar")
+            @Config.Name("Infusion Energy Bar - Offset X")
+            public static float infusion_tweakEnergyBarOffsetX = 0;
+
+            @Config.Comment("Y-Offset in pixels for the Infusion Energy Bar")
+            @Config.Name("Infusion Energy Bar - Offset Y")
+            public static float infusion_tweakEnergyBarOffsetY = 0;
+
+            @Config.Comment("X-Offset in pixels for the Creature Power Energy Bar")
+            @Config.Name("Infusion Creature Energy Bar - Offset X")
+            public static float infusion_tweakCreatureBarOffsetX = 0;
+
+            @Config.Comment("Y-Offset in pixels for the Creature Power Energy Bar")
+            @Config.Name("Infusion Creature Energy Bar - Offset Y")
+            public static float infusion_tweakCreatureBarOffsetY = 0;
+
+
+            public static class OverworldInfusionTweaks {
+
+                @Config.Comment("If true, enables CraftTweaker compat for Earth Infusion")
+                @Config.Name("Overworld Infusion - Tweak Enable Crafttweaker Compat")
+                @Config.RequiresMcRestart
+                public static boolean overworldInfusion_tweakEnableCrafttweakerCompat = true;
+
+                @Config.Comment("If true, adds more items that are considered 'metallic' and thus can be stolen from other entities/players " +
+                        "using Earth Infusion powers. CraftTweaker compat can remove the added items. Complete list in the Wiki")
+                @Config.Name("Overworld Infusion - Tweak Attract Extra Items")
+                @Config.RequiresMcRestart
+                public static boolean overworldInfusion_tweakAttractExtraItems = true;
+
+                @Config.Comment("If true, adds more blocks that are considered 'rocky' and thus can be thrown as rocks")
+                @Config.Name("Overworld Infusion - Tweak Throw Extra Blocks")
+                @Config.RequiresMcRestart
+                public static boolean overworldInfusion_tweakThrowExtraBlocks = true;
+
+                @Config.Comment("If true, the Overworld Infusion can knockback Metal entities (by default only Iron Golems) " +
+                        "even if they are not working any metal armor. More entities can be added using CraftTweaker.")
+                @Config.Name("Overworld Infusion - Tweak Knockback Metal Entities")
+                public static boolean overworldInfusion_tweakKnockbackMetalEntities = true;
+
+                @Config.Comment("Add here any Ore Dictionary prefixes that might be useful in Ore Transformation. " +
+                        "Witchery only uses 'ingot', which means it transforms oreAbc into ingotAbc. Add more to another fallbacks " +
+                        "so that if ingotAbc does not exist, something else can be returned, like dustAbc. " +
+                        "NOTE: Requires 'Earth Infusion - Tweak Enable Crafttweaker Compat' to be enabled. " +
+                        "NOTE: Blocks transformed by fallback transformation will always be replaced by Stone")
+                @Config.Name("Overworld Infusion - Tweak Ore To Ingot Fallbacks")
+                @Config.RequiresMcRestart
+                public static String[] overworldInfusion_tweakOreToIngotFallbacks = new String[] { "ingot" };
+
+            }
+
+        }
+
+        public static class ItemTweaks {
+
+            @Config.Comment("If true, allows CraftTweaker integration with Bark Belt")
+            @Config.Name("Bark Belt - Tweak Enable Crafttweaker Integration")
+            public static boolean barkBelt_tweakCraftTweakerIntegration = true;
+
+            @Config.Comment("If true, Cane Sword will retain its damage when sheathing/unsheathing")
+            @Config.Name("Cane Sword - Fix Preserve Damage on Unsheathing")
+            public static boolean caneSword_fixDamageOnSheathe = true;
+
+            @Config.Comment("If true, players will be able to use the Creative Medallion even if not in creative mode")
+            @Config.Name("Creative Medallion - Tweak Disable Creative Requirement")
+            public static boolean creativeMedallion_tweakDisableCreativeRequirement = false;
+
+            @Config.Comment("If true, the Creative Medallion has a Coven tab to set the number of witches in the player's coven (also " +
+                    "through the server, so it must be enabled there too). The size is set directly, ignoring the requirements " +
+                    "of the quests and without a Familiar. Meant for testing. The size goes from 0 to the maximum coven size, see " +
+                    "'Coven Witch - Tweak Max Coven Size'")
+            @Config.Name("Creative Medallion - Tweak Coven Size Tab")
+            public static boolean creativeMedallion_tweakCovenSizeTab = true;
+
+            @Config.Comment("If true, Spectral Stones won't dupe the entity they contain")
+            @Config.Name("Spectral Stone - Fix Entity Dupe Exploit")
+            public static boolean spectralStone_fixEntityReleaseExploit = true;
+
+            @Config.Comment("If true, the Icy Needle can also be used in the air instead of having to be used on a block")
+            @Config.Name("Icy Needle - Fix Right-Click in Air")
+            public static boolean icyNeedle_fixRightClickInAir = true;
+
+            @Config.Comment("If true, set max stack size of all chalk items to 1, regardless of damage. " +
+                    "Workaround for some chalk-stacking related bugs")
+            @Config.Name("Chalk - Tweak Unstackable Chalk")
+            public static boolean itemChalk_tweakUnstackableChalk = false;
+
+            @Config.Comment("If true, the Brew of Erosion item crafted in the kettle will behave exactly like the " +
+                    "Brew of Erosion crafted into the Witch's Cauldron")
+            @Config.Name("Brew of Erosion Item - Tweak Emulate Erosion Brew")
+            public static boolean itemErosionBrew_tweakEmulateBrewEffects = false;
+
+            @Config.Comment("If true, the Brew of Frost will correctly generate Ice Shields when they hit the upper face of solid ground, " +
+                    "instead of generating 3 floating blocks of ice.")
+            @Config.Name("Brew of Frost Item - Fix Ice Column Generation")
+            public static boolean itemFrostBrew_fixIceColumn = true;
+
+            @Config.Comment("If true, enables CraftTweaker integration for all types of Mutandis conversions")
+            @Config.Name("Mutandis - Tweak Enable CraftTweaker Integration")
+            public static boolean mutandis_tweakEnableCraftTweaker = true;
+
+            @Config.Comment("If true, this poppet won't be able to affect players")
+            @Config.Name("Poppet Item - Disable PVP")
+            public static boolean poppetItem_tweakDisablePvP = false;
+
+            @Config.Comment("If true, this poppet won't be able to affect non-player entities")
+            @Config.Name("Poppet Item - Disable PVE")
+            public static boolean poppetItem_tweakDisablePvE = false;
+
+            @Config.Comment("If true, a tooltip will be added to all Poppets informing the players about what entities " +
+                    "are affected by the poppet")
+            @Config.Name("Poppet Item - Disable PVE")
+            public static boolean poppetItem_tweakAddTargetRestrictionTooltip = false;
+
+            @Config.Comment("If true, fixes a crash that happens when a Poppet Protection Poppet protects its owner")
+            @Config.Name("Poppet Protection Poppet - Fix Crash on Protect")
+            public static boolean poppetProtectionPoppet_fixCrashOnProtect = true;
+
+            @Config.Comment("Represents the amount of damage that the poppet takes when it protects its owner from a " +
+                    "curse. Default 350 (Vanilla Witchery value). Needs voodooProtectionPoppet_fixCrashOnCurseProtect=true to work")
+            @Config.Name("Poppet Protection Poppet - Tweak Damage Taken on Protect")
+            public static int poppetProtectionPoppet_tweakDamageTakenOnProtect = 350;
+
+            @Config.Comment("If true, when the Seer Stone is shift-right-clicked Throwing Skills won't be printed, " +
+                    "as it is a mechanic not yet implemented in Witchery: Resurrected")
+            @Config.Name("Seer Stone - Tweak Unprint Throwing Skills")
+            public static boolean seerStone_tweakUnprintThrowingSkill = false;
+
+            @Config.Comment("Tweaks the max item use duration (how many ticks can the item be used for) for Taglock Kits. Used only in conjunction " +
+                    "with Crystal Balls divining feature. Larger values will allow divining a creature for longer")
+            @Config.Name("Seer Stone - Tweak Unprint Throwing Skills")
+            @Config.RangeInt(min = 1, max = 12000)
+            public static int tweakMaxItemUseDuration = 1200;
+
+            @Config.Comment("If true, fixes a crash that happens when a Voodoo Protection Poppet protects its owner")
+            @Config.Name("Voodoo Protection Poppet - Fix Crash on Protect")
+            public static boolean voodooProtectionPoppet_fixCrashOnCurseProtect = true;
+
+            @Config.Comment("Represents the amount of damage that the poppet takes when it protects its owner from a " +
+                    "curse. Default 350 (Vanilla Witchery value). Needs voodooProtectionPoppet_fixCrashOnCurseProtect=true to work")
+            @Config.Name("Voodoo Protection Poppet - Tweak Damage Taken on Protect")
+            public static int voodooProtectionPoppet_tweakDamageTaken = 350;
+
         }
 
         public static class LootTweaks {
@@ -1538,76 +1444,276 @@ public class ModConfig {
             public static boolean witchHunter_tweakLootTable = true;
         }
 
-        public static class DimensionTweaks {
+        public static class PotionTweaks {
 
-            @Config.Comment("Fixes endless Nightmares spawning around players in Spirit World")
-            @Config.Name("Spirit World - Fix Endless Nightmare Spawning")
-            public static boolean spiritWorld_fixNightmareSpawning = true;
+            @Config.Comment("If true, fixes entities not moving after they have been spawned")
+            @Config.Name("Insanity Potion - Fix Ghost Entities")
+            public static boolean insanity_fixGhostEntities = true;
 
-            @Config.Comment("Tweaks the maximum amount of Nightmares that can spawn around a player in the Spirit World. " +
-                    "The cap is computed per-player, so more players will actually make the cap increase proportionally." +
-                    "NOTE: requires spiritWorld_fixNightmareSpawning set to true, otherwise this does nothing")
-            @Config.Name("Spirit World - Tweak Nightmare Spawn Cap")
-            @Config.RangeInt(min = 0, max = 20)
-            public static int spiritWorld_tweakNightmareSpawnCap = 1;
+            @Config.Comment("Tweaks the minimum amplifier level required for the Ill Fitting potion to be able to remove " +
+                    "armor cursed with Curse of Binding. Witchery default is 0 (always able to unequip). Set to -1 to prevent " +
+                    "this potion effect from removing cursed armor.")
+            @Config.Name("Ill Fitting - Tweak Min Strength Curse Of Binding Unequip")
+            public static int illFitting_tweakCurseBindingUnequip = 0;
 
-            @Config.Comment("By default, Witchery won't spawn Nightmares if the player has killed one recently. This " +
-                    "tweak allows customizing such delay, expressed in ticks. Default value is 600 ticks")
-            @Config.Name("Spirit World - Tweak Nightmare Spawn Cooldown")
-            @Config.RangeInt(min = 0, max = 6000)
-            public static int spiritWorld_tweakNightmareSpawnCooldown = 600;
+            @Config.Comment("Fixes Potion of Fortune not working because of wrong TileEntity check")
+            @Config.Name("Fortune Potion - Fix No Effect")
+            public static boolean fortunePotion_fixNoEffect = true;
 
-            @Config.Comment("If true, the items in the extra inventory slots that other mods add to the player (Baubles, Bring Me The Rings " +
-                    "through it, and Cosmetic Armor Reworked) are treated like the rest of the inventory when crossing the Spirit World barrier: the ones that are not allowed " +
-                    "to cross (see the CraftTweaker lists mods.smokeythebandicoot.witcherycompanion.SpiritWorld) are stored and given back when " +
-                    "the player comes back. If false, items in those slots always cross, as in Witchery")
-            @Config.Name("Spirit World - Tweak Extra Slots Follow Transfer Lists")
-            public static boolean spiritWorld_tweakExtraSlotsFollowTransferLists = false;
+            @Config.Comment("If true, player in Spectator Mode won't be killed by the Mortal Coil potion, like players in Creative mode")
+            @Config.Name("Mortal Coil - Tweak Spare Spectators")
+            public static boolean mortalCoil_tweakSpareSpectators = false;
 
-            @Config.Comment("If true, every Spirit World crossing writes in the log whether the extra slots tweak is enabled, which extra slot " +
-                    "providers (Baubles, Cosmetic Armor...) are registered and which items are stored and given back. Very verbose: use it " +
-                    "only to investigate a problem")
-            @Config.Name("Spirit World - Debug Transfer")
-            public static boolean spiritWorld_debugTransfer = false;
+            @Config.Comment("Fixes Potion of Resizing not working on players")
+            @Config.Name("Resizing Potion - Fix No Effect On Players")
+            public static boolean resizing_fixEffectOnPlayers = true;
 
-            @Config.Comment("Sets the dimension ID for the Spirit World dimension")
-            @Config.Name("Spirit World - Tweak Dimension ID")
+            @Config.Comment("If true, enables custom sizes for the Resizing Potion. Values are defined in this config. " +
+                    "NOTE 1: Enabling this will already chance Witchery default sizes, as they are determined by a formula." +
+                    "NOTE 2: If this value is set to below ~0.42f, the players can x-ray through blocks they are directly " +
+                    "touching and looking towards. Setting values to below this threshold is not recommended." +
+                    "NOTE 3: If this value is set to ~10.0f or higher, the camera will clip into the player's head")
+            @Config.Name("Resizing Potion - Tweak Custom Sizes")
+            public static boolean resizing_tweakCustomSizes = false;
+
+            @Config.Comment("Sets the custom scale for the Smallest size of the resizing potion")
+            @Config.Name("Resizing Potion - Tweak Size Smallest")
+            public static float resizing_tweakCustomSizeSmallest = 0.5f;
+
+            @Config.Comment("Sets the custom scale for the Smaller size of the resizing potion")
+            @Config.Name("Resizing Potion - Tweak Size Smaller")
+            public static float resizing_tweakCustomSizeSmaller = 0.75f;
+
+            @Config.Comment("Sets the custom scale for the Bigger size of the resizing potion")
+            @Config.Name("Resizing Potion - Tweak Size Bigger")
+            public static float resizing_tweakCustomSizeBigger = 1.5f;
+
+            @Config.Comment("Sets the custom scale for the Biggest size of the resizing potion")
+            @Config.Name("Resizing Potion - Tweak Size Biggest")
+            public static float resizing_tweakCustomSizeBiggest = 2.0f;
+        }
+
+        public static class RitesTweaks {
+
+            @Config.Comment("Multiplies the damage taken by a Voodoo Protection Poppet when the owner is protected by " +
+                    "this ritual. Default: 6")
+            @Config.Name("Rite of Blight - Tweak Strength")
+            @Config.RangeInt(min = 1, max = 16)
+            public static int blight_tweakStrength = 6;
+
+            @Config.Comment("Multiplies the damage taken by a Voodoo Protection Poppet when the owner is protected by " +
+                    "this ritual. Default: 6")
+            @Config.Name("Rite of Blindness - Tweak Strength")
+            @Config.RangeInt(min = 1, max = 16)
+            public static int blindness_tweakStrength = 6;
+
+            @Config.Comment("If true, fixes an edge case when it was not possible to determine the rite's foci's block location")
+            @Config.Name("Rite of Broken Earth - Fix NPE on Null Foci Location")
+            public static boolean brokenEarth_fixNPEOnNullFociLocation = true;
+
+            @Config.Comment("If true, fixes rite conditions that are negated (\"negate\": true) always passing, because the " +
+                    "negation was never applied. With this fix, Rite of Total Eclipse and its portable version can only be " +
+                    "performed during the day, as their data intends. Setting this to false restores the previous behaviour")
+            @Config.Name("Rite Conditions - Fix Negated Conditions")
+            public static boolean riteConditions_fixNegatedConditions = true;
+
+            @Config.Comment("If true, fixes the 'witchery:copy_data' item return of rites not copying the NBT of the " +
+                    "sacrificed item (the NBT was passed as capability data). The returned item now keeps the NBT of the " +
+                    "sacrificed item. This also affects the rites of W:R that use it (for example, the portable rites that " +
+                    "return an Attuned Stone for a Charged Attuned Stone)")
+            @Config.Name("Rite Item Returns - Fix Copy Data NBT")
+            public static boolean copyDataReturn_fixCopyNbt = true;
+
+            @Config.Comment("If true, fixes the crash that happens when a rite is started with a Seer Stone by a player that " +
+                    "has no coven members (IndexOutOfBoundsException in processCovenSummon). Without coven members the rite " +
+                    "simply starts without the coven summoning stage")
+            @Config.Name("Circle - Fix Seer Stone Crash Without Coven")
+            public static boolean circle_fixCovenSummonWithoutCoven = true;
+
+            @Config.Comment("If true, a circle can summon more than 6 Coven Witches before a rite (only possible when the " +
+                    "maximum coven size is raised): Witchery only has a position and facing for six witches, and with a " +
+                    "bigger coven the summoning stage crashes the game (ArrayIndexOutOfBoundsException). The additional " +
+                    "witches stand on concentric rings around the circle, looking at its center")
+            @Config.Name("Circle - Fix Summon More Than Six Coven Witches")
+            public static boolean circle_fixCovenSummonPositions = true;
+
+            @Config.Comment("Blocks of range that each witch of the coven adds to the maximum range at which a rite can be " +
+                    "performed from the circle: the range is (coven size + 1) times this value. Default: 50, as in " +
+                    "Witchery. Lower values mean that more witches are needed to reach the same range. Does not affect " +
+                    "the range of rituals performed with brews")
+            @Config.Name("Circle - Tweak Rite Range Per Witch")
+            @Config.RangeInt(min = 1, max = 100000)
+            public static int circle_tweakRiteRangePerWitch = 50;
+
+            @Config.Comment("If true, fixes circles being recognized as complete when most of the chalk is missing: a single " +
+                    "chalk in the right place was enough for the rite to start. With this fix every piece of the circle " +
+                    "must be drawn, or the rite does not start. Setting this to false restores the previous behaviour")
+            @Config.Name("Circle - Fix Incomplete Circles Recognized")
+            public static boolean circle_fixIncompleteCirclesRecognized = true;
+
+            @Config.Comment("If true, Rite of Broken Earth will only break things that can be broken with a Brew of " +
+                    "Erosion, including (if enabled) CraftTweaker-defined blockstates")
+            @Config.Name("Rite of Broken Earth - Tweak Align Breakables With Erosion")
+            public static boolean brokenEarth_tweakAlignBreakablesWithErosion = false;
+
+            @Config.Comment("If true, backports from 0.6 a bugfix for the Rite of Binding (Copy Waystone type) where a player " +
+                    "tries to duplicate a bound waystone but the result of the rite is a bound waystone with no location data")
+            @Config.Name("Rite of Binding (Copy Waystone) - Fix Result")
+            public static boolean copyWaystone_fixResult = true;
+
+            @Config.Comment("Multiplies the damage taken by a Voodoo Protection Poppet when the owner is protected by " +
+                    "this ritual. Default: 1. Witchery applies a strength of 1, if the levelBuff is zero, 3 otherwise. " +
+                    "This factor multiplies the value given by Witchery")
+            @Config.Name("Rite Curse Creature - Tweak Strength")
+            @Config.RangeInt(min = 1, max = 16)
+            public static int curseCreature_tweakStrength = 1;
+
+            @Config.Comment("If true, fixes the full coven bonus of the Rite Curse Creature being granted only when the coven " +
+                    "has exactly 6 witches: with a bigger coven (maximum coven size raised) the rite got the smaller " +
+                    "bonus of a coven of 3 or more, so more witches meant a weaker curse. With this fix a coven of 6 or " +
+                    "more gets the full coven bonus. No effect with the default maximum coven size")
+            @Config.Name("Rite Curse Creature - Fix Bonus With Large Coven")
+            public static boolean curseCreature_fixLargeCovenBonus = true;
+
+            @Config.Comment("Multiplies the damage taken by a Voodoo Protection Poppet when the owner is protected by " +
+                    "this ritual. Default: 3")
+            @Config.Name("Rite Curse of The Wolf - Tweak Strength")
+            @Config.RangeInt(min = 1, max = 16)
+            public static int curseOfTheWolf_tweakStrength = 3;
+
+            @Config.Comment("If true, the Rite of Moving Earth disables moving TileEntities, preventing crashes, bugs and dupes")
+            @Config.Name("Rite of Moving Earth - Fix Crash/Dupes while Moving TileEntities")
+            public static boolean movingEarth_tweakDisableMovingTEs = true;
+
+            @Config.Comment("If true, the Rite of Moving Earth won't shift blocks upwards if there are obstructions. This will prevent voiding blocks")
+            @Config.Name("Rite of Moving Earth - Fix Destroying Blocks")
+            public static boolean movingEarth_tweakDisableVoidingBlocks = true;
+
+            @Config.Comment("Set the Ritual of Moving Earth refund policy. Below, the valid values:\n" +
+                    "0: never refound the player (default Witchery Behavior)\n" +
+                    "1: if the ritual doesn't move the upwards by its full extent, refund the player\n" +
+                    "2: refund only if the rite has not moved any block")
+            @Config.Name("Rite of Moving Earth - Tweak Rite Refund Policy")
+            public static int movingEarth_tweakRefundPolicy = 0;
+
+            @Config.Comment("If true, smoke particles and sounds will be played for blocks that won't be moved")
+            @Config.Name("Rite of Moving Earth - Tweak Show Particles On Failure")
+            public static boolean movingEarth_tweakFailIndicators = false;
+
+            @Config.Comment("If true, when player opens a container the Witchery-added NBT for rite of Prior " +
+                    "Incarnation is removed, as it wouldn't be of any use regardless")
+            @Config.Name("Rite of Prior Incarnation - Fix NBT Persisting After Pickup")
             @Config.RequiresMcRestart
-            public static int spiritWorld_tweakID = 11;
+            public static boolean ritePriorIncarnation_fixNbtNotRemoved = true;
 
-            @Config.Comment("Sets the dimension ID for the Torment dimension")
-            @Config.Name("Torment - Tweak Dimension ID")
+            @Config.Comment("If true, the Rite of Prior Incarnation won't be registered at all. Useful if you have other " +
+                    "mods that provide the same functionality (Open Blocks, Tomb Many Graves, etc)")
+            @Config.Name("Rite of Prior Incarnation - Tweak Disable Rite")
             @Config.RequiresMcRestart
-            public static int torment_tweakID = 12;
+            public static boolean priorIncarnation_tweakDisableRite = false;
+        }
 
-            @Config.Comment("If true, nothing can send players to the Torment dimension: not the Lord of Torment, " +
-                    "nor the Torment Portal, nor the Tormentum spell symbol. Players that are already in the Torment " +
-                    "dimension can still leave it. 'Lord of Torment - Tweak Disable Teleportation to Torment' only " +
-                    "covers the Lord of Torment\n. NOTE: if this option is enabled, the 'Lord of Torment - " +
-                    "Tweak Disable Teleportation to Torment' option is ignored, and player won't be teleported to Torment")
-            @Config.Name("Torment - Tweak Disable Teleportation to Torment (All Sources)")
-            public static boolean torment_tweakDisableTeleportation = false;
+        public static class ShapeShiftingTweaks {
 
-            @Config.Comment("Sets the dimension ID for the Mirror dimension")
-            @Config.Name("Mirror - Tweak Dimension ID")
+            @Config.Comment("Fix 'ghost entities' being rendered in world when player changes dimension")
+            @Config.Name("Shape Shifting - Fix Floating Entities")
+            public static boolean shapeShift_fixFloatingEntities = true;
+
+            @Config.Comment("If true, when player shapeshifts into a form that has more HP, its health percentage is preserved")
+            @Config.Name("Shape Shifting - Tweak Preserve HP Ratio on Transform")
+            public static boolean shapeShift_tweakPreserveHpPercentOnTransform = false;
+
+            @Config.Comment("If true, when player transforms back into its normal form, its health percentage is preserved")
+            @Config.Name("Shape Shifting - Tweak Preserve HP Ratio on De-transform")
+            public static boolean shapeShift_tweakPreserveHpPercentOnDetransform = false;
+
+            @Config.Comment("Disallow Elytra usage when the entity is Resized or Transformed")
+            @Config.Name("Elytra - Disallow When Resized Or Transformed")
+            public static boolean tweak_disallowElytraWhenTransformedOrResized = true;
+
+        }
+
+        public static class SpellTweaks {
+
+            @Config.Comment("Configuration for patches related to Avada Kedavra")
+            @Config.Name("Avada Kedavra Tweaks")
+            public static AvadaKedavraTweaks avadaKedavra;
+
+            @Config.Comment("Configuration for patches related to other spells")
+            @Config.Name("Other Spells Tweaks")
+            public static OtherSpellTweaks others;
+
+
+            @Config.Comment("Fix crash an Entity (such as Lord of Torment, or Lilith) uses a Spell that has been disabled. " +
+                    "As a side effect of enabling this, spell projectiles will have a default size and a random color.")
+            @Config.Name("Spell Effect Render - Fix Crash On Disabled Spell Cast")
+            public static boolean renderSpellEffect_fixCrashOnDisabledSpell = true;
+
+            @Config.Comment("If true, reduces to a single line an exception logging occuring because a Spell Effect " +
+                    "has been disabled in config. As the log spam only happens at load-time, this option requires a MC restart")
+            @Config.Name("Spell Effect - Tweak Reduce Logging On Disabled Effects")
             @Config.RequiresMcRestart
-            public static int mirror_tweakID = 13;
+            public static boolean spellEffect_tweakMuteLogSpamOnDisable = true;
 
-            @Config.Comment("Specify a list of Dimension IDs where circle magic (rituals started from Circle Glyphs) is " +
-                    "disabled, like Witchery already does for the Spirit World. Players get the same 'circle magic is being " +
-                    "nullified' message. Rituals that are already active can still be deactivated. An empty list " +
-                    "disables this feature\n. NOTE: Dimensions added by Mystcraft Ages get a different ID every time, so " +
-                    "they can't be listed: use the 'Circle Magic - Tweak Dimension List Is Whitelist' option for them")
-            @Config.Name("Circle Magic - Tweak Dimension List")
-            public static int[] circleMagic_tweakDimensionList = new int[] { };
 
-            @Config.Comment("If true, 'Circle Magic - Tweak Dimension List' becomes a whitelist: circle magic only works " +
-                    "in the listed Dimensions, and is disabled in all the others (Mystcraft Ages included). For example, " +
-                    "set the list to 0 (Overworld) to only allow circle magic in the Overworld. NOTE: if the list is " +
-                    "empty this option does nothing, so circle magic is never disabled everywhere by mistake")
-            @Config.Name("Circle Magic - Tweak Dimension List Is Whitelist")
-            public static boolean circleMagic_tweakDimensionListIsWhitelist = false;
+            public static class AvadaKedavraTweaks {
 
+                @Config.Comment("If true, players in creative can kill everything with Avada Kedavra")
+                @Config.Name("Avada Kadavra Symbol Effect - Tweak Creative Instakill")
+                @Config.RequiresMcRestart
+                public static boolean avadaKedavra_tweakAlwaysInstakillWhenInCreative = true;
+
+                @Config.Comment("Sets the behavior for when an Avada Kedavra hits Players. Set to -1 to insta-kill, 0 to do " +
+                        "nothing, or specify an amount of damage. Default -1")
+                @Config.Name("Avada Kadavra Symbol Effect - Player Damage")
+                @Config.RequiresMcRestart
+                public static float avadaKedavra_tweakPlayerDamage = -1.0f;
+
+                @Config.Comment("Sets the behavior for when an Avada Kedavra hits Golems. Set to -1 to insta-kill, 0 to do " +
+                        "nothing, or specify an amount of damage. Default 200")
+                @Config.Name("Avada Kadavra Symbol Effect - Golem Damage")
+                @Config.RequiresMcRestart
+                public static float avadaKedavra_tweakGolemDamage = 200.0f;
+
+                @Config.Comment("Sets the behavior for when an Avada Kedavra hits Witches. Set to -1 to insta-kill, 0 to do " +
+                        "nothing, or specify an amount of damage. Default -1")
+                @Config.Name("Avada Kadavra Symbol Effect - Witch Damage")
+                @Config.RequiresMcRestart
+                public static float avadaKedavra_tweakWitchDamage = 200.0f;
+
+                @Config.Comment("Sets the behavior for when an Avada Kedavra hits Demons. Set to -1 to insta-kill, 0 to do " +
+                        "nothing, or specify an amount of damage")
+                @Config.Name("Avada Kadavra Symbol Effect - Demon Damage")
+                @Config.RequiresMcRestart
+                public static float avadaKedavra_tweakDemonDamage = 25.0f;
+
+                @Config.Comment("Sets the behavior for when an Avada Kedavra hits Bosses. Set to -1 to insta-kill, 0 to do " +
+                        "nothing, or specify an amount of damage")
+                @Config.Name("Avada Kadavra Symbol Effect - Boss Damage")
+                @Config.RequiresMcRestart
+                public static float avadaKedavra_tweakBossDamage = 25.0f;
+
+                @Config.Comment("Sets the behavior for when an Avada Kedavra hits anything else from the above. Set to -1 " +
+                        "to insta-kill, 0 to do nothing, or specify an amount of damage")
+                @Config.Name("Avada Kadavra Symbol Effect - Standard Damage")
+                @Config.RequiresMcRestart
+                public static float avadaKedavra_tweakNormalDamage = 200.0f;
+
+            }
+
+            public static class OtherSpellTweaks {
+
+                @Config.Comment("Fixes weird behaviour when Alohomora is used on Rowan Doors")
+                @Config.Name("Alohomora Symbol Effect - Fix Effect On Rowan Doors")
+                @Config.RequiresMcRestart
+                public static boolean alohomora_fixOnRowanDoors = true;
+
+                @Config.Comment("Fixes doors having different hinge position and facing on transformation")
+                @Config.Name("Colloportus Symbol Effect - Fix Preserve Door Properties")
+                @Config.RequiresMcRestart
+                public static boolean colloportus_fixPreserveDoorProperties = true;
+
+            }
 
         }
 
@@ -1695,6 +1801,7 @@ public class ModConfig {
             public static boolean chunkPOI_fixCubicChunksIncompat = true;
 
         }
+
     }
 
     public static class IntegrationConfigurations {

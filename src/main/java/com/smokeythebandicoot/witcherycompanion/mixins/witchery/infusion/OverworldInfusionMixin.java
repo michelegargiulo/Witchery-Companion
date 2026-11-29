@@ -70,7 +70,7 @@ public abstract class OverworldInfusionMixin extends Infusion {
     /** Injects EarthInfusionAPI for throwable blocks **/
     @Inject(method = "isThrowableRock", remap = false, at = @At("HEAD"), cancellable = true)
     private void injectEarthInfusionApiOnThrow(World world, BlockPos pos, EnumFacing sideHit, CallbackInfoReturnable<Boolean> cir) {
-        if (ModConfig.PatchesConfiguration.InfusionTweaks.overworldInfusion_tweakEnableCrafttweakerCompat) {
+        if (ModConfig.PatchesConfiguration.InfusionTweaks.OverworldInfusionTweaks.overworldInfusion_tweakEnableCrafttweakerCompat) {
             cir.setReturnValue(
                     OverworldInfusionApi.isThrowable(world.getBlockState(pos)) && // Is valid material
                     !world.getBlockState(pos.offset(sideHit.getOpposite())).getMaterial().isSolid() // No obstructions
@@ -154,7 +154,7 @@ public abstract class OverworldInfusionMixin extends Infusion {
     @WrapOperation(method = "onLeftClickEntity", remap = false, at = @At(value = "INVOKE", remap = false,
             target = "Lnet/msrandom/witchery/util/EarthItems;isMatch(Lnet/minecraft/item/ItemStack;)Z"))
     private boolean injectMetalEntityPulling(EarthItems instance, ItemStack stack, Operation<Boolean> original) {
-        if (ModConfig.PatchesConfiguration.InfusionTweaks.overworldInfusion_tweakEnableCrafttweakerCompat) {
+        if (ModConfig.PatchesConfiguration.InfusionTweaks.OverworldInfusionTweaks.overworldInfusion_tweakEnableCrafttweakerCompat) {
             // If entity belongs to registry, then return true
             // NOTE: no need to check if captured entity is null, as it is done API-side
             if (OverworldInfusionApi.isMetalEntity(witcherycompanion$capturedLeftClickedEntity)) {

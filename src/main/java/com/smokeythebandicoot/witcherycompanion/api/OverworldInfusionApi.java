@@ -71,7 +71,7 @@ public class OverworldInfusionApi {
         addMetalItem(Items.GOLDEN_CHESTPLATE);
         addMetalItem(Items.GOLDEN_HELMET);
 
-        if (InfusionTweaks.overworldInfusion_tweakAttractExtraItems) {
+        if (InfusionTweaks.OverworldInfusionTweaks.overworldInfusion_tweakAttractExtraItems) {
 
             // Other items
             addMetalItem(Items.SHEARS);
@@ -177,7 +177,7 @@ public class OverworldInfusionApi {
         throwableBlocks.add(Blocks.SANDSTONE_STAIRS);
         throwableBlocks.add(Blocks.NETHER_BRICK_STAIRS);
 
-        if (InfusionTweaks.overworldInfusion_tweakThrowExtraBlocks) {
+        if (InfusionTweaks.OverworldInfusionTweaks.overworldInfusion_tweakThrowExtraBlocks) {
             // Missing pieces
             throwableBlocks.add(Blocks.STONE_SLAB2);
             throwableBlocks.add(Blocks.DOUBLE_STONE_SLAB);
@@ -243,7 +243,7 @@ public class OverworldInfusionApi {
     private static void initMetalEntities() {
         metalEntities = new HashSet<>();
 
-        if (InfusionTweaks.overworldInfusion_tweakKnockbackMetalEntities) {
+        if (InfusionTweaks.OverworldInfusionTweaks.overworldInfusion_tweakKnockbackMetalEntities) {
             metalEntities.add(EntityList.getKey(EntityIronGolem.class));
         }
     }
@@ -366,7 +366,7 @@ public class OverworldInfusionApi {
         for (int oreID : oreIDs) {
             String oreName = OreDictionary.getOreName(oreID);
             if (oreName.startsWith("ore")) {
-                for (String replacement : InfusionTweaks.overworldInfusion_tweakOreToIngotFallbacks) {
+                for (String replacement : InfusionTweaks.OverworldInfusionTweaks.overworldInfusion_tweakOreToIngotFallbacks) {
                     String resultName = oreName.replace("ore", replacement);
                     if (OreDictionary.doesOreNameExist(resultName)) {
                         List<ItemStack> resultStacks = OreDictionary.getOres(resultName);

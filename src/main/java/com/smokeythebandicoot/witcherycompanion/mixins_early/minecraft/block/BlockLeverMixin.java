@@ -48,8 +48,8 @@ public abstract class BlockLeverMixin extends Block implements ICursableTrigger 
 
     @Override
     public boolean isTriggerEnabled() {
-        return TriggeredDispersalTweaks.enable_dispersalRework &&
-                TriggeredDispersalTweaks.enable_lever;
+        return TriggeredDispersalTweaks.triggeredDispersal_enableRework &&
+                TriggeredDispersalTweaks.triggeredDispersal_enableLever;
     }
 
 }

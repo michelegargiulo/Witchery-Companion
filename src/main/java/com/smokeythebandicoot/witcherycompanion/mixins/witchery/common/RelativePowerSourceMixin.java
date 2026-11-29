@@ -25,7 +25,7 @@ public abstract class RelativePowerSourceMixin {
 
     @Inject(method = "isInWorld", at = @At("HEAD"), remap = false, cancellable = true)
     private void WPisInWorld(World world, CallbackInfoReturnable<Boolean> cir) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.altar_fixPowerSourcePersistency) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.AltarTweaks.altar_fixPowerSourcePersistency) {
             if (world == null || world.isRemote || this.powerSource.getCurrentWorld() == null)
                 cir.setReturnValue(false);
             cir.setReturnValue(world.getWorldType().getId() == this.powerSource.getCurrentWorld().getWorldType().getId());

@@ -23,7 +23,7 @@ public abstract class BlockWitchesOvenMixin {
             value = "INVOKE", target = "Ljava/util/Random;nextDouble()D", ordinal = 0))
     private double fixBurningParticlesHeight(Random instance, Operation<Double> original) {
         double result = original.call(instance);
-        if (ModConfig.PatchesConfiguration.BlockTweaks.witchesOven_fixBurningParticlesHeight) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.WitchesOvenTweaks.witchesOven_fixBurningParticlesHeight) {
             return result + 0.67;
         }
         return result;

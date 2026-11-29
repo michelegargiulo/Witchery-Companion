@@ -41,8 +41,8 @@ public abstract class BlockTrapDoorMixin extends Block implements ICursableTrigg
 
     @Override
     public boolean isTriggerEnabled() {
-        return TriggeredDispersalTweaks.enable_dispersalRework &&
-                TriggeredDispersalTweaks.enable_trapdoor;
+        return TriggeredDispersalTweaks.triggeredDispersal_enableRework &&
+                TriggeredDispersalTweaks.triggeredDispersal_enableTrapdoor;
     }
 
 }

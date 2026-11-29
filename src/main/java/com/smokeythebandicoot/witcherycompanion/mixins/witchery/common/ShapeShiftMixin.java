@@ -7,7 +7,6 @@ import com.smokeythebandicoot.witcherycompanion.api.vanillaaccessors.player.IEnt
 import com.smokeythebandicoot.witcherycompanion.api.progress.ProgressUtils;
 import com.smokeythebandicoot.witcherycompanion.api.progress.WitcheryProgressEvent;
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig;
-import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.CommonTweaks;
 import com.smokeythebandicoot.witcherycompanion.integrations.morph.MorphIntegration;
 import com.smokeythebandicoot.witcherycompanion.utils.Mods;
 import net.minecraft.entity.Entity;
@@ -84,7 +83,7 @@ public abstract class ShapeShiftMixin {
                 }
 
                 /** [Bugfix] Fix floating entities **/
-                if (CommonTweaks.shapeShift_fixFloatingEntities) {
+                if (ModConfig.PatchesConfiguration.ShapeShiftingTweaks.shapeShift_fixFloatingEntities) {
                     if (player instanceof EntityPlayerMP) {
                         EntityPlayerMP playerMP = ((EntityPlayerMP)player);
                         if (playerMP.connection != null)
@@ -104,7 +103,7 @@ public abstract class ShapeShiftMixin {
     @WrapOperation(method = "updatePlayerState", remap = false, at = @At(value = "INVOKE", remap = true,
             target = "Lnet/minecraft/entity/player/EntityPlayer;sendPlayerAbilities()V"))
     private void avoidUpdatingPlayerAbilitiesUpdate(EntityPlayer instance, Operation<Void> original) {
-        if (CommonTweaks.shapeShift_fixFloatingEntities) {
+        if (ModConfig.PatchesConfiguration.ShapeShiftingTweaks.shapeShift_fixFloatingEntities) {
             if (instance instanceof EntityPlayerMP) {
                 EntityPlayerMP playerMP = ((EntityPlayerMP)instance);
                 playerMP.connection.sendPacket(new SPacketPlayerAbilities(playerMP.capabilities));
@@ -119,7 +118,7 @@ public abstract class ShapeShiftMixin {
     @Inject(method = "initCurrentShift(Lnet/minecraft/entity/EntityLivingBase;Lnet/minecraft/entity/player/EntityPlayer;Z)V", remap = false, at = @At(value = "INVOKE", remap = false, ordinal = 2, shift = At.Shift.BEFORE,
             target = "Lnet/msrandom/witchery/common/ShapeShift;applyModifier(Lnet/minecraft/entity/ai/attributes/IAttribute;Lnet/minecraft/entity/ai/attributes/AttributeModifier;DLnet/minecraft/entity/ai/attributes/AbstractAttributeMap;)V"))
     private void preserveHpPercentageOnTransform(EntityLivingBase entity, EntityPlayer player, boolean applyDamage, CallbackInfo ci) {
-        if (CommonTweaks.shapeShift_tweakPreserveHpPercentOnTransform) {
+        if (ModConfig.PatchesConfiguration.ShapeShiftingTweaks.shapeShift_tweakPreserveHpPercentOnTransform) {
             witchery_Patcher$preserveData(player);
         }
     }
@@ -129,7 +128,7 @@ public abstract class ShapeShiftMixin {
             target = "Lnet/msrandom/witchery/common/ShapeShift;applyModifier(Lnet/minecraft/entity/ai/attributes/IAttribute;Lnet/minecraft/entity/ai/attributes/AttributeModifier;DLnet/minecraft/entity/ai/attributes/AbstractAttributeMap;)V"))
     private void restoreHpPercentageOnTransform(ShapeShift instance, IAttribute attribute, AttributeModifier modifier, double modification, AbstractAttributeMap playerAttributes, Operation<Void> original) {
         original.call(instance, attribute, modifier, modification, playerAttributes);
-        if (CommonTweaks.shapeShift_tweakPreserveHpPercentOnTransform) {
+        if (ModConfig.PatchesConfiguration.ShapeShiftingTweaks.shapeShift_tweakPreserveHpPercentOnTransform) {
             witchery_Patcher$restoreData();
         }
     }
@@ -139,7 +138,7 @@ public abstract class ShapeShiftMixin {
     @Inject(method = "initCurrentShift(Lnet/minecraft/entity/EntityLivingBase;Lnet/minecraft/entity/player/EntityPlayer;Z)V", remap = false, at = @At(value = "INVOKE", remap = false, ordinal = 2, shift = At.Shift.BEFORE,
             target = "Lnet/msrandom/witchery/common/ShapeShift;removeModifier(Lnet/minecraft/entity/ai/attributes/IAttribute;Lnet/minecraft/entity/ai/attributes/AttributeModifier;Lnet/minecraft/entity/ai/attributes/AbstractAttributeMap;)V"))
     private void preserveHpPercentageOnDetransform(EntityLivingBase entity, EntityPlayer player, boolean applyDamage, CallbackInfo ci) {
-        if (CommonTweaks.shapeShift_tweakPreserveHpPercentOnDetransform) {
+        if (ModConfig.PatchesConfiguration.ShapeShiftingTweaks.shapeShift_tweakPreserveHpPercentOnDetransform) {
             witchery_Patcher$preserveData(player);
         }
     }
@@ -149,7 +148,7 @@ public abstract class ShapeShiftMixin {
             target = "Lnet/msrandom/witchery/common/ShapeShift;removeModifier(Lnet/minecraft/entity/ai/attributes/IAttribute;Lnet/minecraft/entity/ai/attributes/AttributeModifier;Lnet/minecraft/entity/ai/attributes/AbstractAttributeMap;)V"))
     private void restoreHpPercentageOnDetransform(ShapeShift instance, IAttribute attribute, AttributeModifier modifier, AbstractAttributeMap playerAttributes, Operation<Void> original) {
         original.call(instance, attribute, modifier, playerAttributes);
-        if (CommonTweaks.shapeShift_tweakPreserveHpPercentOnDetransform) {
+        if (ModConfig.PatchesConfiguration.ShapeShiftingTweaks.shapeShift_tweakPreserveHpPercentOnDetransform) {
             witchery_Patcher$restoreData();
         }
     }

@@ -27,7 +27,7 @@ public abstract class ItemKobolditePentacleMixin {
     @Inject(method = "onItemUse", remap = true, cancellable = true, at = @At("HEAD"))
     private void witcherycompanion$skipPlacementIfNotAllowed(EntityPlayer player, World world, BlockPos pos, EnumHand hand, EnumFacing facing,
                                                              float hitX, float hitY, float hitZ, CallbackInfoReturnable<EnumActionResult> cir) {
-        if (BlockTweaks.placedItems_tweakEnableCrafttweakerCompat &&
+        if (BlockTweaks.AltarTweaks.placedItems_tweakEnableCrafttweakerCompat &&
                 PlacedItemApi.shouldBlockNativePlacement(player, world, pos, hand, facing)) {
             cir.setReturnValue(EnumActionResult.PASS);
         }

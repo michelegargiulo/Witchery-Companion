@@ -41,7 +41,7 @@ public class BlockFenceGateMixin extends BlockHorizontal implements ICursableTri
 
     @Override
     public boolean isTriggerEnabled() {
-        return TriggeredDispersalTweaks.enable_dispersalRework &&
-                TriggeredDispersalTweaks.enable_fenceGate;
+        return TriggeredDispersalTweaks.triggeredDispersal_enableRework &&
+                TriggeredDispersalTweaks.triggeredDispersal_enableFenceGate;
     }
 }

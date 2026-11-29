@@ -72,7 +72,7 @@ public abstract class TileEntityCauldronMixin implements ITileEntityCauldronAcce
     @WrapOperation(method = "update", remap = true,
         at = @At(value = "INVOKE", target = "Lnet/minecraft/block/state/IBlockState;getBlock()Lnet/minecraft/block/Block;", remap = true))
     public Block injectHeatSourcesApi(IBlockState instance, Operation<Block> original) {
-        if (BlockTweaks.witchsCauldron_tweakCustomHeatSources) {
+        if (BlockTweaks.WitchsCauldronTweaks.witchsCauldron_tweakCustomHeatSources) {
             return CauldronApi.isHeatSource(instance) ? CauldronApi.getFireBlock() : Blocks.AIR;
         }
         return original.call(instance);
@@ -84,7 +84,7 @@ public abstract class TileEntityCauldronMixin implements ITileEntityCauldronAcce
      brew, because other fluids might have different NBTs */
     @Inject(method = "getTankProperties", remap = false, cancellable = true, at = @At("HEAD"))
     public void fixUnlimitedWaterExploit(CallbackInfoReturnable<IFluidTankProperties[]> cir) {
-        if (BlockTweaks.witchsCauldron_fixUnlimitedWaterWhenEmpty) {
+        if (BlockTweaks.WitchsCauldronTweaks.witchsCauldron_fixUnlimitedWaterWhenEmpty) {
             FluidStack fluidStack = null;
             if (this.brewData.getActions().size() > 0) {
                 fluidStack = new FluidStack(WitcheryFluids.BREW, 3000);

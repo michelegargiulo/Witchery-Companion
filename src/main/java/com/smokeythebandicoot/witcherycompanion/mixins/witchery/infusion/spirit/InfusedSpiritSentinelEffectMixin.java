@@ -12,7 +12,7 @@ public class InfusedSpiritSentinelEffectMixin {
 
     @Inject(method = "getCooldownTicks", remap = false, cancellable = true, at = @At("HEAD"))
     public void tweakCooldown(CallbackInfoReturnable<Integer> cir) {
-        cir.setReturnValue(ModConfig.PatchesConfiguration.InfusionTweaks.infusedSpiritSentinel_tweakCooldown);
+        cir.setReturnValue(ModConfig.PatchesConfiguration.FetishTweaks.infusedSpiritSentinel_tweakCooldown);
     }
 
 }

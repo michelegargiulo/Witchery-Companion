@@ -4,18 +4,15 @@ import com.smokeythebandicoot.witcherycompanion.api.dispersaltrigger.IProxedCurs
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig;
 import com.smokeythebandicoot.witcherycompanion.api.dispersaltrigger.ICursableTrigger;
 import com.smokeythebandicoot.witcherycompanion.patches.triggerdispersal.TileEntityCursedTrigger;
-import com.smokeythebandicoot.witcherycompanion.utils.Utils;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.world.World;
 import net.msrandom.witchery.brewing.ModifiersImpact;
 import net.msrandom.witchery.brewing.TriggeredDispersal;
 import net.msrandom.witchery.brewing.action.BrewActionList;
-import net.msrandom.witchery.util.WitcheryUtils;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -27,7 +24,7 @@ public abstract class TriggeredDispersalMixin {
 
     @Inject(method = "onImpactSplashPotion", remap = false, cancellable = true, at = @At("HEAD"))
     public void onImpactSplashPotion(World world, BrewActionList actionList, RayTraceResult mop, ModifiersImpact modifiers, CallbackInfo ci) {
-        if (!ModConfig.PatchesConfiguration.BrewsTweaks.TriggeredDispersalTweaks.enable_dispersalRework) {
+        if (!ModConfig.PatchesConfiguration.BrewsTweaks.TriggeredDispersalTweaks.triggeredDispersal_enableRework) {
             return;
         }
 

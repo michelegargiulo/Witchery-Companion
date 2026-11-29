@@ -43,7 +43,7 @@ public abstract class ErosionBrewEffectMixin extends BrewActionEffect {
     @WrapOperation(method = "doApplyToEntity", remap = false,
             at = @At(value = "INVOKE", target = "Ljava/util/Random;nextInt(I)I", remap = false))
     public int WPfixIntegerBoundCrash(Random instance, int i, Operation<Integer> original) {
-        if (ModConfig.PatchesConfiguration.BrewsTweaks.erosion_fixRandomIntegerCrash) {
+        if (ModConfig.PatchesConfiguration.BrewsTweaks.ErosionBrewTweaks.erosion_fixRandomIntegerCrash) {
             return original.call(instance, Math.max(i, 1));
         }
         return original.call(instance, i);
@@ -51,7 +51,7 @@ public abstract class ErosionBrewEffectMixin extends BrewActionEffect {
 
     @Inject(method = "doApplyToBlock", at = @At("HEAD"), remap = false, cancellable = true)
     protected void WPdoApplyToBlock(World world, BlockPos pos, EnumFacing side, int radius, ModifiersEffect modifiers, ItemStack actionStack, CallbackInfo cbi) {
-        if (ModConfig.PatchesConfiguration.BrewsTweaks.erosion_tweakEnableCrafttweaker) {
+        if (ModConfig.PatchesConfiguration.BrewsTweaks.ErosionBrewTweaks.erosion_tweakEnableCrafttweaker) {
 
             HashMap<IBlockState, AtomicInteger> blockCount = new HashMap<>();
             for (int r = radius; r > 0; --r) {

@@ -48,8 +48,8 @@ public abstract class BlockBasePressurePlateMixin extends Block implements ICurs
 
     @Override
     public boolean isTriggerEnabled() {
-        return TriggeredDispersalTweaks.enable_dispersalRework &&
-                TriggeredDispersalTweaks.enable_pressurePlate;
+        return TriggeredDispersalTweaks.triggeredDispersal_enableRework &&
+                TriggeredDispersalTweaks.triggeredDispersal_enablePressurePlate;
     }
 
 }
