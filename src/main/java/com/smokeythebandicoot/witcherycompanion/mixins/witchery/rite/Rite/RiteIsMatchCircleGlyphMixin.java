@@ -28,7 +28,7 @@ public abstract class RiteIsMatchCircleGlyphMixin {
 
     @Inject(method = "invoke(Lnet/minecraft/util/math/BlockPos;)Z", remap = false, at = @At("RETURN"))
     private void witcherycompanion$clearGlyphOnGap(BlockPos position, CallbackInfoReturnable<Boolean> cir) {
-        if (!ModConfig.PatchesConfiguration.RitesTweaks.circle_fixIncompleteCirclesRecognized) return;
+        if (!ModConfig.PatchesConfiguration.CircleMagicTweaks.circle_fixIncompleteCirclesRecognized) return;
 
         if (!cir.getReturnValue()) {
             this.$block.element = null;

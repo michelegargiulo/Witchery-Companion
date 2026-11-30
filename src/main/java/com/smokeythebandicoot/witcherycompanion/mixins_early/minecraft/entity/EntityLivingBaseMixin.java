@@ -40,7 +40,7 @@ public abstract class EntityLivingBaseMixin {
     @WrapOperation(method = "updateElytra", remap = true, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/entity/EntityLivingBase;getFlag(I)Z", remap = true))
     private boolean disableElytraWhenResized(EntityLivingBase instance, int flag, Operation<Boolean> original) {
-        if (this.ticksElytraFlying > 1 && ModConfig.PatchesConfiguration.ShapeShiftingTweaks.tweak_disallowElytraWhenTransformedOrResized) {
+        if (this.ticksElytraFlying > 1 && ModConfig.PatchesConfiguration.ShapeShiftingTweaks.shapeShift_tweakDisallowElytraWhenTransformedOrResized) {
             if ((Object)this instanceof EntityPlayer) {
                 EntityPlayer player = (EntityPlayer) (Object) this;
 

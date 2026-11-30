@@ -1,7 +1,5 @@
 package com.smokeythebandicoot.witcherycompanion.mixins.witchery.client.renderer.entity.block;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.authlib.GameProfile;
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig;
 import net.minecraft.client.Minecraft;
@@ -18,11 +16,8 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
-import net.msrandom.witchery.block.entity.TileEntityWolfAltar;
 import net.msrandom.witchery.block.entity.TileEntityWorshipStatue;
-import net.msrandom.witchery.client.renderer.entity.block.RenderWolfAltar;
 import net.msrandom.witchery.client.renderer.entity.block.RenderWorshipStatue;
-import net.msrandom.witchery.client.renderer.entity.block.model.ModelWolfAltar;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -52,7 +47,7 @@ public abstract class RenderWorshipStatueMixin extends TileEntitySpecialRenderer
     @Inject(method = "render(Lnet/msrandom/witchery/block/entity/TileEntityWorshipStatue;DDDFIF)V", remap = false, at = @At("HEAD"), cancellable = true)
     public void render(TileEntityWorshipStatue entity, double x, double y, double z, float partialTicks, int destroyStage, float alpha, CallbackInfo ci) {
 
-        if (!ModConfig.PatchesConfiguration.BlockTweaks.hobgoblinPatronStatue_fixRendering)
+        if (!ModConfig.PatchesConfiguration.BlockTweaks.StatuesTweaks.hobgoblinPatronStatue_fixRendering)
             return;
 
         GlStateManager.pushMatrix();

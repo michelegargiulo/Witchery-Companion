@@ -36,7 +36,7 @@ public abstract class ItemMutandisMixin extends Item {
 
     @Inject(method = "onItemUse", remap = true, cancellable = true, at = @At("HEAD"))
     public void onItemUseOverwrite(EntityPlayer player, World world, BlockPos pos, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ, CallbackInfoReturnable<EnumActionResult> cir) {
-        if (!ItemTweaks.mutandis_tweakEnableCraftTweaker) return;
+        if (!ItemTweaks.OtherItemsTweaks.mutandis_tweakEnableCraftTweaker) return;
 
         if (!world.isRemote) {
             boolean hadEffect = false;

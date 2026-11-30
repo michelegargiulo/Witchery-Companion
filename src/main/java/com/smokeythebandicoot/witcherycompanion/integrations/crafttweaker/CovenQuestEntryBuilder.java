@@ -29,7 +29,7 @@ public class CovenQuestEntryBuilder {
     private final ResourceLocation id;
     private final CovenQuestRequirementList requirements;
     private int minLevel = 0;
-    private int maxLevel = ModConfig.PatchesConfiguration.EntityTweaks.covenWitch_tweakMaxCovenSize - 1;
+    private int maxLevel = ModConfig.PatchesConfiguration.EntityTweaks.CovenWitchTweaks.covenWitch_tweakMaxCovenSize - 1;
     private int weight = 1;
     private String notInterestedMessage = null;
     private boolean registered = false;

@@ -28,7 +28,7 @@ public abstract class SymbolEffectManagerMixin {
     @WrapOperation(method = "apply(Ljava/util/Map;Lnet/minecraft/resources/ResourceManager;)V", remap = false,
     at = @At(value = "INVOKE", target = "Lorg/apache/logging/log4j/Logger;error(Ljava/lang/String;Ljava/lang/Throwable;)V", remap = false))
     public void unprintException(Logger instance, String s, Throwable throwable, Operation<Void> original) {
-        if (ModConfig.PatchesConfiguration.SpellTweaks.spellEffect_tweakMuteLogSpamOnDisable) {
+        if (ModConfig.PatchesConfiguration.SpellEffectTweaks.spellEffect_tweakMuteLogSpamOnDisable) {
             WitcheryCompanion.logger.warn(s + ". It might have been disabled in config");
             return;
         }

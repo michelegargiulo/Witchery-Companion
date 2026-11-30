@@ -25,7 +25,7 @@ public class CovenSizeMedallionEntry extends CreativeMedallionEntry {
 
     /** Size of the coven, or -1 if the server did not answer yet */
     private static int size = -1;
-    private static int max = ModConfig.PatchesConfiguration.EntityTweaks.covenWitch_tweakMaxCovenSize;
+    private static int max = ModConfig.PatchesConfiguration.EntityTweaks.CovenWitchTweaks.covenWitch_tweakMaxCovenSize;
 
     /** True if the size must be asked to the server again (set when the medallion is opened) */
     private static boolean outdated = true;

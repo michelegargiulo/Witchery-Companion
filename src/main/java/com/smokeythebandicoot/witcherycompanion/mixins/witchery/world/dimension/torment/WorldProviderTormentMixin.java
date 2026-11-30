@@ -23,7 +23,7 @@ public class WorldProviderTormentMixin {
      * Overworld, and it must always work, or players already inside the dimension would be trapped there */
     @Inject(method = "setPlayerMustTorment", remap = false, cancellable = true, at = @At("HEAD"))
     private static void witcherycompanion$blockTeleportationToTorment(EntityPlayer player, TormentWorldData.TormentType type, int level, CallbackInfo ci) {
-        if (DimensionTweaks.torment_tweakDisableTeleportation && type.isBeginning()) {
+        if (DimensionTweaks.TormentDimensionTweaks.torment_tweakDisableTeleportation && type.isBeginning()) {
             ci.cancel();
         }
     }

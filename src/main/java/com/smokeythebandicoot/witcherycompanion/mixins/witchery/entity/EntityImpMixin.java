@@ -71,7 +71,7 @@ public abstract class EntityImpMixin extends EntityTameable implements IEntityIm
             target = "Lnet/minecraft/entity/player/EntityPlayer;getHeldItem(Lnet/minecraft/util/EnumHand;)Lnet/minecraft/item/ItemStack;", remap = true))
     public ItemStack captureHeldStack(EntityPlayer instance, EnumHand enumHand, Operation<ItemStack> original) {
 
-        if (EntityTweaks.flameImp_tweakCustomShinies) {
+        if (EntityTweaks.FlameImpTweaks.flameImp_tweakCustomShinies) {
             witchery_Patcher$capturedStack = original.call(instance, enumHand);
             return witchery_Patcher$capturedStack;
         }
@@ -84,7 +84,7 @@ public abstract class EntityImpMixin extends EntityTameable implements IEntityIm
             target = "Ljava/util/HashMap;get(Ljava/lang/Object;)Ljava/lang/Object;", remap = false))
     public Object shiniesOverride(HashMap<Item, Integer> instance, Object o, Operation<Integer> original) {
 
-        if (EntityTweaks.flameImp_tweakCustomShinies && witchery_Patcher$capturedStack != null) {
+        if (EntityTweaks.FlameImpTweaks.flameImp_tweakCustomShinies && witchery_Patcher$capturedStack != null) {
             // If the Imp is on cooldown, then affection boost should not be increased
             if (witchery_Patcher$isOnCooldown())
                 return 0;
@@ -101,7 +101,7 @@ public abstract class EntityImpMixin extends EntityTameable implements IEntityIm
     @WrapOperation(method = "processInteract", remap = false, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/item/ItemStack;getItemDamage()I", remap = true))
     public int shiniesOverrideRemoveMetaCheck(ItemStack instance, Operation<Integer> original) {
-        if (EntityTweaks.flameImp_tweakCustomShinies) {
+        if (EntityTweaks.FlameImpTweaks.flameImp_tweakCustomShinies) {
             return 0;
         }
         return original.call(instance);
@@ -116,7 +116,7 @@ public abstract class EntityImpMixin extends EntityTameable implements IEntityIm
     public boolean giftsOverride(World instance, Entity entity, Operation<Boolean> original) {
 
         // If tweak is not enabled, just call original with original params
-        if (!EntityTweaks.flameImp_tweakCustomGifts)
+        if (!EntityTweaks.FlameImpTweaks.flameImp_tweakCustomGifts)
             return original.call(instance, entity);
 
         // The actual secret if the nth - 1 gift since the variable has been
@@ -136,7 +136,7 @@ public abstract class EntityImpMixin extends EntityTameable implements IEntityIm
         // interpreted as "INTENTIONALLY LEFT BLANK"
         if (newStack == null) {
 
-            if (EntityTweaks.flameImp_tweakCustomExtraItems) { // First time retrieving the lootTable, retrieve it and cache it
+            if (EntityTweaks.FlameImpTweaks.flameImp_tweakCustomExtraItems) { // First time retrieving the lootTable, retrieve it and cache it
                 if (witchery_Patcher$impGiftTable == null) {
                     witchery_Patcher$impGiftTable = instance.getLootTableManager()
                             .getLootTableFromLocation(LootTables.IMP_GIFT);
@@ -169,7 +169,7 @@ public abstract class EntityImpMixin extends EntityTameable implements IEntityIm
         // the loot table failed. If enabled, fall back on what Witchery would have given, otherwise give up and give
         // nothing. Message will be displayed but nothing will be given. Arg all of this for nothing
         // This is also executed if this mixin is not allowed to change custom items
-        if (newStack == null && EntityTweaks.flameinfernalImp_tweakCustomGiftFallback) {
+        if (newStack == null && EntityTweaks.FlameImpTweaks.flameinfernalImp_tweakCustomGiftFallback) {
             return original.call(instance, entity);
         }
 
@@ -193,7 +193,7 @@ public abstract class EntityImpMixin extends EntityTameable implements IEntityIm
                     to = @At(value = "INVOKE", remap = true,
                             target = "Lnet/minecraft/world/World;spawnEntity(Lnet/minecraft/entity/Entity;)Z")))
     public void dontShrinkStackIfOnCooldown(ItemStack instance, int i, Operation<Void> original) {
-        if (EntityTweaks.flameImp_tweakItemConsumptionOnCooldown) {
+        if (EntityTweaks.FlameImpTweaks.flameImp_tweakItemConsumptionOnCooldown) {
             if (!witchery_Patcher$isOnCooldown()) {
                 original.call(instance, i);
             }
@@ -205,7 +205,7 @@ public abstract class EntityImpMixin extends EntityTameable implements IEntityIm
      * @ModifyConstant by MixinExtras to modify each occurrence of the constant */
     @ModifyConstant(method = "processInteract", remap = false, constant = @Constant(longValue = 3600L))
     public long modifyDelay(long constant) {
-        return EntityTweaks.flameImp_tweakGiftDelayTicks;
+        return EntityTweaks.FlameImpTweaks.flameImp_tweakGiftDelayTicks;
     }
 
     /** Returns true if the Imp is on cooldown, that is, if the elapsed time in ticks is less then or equal to the
@@ -219,7 +219,7 @@ public abstract class EntityImpMixin extends EntityTameable implements IEntityIm
      number of config-defined cooldown ticks */
     @Unique
     private long witchery_Patcher$getCooldown() {
-        long coolDown = (this.lastGiftTime + EntityTweaks.flameImp_tweakGiftDelayTicks) - (MinecraftServer.getCurrentTimeMillis() / 50L);
+        long coolDown = (this.lastGiftTime + EntityTweaks.FlameImpTweaks.flameImp_tweakGiftDelayTicks) - (MinecraftServer.getCurrentTimeMillis() / 50L);
         return coolDown < 0 ? -1 : coolDown;
     }
 

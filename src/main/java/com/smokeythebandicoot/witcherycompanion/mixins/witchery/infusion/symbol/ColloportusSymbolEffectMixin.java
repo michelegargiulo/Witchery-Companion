@@ -28,7 +28,7 @@ public abstract class ColloportusSymbolEffectMixin extends ProjectileSymbolEffec
     @Inject(method = "onCollision", remap = false, cancellable = true, at = @At("HEAD"))
     private void fixCrashOnCollision(World world, EntityLivingBase caster, RayTraceResult hit, EntitySpellEffect spell, CallbackInfo ci) {
 
-        if (!ModConfig.PatchesConfiguration.SpellTweaks.OtherSpellTweaks.colloportus_fixPreserveDoorProperties) {
+        if (!ModConfig.PatchesConfiguration.SpellEffectTweaks.OtherSpellTweaks.colloportus_fixPreserveDoorProperties) {
             return;
         }
 

@@ -38,7 +38,7 @@ public abstract class RiteManagerMixin {
     private Object skipPriorIncarnationWithTMG(Iterator<Map.Entry<ResourceLocation, ? extends JsonElement>> instance, Operation<Map.Entry<ResourceLocation, ?>> original) {
         Object result = original.call(instance);
 
-        if (ModConfig.PatchesConfiguration.RitesTweaks.priorIncarnation_tweakDisableRite) {
+        if (ModConfig.PatchesConfiguration.RiteEffectsTweaks.PriorIncarnationTweaks.priorIncarnation_tweakDisableRite) {
             Map.Entry<ResourceLocation, ?> entry = (Map.Entry<ResourceLocation, ?>) result;
             if (entry.getKey().getPath().equals("curse/prior_incarnation")) {
 

@@ -27,7 +27,7 @@ public abstract class EntityToadMixin extends EntityTameable implements Familiar
     /** This Mixin overrides the getOwner(Entity) function inherited by IEntityOwnable */
     @Inject(method = "getOwner()Lnet/minecraft/entity/Entity;", remap = true, cancellable = true, at = @At("HEAD"))
     public void getOwnerEntity(CallbackInfoReturnable<EntityLivingBase> cir) {
-        if (EntityTweaks.familiarToad_fixOwnerDisconnect) {
+        if (EntityTweaks.FamiliarsTweaks.toad_fixOwnerDisconnect) {
             UUID id = this.getOwnerId();
             if (id == null) {
                 cir.setReturnValue(null);
@@ -40,7 +40,7 @@ public abstract class EntityToadMixin extends EntityTameable implements Familiar
     /** This Mixin overrides the getOwner(Entity) function inherited by EntityTameable */
     @Inject(method = "getOwner()Lnet/minecraft/entity/EntityLivingBase;", remap = true, cancellable = true, at = @At("HEAD"))
     public void getOwnerEntityLivingBase(CallbackInfoReturnable<EntityLivingBase> cir) {
-        if (EntityTweaks.familiarToad_fixOwnerDisconnect) {
+        if (EntityTweaks.FamiliarsTweaks.toad_fixOwnerDisconnect) {
             UUID id = this.getOwnerId();
             if (id == null) {
                 cir.setReturnValue(null);

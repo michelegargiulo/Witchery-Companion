@@ -51,14 +51,14 @@ public abstract class AvadaKedavraSymbolEffectMixin extends ProjectileSymbolEffe
                 }
 
                 // Caster is not player, so skip PvP check
-                witchery_Patcher$performDamage(target, caster, spell, ModConfig.PatchesConfiguration.SpellTweaks.AvadaKedavraTweaks.avadaKedavra_tweakPlayerDamage);
+                witchery_Patcher$performDamage(target, caster, spell, ModConfig.PatchesConfiguration.SpellEffectTweaks.AvadaKedavraTweaks.avadaKedavra_tweakPlayerDamage);
             }
 
             // Else, if hit entity is not player, tweak damages
             else if (target instanceof EntityLiving) {
 
                 // Caster is a creative-mode player and creative-mode instakill is active
-                if (ModConfig.PatchesConfiguration.SpellTweaks.AvadaKedavraTweaks.avadaKedavra_tweakAlwaysInstakillWhenInCreative &&
+                if (ModConfig.PatchesConfiguration.SpellEffectTweaks.AvadaKedavraTweaks.avadaKedavra_tweakAlwaysInstakillWhenInCreative &&
                         caster instanceof EntityPlayer && ((EntityPlayer)caster).capabilities.isCreativeMode) {
                     EntityUtil.instantDeath((EntityLivingBase)target, caster, spell);
                 }
@@ -67,28 +67,28 @@ public abstract class AvadaKedavraSymbolEffectMixin extends ProjectileSymbolEffe
                 else if (target.isNonBoss()) {
                     // Golems (EntityDemon extend EntityGolem)
                     if (target instanceof EntityGolem && !(target instanceof EntityDemon)) {
-                        witchery_Patcher$performDamage(target, caster, spell, ModConfig.PatchesConfiguration.SpellTweaks.AvadaKedavraTweaks.avadaKedavra_tweakGolemDamage);
+                        witchery_Patcher$performDamage(target, caster, spell, ModConfig.PatchesConfiguration.SpellEffectTweaks.AvadaKedavraTweaks.avadaKedavra_tweakGolemDamage);
                     }
 
                     // Witches and Coven Witches
                     else if (target instanceof EntityWitch || target instanceof EntityCovenWitch) {
-                        witchery_Patcher$performDamage(target, caster, spell, ModConfig.PatchesConfiguration.SpellTweaks.AvadaKedavraTweaks.avadaKedavra_tweakWitchDamage);
+                        witchery_Patcher$performDamage(target, caster, spell, ModConfig.PatchesConfiguration.SpellEffectTweaks.AvadaKedavraTweaks.avadaKedavra_tweakWitchDamage);
                     }
 
                     // Demons and Imps
                     else if (target instanceof EntityDemon || target instanceof EntityImp) {
-                        witchery_Patcher$performDamage(target, caster, spell, ModConfig.PatchesConfiguration.SpellTweaks.AvadaKedavraTweaks.avadaKedavra_tweakDemonDamage);
+                        witchery_Patcher$performDamage(target, caster, spell, ModConfig.PatchesConfiguration.SpellEffectTweaks.AvadaKedavraTweaks.avadaKedavra_tweakDemonDamage);
                     }
 
                     // Else
                     else {
-                        witchery_Patcher$performDamage(target, caster, spell, ModConfig.PatchesConfiguration.SpellTweaks.AvadaKedavraTweaks.avadaKedavra_tweakNormalDamage);
+                        witchery_Patcher$performDamage(target, caster, spell, ModConfig.PatchesConfiguration.SpellEffectTweaks.AvadaKedavraTweaks.avadaKedavra_tweakNormalDamage);
                     }
                 }
 
                 // Bosses
                 else {
-                    witchery_Patcher$performDamage(target, caster, spell, ModConfig.PatchesConfiguration.SpellTweaks.AvadaKedavraTweaks.avadaKedavra_tweakBossDamage);
+                    witchery_Patcher$performDamage(target, caster, spell, ModConfig.PatchesConfiguration.SpellEffectTweaks.AvadaKedavraTweaks.avadaKedavra_tweakBossDamage);
                 }
             }
         }

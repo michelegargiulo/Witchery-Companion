@@ -30,20 +30,20 @@ public abstract class PotionResizingMixin {
     /** This Mixin reworks the scale factors of the Resizing Potion, so that they can be customized */
     @Inject(method = "getScaleFactor", remap = false, cancellable = true, at = @At("HEAD"))
     private static void modifyResizingRates(int amplifier, CallbackInfoReturnable<Float> cir) {
-        if (!PotionTweaks.resizing_tweakCustomSizes) return;
+        if (!PotionTweaks.ResizingPotionTweaks.resizing_tweakCustomSizes) return;
         float customValue = 1.0f;
         switch (amplifier) {
             case 0:
-                customValue = PotionTweaks.resizing_tweakCustomSizeSmallest;
+                customValue = PotionTweaks.ResizingPotionTweaks.resizing_tweakCustomSizeSmallest;
                 break;
             case 1:
-                customValue = PotionTweaks.resizing_tweakCustomSizeSmaller;
+                customValue = PotionTweaks.ResizingPotionTweaks.resizing_tweakCustomSizeSmaller;
                 break;
             case 2:
-                customValue = PotionTweaks.resizing_tweakCustomSizeBigger;
+                customValue = PotionTweaks.ResizingPotionTweaks.resizing_tweakCustomSizeBigger;
                 break;
             case 3:
-                customValue = PotionTweaks.resizing_tweakCustomSizeBiggest;
+                customValue = PotionTweaks.ResizingPotionTweaks.resizing_tweakCustomSizeBiggest;
                 break;
         }
         cir.setReturnValue(customValue);
@@ -54,7 +54,7 @@ public abstract class PotionResizingMixin {
      * Also modifies eyeHeight and stepHeight */
     @Inject(method = "onLivingUpdate", remap = false, cancellable = true, at = @At(value = "HEAD"))
     private void accountCrouchHeightForResizing(World world, EntityLivingBase entity, LivingEvent.LivingUpdateEvent event, int amplifier, int duration, CallbackInfo ci) {
-        if (!PotionTweaks.resizing_fixEffectOnPlayers) {
+        if (!PotionTweaks.ResizingPotionTweaks.resizing_fixEffectOnPlayers) {
             return;
         }
 

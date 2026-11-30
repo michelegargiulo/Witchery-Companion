@@ -48,7 +48,7 @@ public abstract class PotionIllFittingMixin extends WitcheryPotion {
             // To remove the equipment, it must not have Binding Curse or effect must:
             if (!armorPiece.isEmpty() && (
                     !EnchantmentHelper.hasBindingCurse(armorPiece) ||                           // Not have Binding Curse, OR
-                    amplifier >= PotionTweaks.illFitting_tweakCurseBindingUnequip) ||           // Have a high enough amplifier, OR
+                    amplifier >= PotionTweaks.OtherPotionsTweaks.illFitting_tweakCurseBindingUnequip) ||           // Have a high enough amplifier, OR
                     (entity instanceof EntityPlayer && ((EntityPlayer)entity).isCreative())     // Player is in creative (can remove the armor manually anyway)
             ) {
                 entity.setItemStackToSlot(slot, ItemStack.EMPTY);

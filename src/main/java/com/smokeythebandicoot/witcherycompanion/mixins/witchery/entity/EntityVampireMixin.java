@@ -42,7 +42,7 @@ public abstract class EntityVampireMixin extends EntityCreature {
     /** Fixes the AI tasks after W:R has set them up in the constructor */
     @Inject(method = "<init>", remap = false, at = @At("TAIL"))
     private void witcherycompanion$fixMeleeAI(World world, CallbackInfo ci) {
-        if (EntityTweaks.vampireMob_fixAI) {
+        if (EntityTweaks.OtherEntitiesTweaks.vampireMob_fixAI) {
             VampireAIPatch.fixMeleeAI(this);
         }
     }
@@ -52,7 +52,7 @@ public abstract class EntityVampireMixin extends EntityCreature {
     @Inject(method = "attackEntityAsMob", remap = false, at = @At("RETURN"))
     private void witcherycompanion$bloodDrinkParticles(Entity target, CallbackInfoReturnable<Boolean> cir) {
         Boolean hit = cir.getReturnValue();
-        if (EntityTweaks.vampireMob_tweakBloodDrinkParticles && hit != null && hit && target instanceof EntityVillager && !this.world.isRemote) {
+        if (EntityTweaks.OtherEntitiesTweaks.vampireMob_tweakBloodDrinkParticles && hit != null && hit && target instanceof EntityVillager && !this.world.isRemote) {
             WitcheryUtils.addNewParticles(world, EnumParticleTypes.REDSTONE,
                     target.posX, target.posY + target.height * 0.8D, target.posZ, 0.0D, 20, 0.5D, 0.2D);
         }

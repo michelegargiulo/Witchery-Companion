@@ -27,7 +27,7 @@ public class RiteEffectCurseCreatureMixin {
     @ModifyExpressionValue(method = "process", remap = false, at = @At(value = "FIELD", remap = false,
             target = "Lnet/msrandom/witchery/block/entity/TileEntityCircle$ActivatedRitual;covenSize:I"))
     private int witcherycompanion$capCovenSizeForBonus(int covenSize) {
-        if (ModConfig.PatchesConfiguration.RitesTweaks.curseCreature_fixLargeCovenBonus) {
+        if (ModConfig.PatchesConfiguration.RiteEffectsTweaks.CursesTweaks.curseCreature_fixLargeCovenBonus) {
             return Math.min(covenSize, 6);
         }
         return covenSize;
@@ -36,7 +36,7 @@ public class RiteEffectCurseCreatureMixin {
     @WrapOperation(method = "process", remap = false, at = @At(value = "INVOKE", remap = false,
             target = "Lnet/msrandom/witchery/item/WitcheryPoppetItems;voodooProtectionActivated(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/item/ItemStack;Lnet/minecraft/entity/EntityLivingBase;I)Z"))
     public boolean strengthTweak(EntityPlayer allowLightning, ItemStack i, EntityLivingBase attackingEntity, int strength, Operation<Boolean> original) {
-        return original.call(allowLightning, i, attackingEntity, strength * ModConfig.PatchesConfiguration.RitesTweaks.curseCreature_tweakStrength);
+        return original.call(allowLightning, i, attackingEntity, strength * ModConfig.PatchesConfiguration.RiteEffectsTweaks.CursesTweaks.curseCreature_tweakStrength);
     }
 
 }

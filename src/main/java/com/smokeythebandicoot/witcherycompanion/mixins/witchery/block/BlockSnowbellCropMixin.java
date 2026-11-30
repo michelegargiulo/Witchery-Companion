@@ -35,7 +35,7 @@ public abstract class BlockSnowbellCropMixin extends BlockWitchCrop {
     private void addSnowbellFlowerDrop(NonNullList<ItemStack> ret, IBlockAccess access, BlockPos pos, IBlockState state, int fortune, CallbackInfo ci) {
         if (this.isMaxAge(state)) {
             Random random = access instanceof World ? ((World)access).rand : new Random();
-            if (random.nextFloat() < BlockTweaks.snowbellCrop_tweakSnowbellFlowerDropRate) {
+            if (random.nextFloat() < BlockTweaks.CropTweaks.snowbellCrop_tweakSnowbellFlowerDropRate) {
                 ret.add(new ItemStack(WitcheryIngredientItems.SNOWBELL_FLOWER));
             }
         }

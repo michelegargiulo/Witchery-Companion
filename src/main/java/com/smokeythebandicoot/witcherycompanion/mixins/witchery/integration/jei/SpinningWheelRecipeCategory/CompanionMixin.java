@@ -5,7 +5,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig;
 import net.msrandom.witchery.init.data.recipes.WitcheryRecipeTypes;
 import net.msrandom.witchery.integration.jei.SpinningWheelRecipeCategory;
-import net.msrandom.witchery.recipe.SpinningWheelRecipe;
 import net.msrandom.witchery.util.WitcheryUtils;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -26,7 +25,7 @@ public abstract class CompanionMixin {
     @WrapOperation(method = "addRecipes", remap = false, at = @At(value = "INVOKE", remap = false,
             target = "Lkotlin/collections/CollectionsKt;emptyList()Ljava/util/List;"))
     public List<?> fixNullWorld(Operation<List<?>> original) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.spinningWheel_fixJeiPlugin) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.OtherDevicesTweaks.spinningWheel_fixJeiPlugin) {
             return WitcheryUtils.getRecipeManager(null).getRecipesForType(WitcheryRecipeTypes.SPINNING_WHEEL);
         }
         return original.call();

@@ -1,7 +1,6 @@
 package com.smokeythebandicoot.witcherycompanion.mixins.witchery.entity.ai;
 
 
-import com.smokeythebandicoot.witcherycompanion.config.ModConfig;
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.EntityTweaks;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.ai.EntityAIBase;
@@ -57,7 +56,7 @@ public abstract class EntityAIFlyerFlyToWaypointMixin extends EntityAIBase {
     @Inject(method = "updateTask", remap = true, at = @At("HEAD"), cancellable = true)
     private void fixAiMovement(CallbackInfo ci) {
 
-        if (!EntityTweaks.wingedMonkey_fixAI) {
+        if (!EntityTweaks.OtherEntitiesTweaks.wingedMonkey_fixAI) {
             return;
         }
 
@@ -210,7 +209,7 @@ public abstract class EntityAIFlyerFlyToWaypointMixin extends EntityAIBase {
     /** This Mixin Fixes the wrong comparison this.flyer.waypoint != null. Since waypoint is an ItemStack, the isEmpty function must be used **/
     @Inject(method = "shouldContinueExecuting", remap = true, at = @At("HEAD"), cancellable = true)
     private void fixShouldContinueExecuting(CallbackInfoReturnable<Boolean> cir) {
-        if (EntityTweaks.wingedMonkey_fixAI) {
+        if (EntityTweaks.OtherEntitiesTweaks.wingedMonkey_fixAI) {
             boolean heldItem = !this.flyer.getHeldItemMainhand().isEmpty();
             boolean awayFromHome = this.flyer.getDistanceSq(this.flyer.homeX, this.flyer.posY, this.flyer.homeZ) > 1.0 || Math.abs(this.flyer.posY - this.flyer.homeY) > 1.0;
             cir.setReturnValue(heldItem && this.carryRequirement == EntityAIFlyerFlyToWaypoint.CarryRequirement.HELD_ITEM || !this.flyer.waypoint.isEmpty() || awayFromHome);

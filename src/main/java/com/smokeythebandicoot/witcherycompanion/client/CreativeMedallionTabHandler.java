@@ -24,7 +24,7 @@ public class CreativeMedallionTabHandler {
         if (covenTab == null) covenTab = new CovenSizeMedallionEntry();
         List<CreativeMedallionEntry> tabs = GuiCreativeMedallion.TABS;
 
-        if (ModConfig.PatchesConfiguration.ItemTweaks.creativeMedallion_tweakCovenSizeTab) {
+        if (ModConfig.PatchesConfiguration.ItemTweaks.OtherItemsTweaks.creativeMedallion_tweakCovenSizeTab) {
             if (!tabs.contains(covenTab)) tabs.add(covenTab);
             CovenSizeMedallionEntry.markOutdated();
         } else {

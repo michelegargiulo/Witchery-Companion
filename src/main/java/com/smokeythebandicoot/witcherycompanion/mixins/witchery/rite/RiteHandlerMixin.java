@@ -19,7 +19,7 @@ public interface RiteHandlerMixin {
      */
     @ModifyConstant(method = "run", remap = false, constant = @Constant(intValue = 50))
     default int witcherycompanion$riteRangePerWitch(int original) {
-        return ModConfig.PatchesConfiguration.RitesTweaks.circle_tweakRiteRangePerWitch;
+        return ModConfig.PatchesConfiguration.CircleMagicTweaks.circle_tweakRiteRangePerWitch;
     }
 
 }

@@ -1,6 +1,5 @@
 package com.smokeythebandicoot.witcherycompanion.proxy;
 
-import com.smokeythebandicoot.witcherycompanion.WitcheryCompanion;
 import com.smokeythebandicoot.witcherycompanion.api.progress.CapabilityWitcheryProgress;
 import com.smokeythebandicoot.witcherycompanion.commands.WitcheryBloodCommand;
 import com.smokeythebandicoot.witcherycompanion.commands.WitcheryCovenCommand;
@@ -49,12 +48,12 @@ public class CommonProxy {
         if (ModConfig.PatchesConfiguration.InfusionTweaks.soulBrews_fixPersistency)
             MinecraftForge.EVENT_BUS.register(SymbolEffectPatch.INSTANCE);
 
-        if (ModConfig.PatchesConfiguration.RitesTweaks.ritePriorIncarnation_fixNbtNotRemoved)
+        if (ModConfig.PatchesConfiguration.RiteEffectsTweaks.PriorIncarnationTweaks.priorIncarnation_fixNbtNotRemoved)
             MinecraftForge.EVENT_BUS.register(CommonEventsPatch.INSTANCE);
 
-        if (ModConfig.PatchesConfiguration.EntityTweaks.familiarCat_fixOwnerDisconnect ||
-            ModConfig.PatchesConfiguration.EntityTweaks.familiarOwl_fixOwnerDisconnect ||
-            ModConfig.PatchesConfiguration.EntityTweaks.familiarToad_fixOwnerDisconnect)
+        if (ModConfig.PatchesConfiguration.EntityTweaks.FamiliarsTweaks.cat_fixOwnerDisconnect ||
+            ModConfig.PatchesConfiguration.EntityTweaks.FamiliarsTweaks.owl_fixOwnerDisconnect ||
+            ModConfig.PatchesConfiguration.EntityTweaks.FamiliarsTweaks.toad_fixOwnerDisconnect)
             MinecraftForge.EVENT_BUS.register(FamiliarPatches.getInstance());
 
         if (ModConfig.IntegrationConfigurations.QuarkIntegration.fixMandrakesRightClickHarvest &&
@@ -72,7 +71,7 @@ public class CommonProxy {
         if (ModConfig.IntegrationConfigurations.TopIntegration.enableTopIntegration && Loader.isModLoaded(Mods.TOP))
             FMLInterModComms.sendFunctionMessage(Mods.TOP, "getTheOneProbe", TOPPlugin.class.getName());
 
-        if (ModConfig.PatchesConfiguration.BlockTweaks.mandrakeCrop_fixMandrakeSpawningTicKama &&
+        if (ModConfig.PatchesConfiguration.BlockTweaks.CropTweaks.mandrakeCrop_fixMandrakeSpawningTicKama &&
                 Loader.isModLoaded(Mods.TINKERS_CONSTRUCT))
             MinecraftForge.EVENT_BUS.register(BlockMandrakeCropPatch.class);
 

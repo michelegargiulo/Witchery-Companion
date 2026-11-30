@@ -42,7 +42,7 @@ public class WorldProviderSpiritWorldMixin {
      the part of code responsible for entity spawning with the fix inside of it*/
     @Inject(method = "updatePlayerEffects", remap = false, cancellable = true, at = @At(value = "INVOKE", target = "Lnet/msrandom/witchery/util/WitcheryUtils;summonEntity(Lnet/minecraft/world/World;Lnet/minecraft/entity/EntityType;Lnet/minecraft/util/math/BlockPos;IILkotlin/jvm/functions/Function1;)Lnet/minecraft/entity/Entity;"))
     private static void fixSetVictimID(World world, EntityPlayer player, long counter, CallbackInfo ci) {
-        if (DimensionTweaks.spiritWorld_fixNightmareSpawning) {
+        if (DimensionTweaks.SpiritDimensionTweaks.spiritWorld_fixNightmareSpawning) {
             witchery_Patcher$spawnNightmare(world, player, 2, 6);
             ci.cancel();
         }
@@ -121,14 +121,14 @@ public class WorldProviderSpiritWorldMixin {
         }
 
         // If not enough for cap, return false, otherwise return true
-        return witchery_Patcher$countForPlayer >= DimensionTweaks.spiritWorld_tweakNightmareSpawnCap;
+        return witchery_Patcher$countForPlayer >= DimensionTweaks.SpiritDimensionTweaks.spiritWorld_tweakNightmareSpawnCap;
 
     }
 
     /** This mixin changes the cooldown value in code */
     @ModifyConstant(method = "updatePlayerEffects", remap = false, constant = @Constant(longValue = 600L))
     private static long modifyCooldown(long constant) {
-        return DimensionTweaks.spiritWorld_tweakNightmareSpawnCooldown;
+        return DimensionTweaks.SpiritDimensionTweaks.spiritWorld_tweakNightmareSpawnCooldown;
     }
 
     /** Witchery carries some items across the barrier with hardcoded logic: it takes them out of the inventory with

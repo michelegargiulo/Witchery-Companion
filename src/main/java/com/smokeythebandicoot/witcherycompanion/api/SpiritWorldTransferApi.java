@@ -1,6 +1,5 @@
 package com.smokeythebandicoot.witcherycompanion.api;
 
-import com.smokeythebandicoot.witcherycompanion.WitcheryCompanion;
 import com.smokeythebandicoot.witcherycompanion.api.accessors.spiritworld.ISpiritPlayerDataAccessor;
 import com.smokeythebandicoot.witcherycompanion.api.spiritworld.IExtraSlotsProvider;
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.DimensionTweaks;
@@ -242,7 +241,7 @@ public class SpiritWorldTransferApi {
      * allowed to cross stay in their slot. Call it right before Witchery stores the inventory
      */
     public static void stashExtraSlots(EntityPlayer player, boolean entering) {
-        if (!DimensionTweaks.spiritWorld_tweakExtraSlotsFollowTransferLists) {
+        if (!DimensionTweaks.SpiritDimensionTweaks.spiritWorld_tweakExtraSlotsFollowTransferLists) {
             return;
         }
 

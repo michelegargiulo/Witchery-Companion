@@ -21,7 +21,7 @@ public abstract class PotionFortuneMixin {
 
     @Inject(method = "onHarvestDrops", remap = false, cancellable = true, at = @At("HEAD"))
     public void WPfixTileEntityInvertedCheck(World world, BlockEvent.HarvestDropsEvent event, int amplifier, CallbackInfo ci) {
-        if (ModConfig.PatchesConfiguration.PotionTweaks.fortunePotion_fixNoEffect) {
+        if (ModConfig.PatchesConfiguration.PotionTweaks.OtherPotionsTweaks.fortunePotion_fixNoEffect) {
             if (!event.getWorld().isRemote && !event.isSilkTouching() && world.getTileEntity(event.getPos()) == null && !event.getDrops().isEmpty()) {
                 NonNullList<ItemStack> drops = NonNullList.create();
                 event.getState().getBlock().getDrops(drops, event.getWorld(), event.getPos(), event.getState(), event.getFortuneLevel() + (amplifier > 2 ? 2 : 1));

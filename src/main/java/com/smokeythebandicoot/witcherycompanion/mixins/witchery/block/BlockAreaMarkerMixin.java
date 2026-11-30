@@ -30,7 +30,7 @@ public abstract class BlockAreaMarkerMixin extends BlockContainer {
     /** This Mixin modifies the default AABB of the statues **/
     @Inject(method = "<clinit>", remap = false, at = @At("TAIL"))
     private static void reduceAABBHeight(CallbackInfo ci) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.creativeStatues_tweakTightenBoundingBoxes) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.StatuesTweaks.creativeStatues_tweakTightenBoundingBoxes) {
             AABB = new AxisAlignedBB(0.35, 0.0, 0.35, 0.65, 0.45, 0.65);
         }
     }

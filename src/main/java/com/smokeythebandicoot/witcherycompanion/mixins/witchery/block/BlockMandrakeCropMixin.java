@@ -20,7 +20,6 @@ import net.msrandom.witchery.block.BlockMandrakeCrop;
 import net.msrandom.witchery.entity.monster.EntityMandrake;
 import net.msrandom.witchery.util.WitcheryUtils;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -42,7 +41,7 @@ public abstract class BlockMandrakeCropMixin extends BlockCrops implements IBloc
     @Inject(method = "harvestBlock", remap = false, cancellable = true,
             at = @At(value = "HEAD"))
     private void fixMandrakeSpawnConditions(World world, EntityPlayer player, BlockPos pos, IBlockState state, TileEntity te, ItemStack stack, CallbackInfo ci) {
-        if (BlockTweaks.mandrakeCrop_fixMandrakeSpawningNotMature) {
+        if (BlockTweaks.CropTweaks.mandrakeCrop_fixMandrakeSpawningNotMature) {
             // shouldSpawnMandrake has side effects (it rolls the random chance), so it must be called exactly once.
             // It is false for non-mature crops, peaceful difficulty and on the client: those always harvest normally
             if (witcherycompanion$accessor$shouldSpawnMandrake(world, player, pos, state, stack)) {
@@ -61,7 +60,7 @@ public abstract class BlockMandrakeCropMixin extends BlockCrops implements IBloc
         if (this.isMaxAge(state)) {
             Random random = access instanceof World ? ((World)access).rand : new Random();
             ret.add(new ItemStack(this));
-            if (random.nextDouble() < BlockTweaks.mandrakeCrop_tweakRootDropChance) {
+            if (random.nextDouble() < BlockTweaks.CropTweaks.mandrakeCrop_tweakRootDropChance) {
                 ret.add(new ItemStack(this.getCrop()));
             }
         } else {
@@ -84,7 +83,7 @@ public abstract class BlockMandrakeCropMixin extends BlockCrops implements IBloc
 
         // Chance
         WorldProvider provider = world.provider;
-        double chance = provider.isDaytime() ? BlockTweaks.mandrakeCrop_tweakDaytimeSpawnChance : BlockTweaks.mandrakeCrop_tweakNighttimeSpawnChance;
+        double chance = provider.isDaytime() ? BlockTweaks.CropTweaks.mandrakeCrop_tweakDaytimeSpawnChance : BlockTweaks.CropTweaks.mandrakeCrop_tweakNighttimeSpawnChance;
 
         return world.rand.nextDouble() < chance;
     }

@@ -175,7 +175,7 @@ public abstract class ShapeShiftMixin {
     @WrapOperation(method = "initCurrentShift(Lnet/minecraft/entity/EntityLivingBase;Lnet/minecraft/entity/player/EntityPlayer;Z)V", remap = false,
         at = @At(value = "INVOKE", target = "Lnet/msrandom/witchery/util/ResizingUtils;setSize(Lnet/minecraft/entity/Entity;FF)V", remap = false))
     private void setCurrentFormStats(Entity instance, float width, float height, Operation<Void> original) {
-        if (!ModConfig.PatchesConfiguration.PotionTweaks.resizing_fixEffectOnPlayers) {
+        if (!ModConfig.PatchesConfiguration.PotionTweaks.ResizingPotionTweaks.resizing_fixEffectOnPlayers) {
             original.call(instance, width, height);
         }
     }

@@ -50,14 +50,14 @@ public abstract class EntityGoblinMixin extends EntityAgeable {
      any profession. This simply sets again the profession of the Goblin, selecting one among the possible ones */
     @Inject(method = "<init>", remap = false, at = @At("TAIL"))
     public void WPinjectCustomProfessionsOnInit(World world, CallbackInfo ci) {
-        if (!EntityTweaks.goblin_tweakCustomTrades) return;
+        if (!EntityTweaks.HobgoblinTweaks.goblin_tweakCustomTrades) return;
         this.setProfession(GoblinTradeApi.getRandomProfessionID(this.rand));
     }
 
     /** Sets an initial random profession on Goblin spawn */
     @Inject(method = "onInitialSpawn", remap = false, at = @At("TAIL"))
     public void WPinjectCustomProfessionsOnSpawn(DifficultyInstance difficulty, IEntityLivingData livingData, CallbackInfoReturnable<IEntityLivingData> cir) {
-        if (!EntityTweaks.goblin_tweakCustomTrades) return;
+        if (!EntityTweaks.HobgoblinTweaks.goblin_tweakCustomTrades) return;
         this.setProfession(GoblinTradeApi.getRandomProfessionID(this.rand));
     }
 
@@ -65,7 +65,7 @@ public abstract class EntityGoblinMixin extends EntityAgeable {
      when the player right-clicks a Hobgoblin and the trade is generated. Modifying that variable, controls the trades */
     @Inject(method = "addDefaultEquipmentAndRecipies", remap = false, cancellable = true, at = @At("HEAD"))
     public void WPcustomGoblinTrades(CallbackInfo ci) {
-        if (!EntityTweaks.goblin_tweakCustomTrades) return;
+        if (!EntityTweaks.HobgoblinTweaks.goblin_tweakCustomTrades) return;
 
         MerchantRecipeList newTrades = GoblinTradeApi.generateTrades(this.getProfession());
         Collections.shuffle(newTrades);
@@ -81,7 +81,7 @@ public abstract class EntityGoblinMixin extends EntityAgeable {
     @WrapOperation(method = "processInteract", remap = false, at = @At(remap = false, value = "FIELD",
             target = "Lnet/msrandom/witchery/entity/EntityGoblin;village:Lnet/minecraft/village/Village;"))
     public Village ignoreVillageRequirement(EntityGoblin instance, Operation<Village> original) {
-        if (EntityTweaks.goblin_tweakRemoveTradingVillageRequirements) {
+        if (EntityTweaks.HobgoblinTweaks.goblin_tweakRemoveTradingVillageRequirements) {
             return new Village();
         }
         return original.call(instance);

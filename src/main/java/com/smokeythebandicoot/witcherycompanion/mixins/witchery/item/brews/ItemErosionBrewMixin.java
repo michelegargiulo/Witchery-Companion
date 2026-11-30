@@ -27,7 +27,7 @@ public abstract class ItemErosionBrewMixin extends ItemKettleBrew {
 
     @Inject(method = "impact", remap = false, at = @At("HEAD"), cancellable = true)
     public void WPemulateErosionBrew(World world, EntityWitchProjectile projectile, EntityLivingBase caster, RayTraceResult hit, boolean enhanced, CallbackInfoReturnable<Boolean> cir) {
-        if (ModConfig.PatchesConfiguration.ItemTweaks.itemErosionBrew_tweakEmulateBrewEffects) {
+        if (ModConfig.PatchesConfiguration.ItemTweaks.OtherItemsTweaks.itemErosionBrew_tweakEmulateBrewEffects) {
 
             // If one of the params is null, return early and cancel the method to avoid crashes. Also, returns early on miss
             if (world == null || projectile == null || hit == null || hit.typeOfHit == RayTraceResult.Type.MISS) {

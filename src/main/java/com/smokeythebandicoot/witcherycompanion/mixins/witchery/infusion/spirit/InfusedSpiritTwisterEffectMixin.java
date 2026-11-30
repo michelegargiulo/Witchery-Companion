@@ -16,7 +16,7 @@ public abstract class InfusedSpiritTwisterEffectMixin {
 
     @Inject(method = "getCooldownTicks", remap = false, cancellable = true, at = @At("HEAD"))
     public void tweakCooldown(CallbackInfoReturnable<Integer> cir) {
-        cir.setReturnValue(ModConfig.PatchesConfiguration.FetishTweaks.infusedSpiritTwister_tweakCooldown);
+        cir.setReturnValue(ModConfig.PatchesConfiguration.FetishEffectsTweaks.infusedSpiritTwister_tweakCooldown);
     }
 
 }

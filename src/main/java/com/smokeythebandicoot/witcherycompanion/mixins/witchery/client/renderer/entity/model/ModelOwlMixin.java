@@ -32,7 +32,7 @@ public abstract class ModelOwlMixin extends ModelBase {
 
     @Inject(method = "render", remap = true, at = @At("HEAD"), cancellable = true)
     public void WPrenderChildAtScale(Entity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, float scale, CallbackInfo ci) {
-        if (ModConfig.PatchesConfiguration.EntityTweaks.owl_tweakRenderChildSmaller && entity instanceof EntityOwl) {
+        if (ModConfig.PatchesConfiguration.EntityTweaks.FamiliarsTweaks.owl_tweakRenderChildSmaller && entity instanceof EntityOwl) {
 
             if (this.isChild) {
                 GlStateManager.pushMatrix();
@@ -49,10 +49,10 @@ public abstract class ModelOwlMixin extends ModelBase {
     }
 
     public void setLivingAnimations(EntityLivingBase entitylivingbaseIn, float limbSwing, float limbSwingAmount, float partialTickTime) {
-        if (ModConfig.PatchesConfiguration.EntityTweaks.owl_tweakSitModelChange && entitylivingbaseIn instanceof EntityOwl) {
+        if (ModConfig.PatchesConfiguration.EntityTweaks.FamiliarsTweaks.owl_tweakSitModelChange && entitylivingbaseIn instanceof EntityOwl) {
             EntityOwl entityOwl = (EntityOwl) entitylivingbaseIn;
 
-            float scale = (this.isChild && ModConfig.PatchesConfiguration.EntityTweaks.owl_tweakRenderChildSmaller) ? 0.5f : 1.0f;
+            float scale = (this.isChild && ModConfig.PatchesConfiguration.EntityTweaks.FamiliarsTweaks.owl_tweakRenderChildSmaller) ? 0.5f : 1.0f;
             float offset = 0.1f;
 
             if (entityOwl.isSitting()) {

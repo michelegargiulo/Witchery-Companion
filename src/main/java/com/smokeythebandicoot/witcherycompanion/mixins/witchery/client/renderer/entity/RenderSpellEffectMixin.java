@@ -26,7 +26,7 @@ public abstract class RenderSpellEffectMixin {
     at = @At(value = "INVOKE", target = "Lnet/msrandom/witchery/registry/WitcheryIdentityRegistry;get(I)Ljava/lang/Object;", remap = false))
     private Object returnNullIfNotProjectileInstance(WitcheryIdentityRegistry<?, ?> instance, int id, Operation<?> original){
         Object result = original.call(instance, id);
-        if (!(result instanceof ProjectileSymbolEffect) && ModConfig.PatchesConfiguration.SpellTweaks.renderSpellEffect_fixCrashOnDisabledSpell) {
+        if (!(result instanceof ProjectileSymbolEffect) && ModConfig.PatchesConfiguration.SpellEffectTweaks.renderSpellEffect_fixCrashOnDisabledSpell) {
             return null;
         }
         return result;
@@ -35,7 +35,7 @@ public abstract class RenderSpellEffectMixin {
     @WrapOperation(method = "doRender(Lnet/msrandom/witchery/entity/EntitySpellEffect;DDDFF)V", remap = false,
             at = @At(value = "INVOKE", remap = false, target = "Lnet/msrandom/witchery/infusion/symbol/ProjectileSymbolEffect;getColor()I"))
     private int genRandomColorForDisabledSpell(ProjectileSymbolEffect instance, Operation<Integer> original) {
-        if (ModConfig.PatchesConfiguration.SpellTweaks.renderSpellEffect_fixCrashOnDisabledSpell && instance == null) {
+        if (ModConfig.PatchesConfiguration.SpellEffectTweaks.renderSpellEffect_fixCrashOnDisabledSpell && instance == null) {
             return (new Random()).nextInt();
         }
         return original.call(instance);
@@ -44,7 +44,7 @@ public abstract class RenderSpellEffectMixin {
     @WrapOperation(method = "doRender(Lnet/msrandom/witchery/entity/EntitySpellEffect;DDDFF)V", remap = false,
             at = @At(value = "INVOKE", remap = false, target = "Lnet/msrandom/witchery/infusion/symbol/ProjectileSymbolEffect;getSize()F"))
     private float genStandardSizeForDisabledSpell(ProjectileSymbolEffect instance, Operation<Float> original) {
-        if (ModConfig.PatchesConfiguration.SpellTweaks.renderSpellEffect_fixCrashOnDisabledSpell && instance == null) {
+        if (ModConfig.PatchesConfiguration.SpellEffectTweaks.renderSpellEffect_fixCrashOnDisabledSpell && instance == null) {
             return 1.0f;
         }
         return original.call(instance);

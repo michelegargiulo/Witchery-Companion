@@ -28,7 +28,7 @@ public abstract class TileEntityLeechChestMixin extends TileEntityBloodTrap impl
 
     @Override
     public boolean hasCapability(@Nonnull Capability<?> capability, @Nullable EnumFacing facing) {
-        return (BlockTweaks.leechChest_tweakEnableItemHandlerCap && capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) || super.hasCapability(capability, facing);
+        return (BlockTweaks.OtherDevicesTweaks.leechChest_tweakEnableItemHandlerCap && capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) || super.hasCapability(capability, facing);
     }
 
     @SuppressWarnings("unchecked")
@@ -36,7 +36,7 @@ public abstract class TileEntityLeechChestMixin extends TileEntityBloodTrap impl
     @Nullable
     public <T> T getCapability(@Nonnull Capability<T> capability, @Nullable EnumFacing facing) {
         if (capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY &&
-                BlockTweaks.leechChest_tweakEnableItemHandlerCap && facing != null) {
+                BlockTweaks.OtherDevicesTweaks.leechChest_tweakEnableItemHandlerCap && facing != null) {
             return (T)witcherycompanion$itemHandler;
         }
         return super.getCapability(capability, facing);

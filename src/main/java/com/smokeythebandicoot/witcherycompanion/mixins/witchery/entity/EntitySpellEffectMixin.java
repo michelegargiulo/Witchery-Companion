@@ -1,6 +1,5 @@
 package com.smokeythebandicoot.witcherycompanion.mixins.witchery.entity;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig;
 import net.minecraft.entity.Entity;
 import net.minecraft.world.World;
@@ -25,6 +24,6 @@ public abstract class EntitySpellEffectMixin extends Entity {
     @Redirect(method = "attackEntityFrom(Lnet/minecraft/util/DamageSource;F)Z", remap = false,
         at = @At(value = "INVOKE", target = "Lnet/msrandom/witchery/infusion/symbol/SymbolEffect;getCanDeflect()Z"))
     private boolean safeGetCanDeflect(SymbolEffect effect) {
-        return ModConfig.PatchesConfiguration.EntityTweaks.lordOfTorment_fixProjectileDeflect && effect == null || effect.getCanDeflect();
+        return ModConfig.PatchesConfiguration.EntityTweaks.BossesTweaks.lordOfTorment_fixProjectileDeflect && effect == null || effect.getCanDeflect();
     }
 }

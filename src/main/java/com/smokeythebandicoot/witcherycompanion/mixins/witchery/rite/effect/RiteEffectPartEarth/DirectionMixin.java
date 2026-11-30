@@ -21,7 +21,7 @@ public class DirectionMixin {
     @SuppressWarnings({"unchecked", "rawtypes"})
     @Inject(method = "getFromHeading", remap = false, at = @At("HEAD"), cancellable = true)
     private static void fixNpeOnNullLocation(BlockPos original, BlockPos destination, CallbackInfoReturnable cir) {
-        if (ModConfig.PatchesConfiguration.RitesTweaks.brokenEarth_fixNPEOnNullFociLocation && (original == null || destination == null)) {
+        if (ModConfig.PatchesConfiguration.RiteEffectsTweaks.OtherRiteEffectsTweaks.brokenEarth_fixNPEOnNullFociLocation && (original == null || destination == null)) {
             cir.setReturnValue(null);
         }
     }

@@ -39,7 +39,7 @@ public abstract class EntityCatFamiliarMixin extends EntityOcelot implements Fam
     /** This Mixin overrides the getOwner(Entity) function inherited by IEntityOwnable */
     @Inject(method = "getOwner()Lnet/minecraft/entity/Entity;", remap = true, cancellable = true, at = @At("HEAD"))
     public void getOwnerEntity(CallbackInfoReturnable<EntityLivingBase> cir) {
-        if (EntityTweaks.familiarCat_fixOwnerDisconnect) {
+        if (EntityTweaks.FamiliarsTweaks.cat_fixOwnerDisconnect) {
             UUID id = this.getOwnerId();
             if (id == null) {
                 cir.setReturnValue(null);
@@ -52,7 +52,7 @@ public abstract class EntityCatFamiliarMixin extends EntityOcelot implements Fam
     /** This Mixin overrides the getOwner(Entity) function inherited by EntityTameable */
     @Inject(method = "getOwner()Lnet/minecraft/entity/EntityLivingBase;", remap = true, cancellable = true, at = @At("HEAD"))
     public void getOwnerEntityLivingBase(CallbackInfoReturnable<EntityLivingBase> cir) {
-        if (EntityTweaks.familiarCat_fixOwnerDisconnect) {
+        if (EntityTweaks.FamiliarsTweaks.cat_fixOwnerDisconnect) {
             UUID id = this.getOwnerId();
             if (id == null) {
                 cir.setReturnValue(null);

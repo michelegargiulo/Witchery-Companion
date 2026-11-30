@@ -41,7 +41,7 @@ public abstract class EntityMindrakeMixin extends EntityTameable {
 
     @Inject(method = "getHurtSound", remap = false, cancellable = true, at = @At("HEAD"))
     private void witcherycompanion$fixHurtSound(DamageSource source, CallbackInfoReturnable<SoundEvent> cir) {
-        if (ModConfig.PatchesConfiguration.EntityTweaks.mandrake_fixScreamSound) {
+        if (ModConfig.PatchesConfiguration.EntityTweaks.OtherEntitiesTweaks.mandrake_fixScreamSound) {
             cir.setReturnValue(SoundEvents.ENTITY_GHAST_HURT);
         }
     }
