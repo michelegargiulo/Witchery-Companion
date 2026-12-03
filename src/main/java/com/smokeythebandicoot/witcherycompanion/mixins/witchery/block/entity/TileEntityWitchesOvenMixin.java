@@ -116,7 +116,7 @@ public abstract class TileEntityWitchesOvenMixin extends TileEntity implements I
 
     /** Fixes the furnace sideness by allowing extracting from the sides BOTH outputs and from the bottom side
      * any item that is not fuel (for example Empty Buckets after Lava in Lava Bucket has been consumed) **/
-    @Inject(method = "canExtractItem", remap = false, at = @At("HEAD"), cancellable = true)
+    @Inject(method = "canExtractItem", remap = true, at = @At("HEAD"), cancellable = true, require = 1)
     private void fixInventorySideness(int slot, ItemStack stack, EnumFacing side, CallbackInfoReturnable<Boolean> cir) {
         if (BlockTweaks.witchesOven_fixInventorySidedness) {
             if (side == EnumFacing.UP) {
