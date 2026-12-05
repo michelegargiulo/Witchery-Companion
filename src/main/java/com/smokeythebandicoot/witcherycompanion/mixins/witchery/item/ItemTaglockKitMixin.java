@@ -19,7 +19,7 @@ public abstract class ItemTaglockKitMixin extends Item implements BloodStorage {
 
     @Inject(method = "getMaxItemUseDuration", remap = false, cancellable = true, at = @At("HEAD"))
     private void tweakMaxUseDuration(ItemStack stack, CallbackInfoReturnable<Integer> cir) {
-        cir.setReturnValue(ItemTweaks.taglockKit_tweakMaxItemUseDuration);
+        cir.setReturnValue(ItemTweaks.OtherItemsTweaks.taglockKit_tweakMaxItemUseDuration);
     }
 
 }
