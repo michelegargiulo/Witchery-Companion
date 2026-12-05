@@ -70,7 +70,7 @@ public abstract class EntityBroomMixin extends Entity {
     @Inject(method = "attackEntityFrom", remap = true, at = @At(value = "INVOKE", remap = true,
             target = "Lnet/msrandom/witchery/entity/EntityBroom;setDead()V"))
     public void attackEntityFrom(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
-        if (ModConfig.PatchesConfiguration.EntityTweaks.enchantedBroom_fixFreezeOnBreak) {
+        if (ModConfig.PatchesConfiguration.EntityTweaks.OtherEntitiesTweaks.enchantedBroom_fixFreezeOnBreak) {
             this.removePassengers();
         }
     }

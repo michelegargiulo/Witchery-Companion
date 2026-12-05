@@ -52,7 +52,7 @@ public class CrystalBallProbeInfoProvider extends BaseBlockProbeInfoProvider<Blo
                 TOPHelper.addText(iProbeInfo, "Cooldown", "Ready", TextFormatting.DARK_PURPLE);
             } else {
                 long remainingTicks = CooldownUtils.remainingTicks(accessor.witcherycompanion$accessor$getLastUsedTime(),
-                        tile.getWorld().getTotalWorldTime(), BlockTweaks.crystalBall_tweakCooldown);
+                        tile.getWorld().getTotalWorldTime(), BlockTweaks.CrystalBallTweaks.crystalBall_tweakCooldown);
                 TOPHelper.addText(iProbeInfo, "Cooldown",
                         "On Cooldown (" + CooldownUtils.ticksToSecondsCeil(remainingTicks) + "s)", TextFormatting.DARK_PURPLE);
             }

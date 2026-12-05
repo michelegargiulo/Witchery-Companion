@@ -21,6 +21,12 @@ witcherycompanion.gui.mutandis_plant.name=Mutandis Plant Conversion
 witcherycompanion.gui.sun_collector.name=Sun Collector
 witcherycompanion.gui.wolf_altar.name=Wolf Altar
 witcherycompanion.gui.wolf_altar.min_level=Min. Lycanthropy level:
+witcherycompanion.gui.mutating_sprig_blocks.name=Mutating Sprig Block Mutations
+witcherycompanion.gui.mutating_sprig_entities.name=Mutating Sprig Entity Mutations
+witcherycompanion.gui.mutating_sprig.title=Mutation: %s
+witcherycompanion.gui.mutating_sprig.creates=Creates: %s
+witcherycompanion.gui.mutating_sprig.nearby=Consumes the creatures nearby: %s
+witcherycompanion.gui.mutating_sprig.holding=Holding: %s
 
 # Messages to player
 witcherycompanion.message.statue_of_worship.worship_zero=§oThe air is eerily silent around the statue, devoid of any hobgoblins
@@ -33,11 +39,6 @@ witcherycompanion.message.transform.elytra_disallow=Your current form prevents y
 witcherycompanion.message.wolftrap.approaching=Your eyes catch fleeting glimpses of movement. Somethings is approaching you. Quickly.
 
 # New Torn Page tooltips and messages
-witcherycompanion.tooltip.torn_page.lore=§oSeems like a missing page from some esoteric book§r
-witcherycompanion.tooltip.torn_page.usage=§dRight-click to read§r
-witcherycompanion.torn_page.fits.message=§oThe tears in the page seem to match those in the book perfectly§r
-witcherycompanion.torn_page.already_present.message=§oUnfortunately, it seems that I already possess this piece of information§r
-witcherycompanion.torn_page.no_more_pages.message=§oThe diary seems complete, there are no more missing pages§r
 
 # The One Probe messages
 ## Pretty dimension names
@@ -54,7 +55,6 @@ witcherycompanion.probe.familiar_power.broom_mastery.name=Broom Mastery (Owl Fam
 witcherycompanion.probe.familiar_power.curse_mastery.name=Curse Mastery (Cat Familiar)
 
 ## Optional string for optional items in Rites
-witcherycompanion.tooltip.optional=§r (Optional)
 
 # Keybinds
 key.witcherycompanion.category=Witchery Companion

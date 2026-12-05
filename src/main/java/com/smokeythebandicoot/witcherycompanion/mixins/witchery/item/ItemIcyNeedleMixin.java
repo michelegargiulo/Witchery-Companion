@@ -30,7 +30,7 @@ public abstract class ItemIcyNeedleMixin extends Item {
     @Override
     public ActionResult<ItemStack> onItemRightClick(World world, EntityPlayer player, EnumHand hand) {
 
-        if (!ModConfig.PatchesConfiguration.ItemTweaks.icyNeedle_fixRightClickInAir) {
+        if (!ModConfig.PatchesConfiguration.ItemTweaks.OtherItemsTweaks.icyNeedle_fixRightClickInAir) {
             return super.onItemRightClick(world, player, hand);
         }
 

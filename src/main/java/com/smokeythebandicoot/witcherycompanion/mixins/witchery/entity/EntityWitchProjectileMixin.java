@@ -34,7 +34,7 @@ public abstract class EntityWitchProjectileMixin extends EntityThrowable {
      * is used in the iteration instead, causing the blocks of ice to be set 1 block higher that it should be, 3 times (height times) **/
     @Inject(method = "explodeIceColumn", remap = false, at = @At("HEAD"), cancellable = true)
     private static void fixIceColumnGeneration(World world, BlockPos pos, int height, CallbackInfo ci) {
-        if (ModConfig.PatchesConfiguration.ItemTweaks.itemFrostBrew_fixIceColumn) {
+        if (ModConfig.PatchesConfiguration.ItemTweaks.OtherItemsTweaks.itemFrostBrew_fixIceColumn) {
             for(int offsetPosY = 0; offsetPosY < height; ++offsetPosY) {
                 setBlockIfNotSolid(world, pos.up(offsetPosY), Blocks.ICE);
             }

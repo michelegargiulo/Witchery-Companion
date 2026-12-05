@@ -24,7 +24,7 @@ public abstract class EntityQuartzGrenadeMixin extends EntityThrowable {
     @WrapOperation(method = "onImpact", remap = false, at = @At(value = "INVOKE", remap = false,
             target = "Lnet/msrandom/witchery/entity/passive/EntityDuplicate;setTicksToLive(I)V"))
     private void customDuplicateLifespan(EntityDuplicate instance, int ticks, Operation<Void> original) {
-        original.call(instance, ModConfig.PatchesConfiguration.EntityTweaks.duplicate_tweakTickLifespan);
+        original.call(instance, ModConfig.PatchesConfiguration.EntityTweaks.OtherEntitiesTweaks.duplicate_tweakTickLifespan);
     }
 
 

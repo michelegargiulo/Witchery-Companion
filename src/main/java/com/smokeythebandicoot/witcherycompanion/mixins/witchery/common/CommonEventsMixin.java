@@ -95,9 +95,9 @@ public abstract class CommonEventsMixin {
             target = "Lnet/msrandom/witchery/item/ItemTaglockKit;getBoundEntity(Lnet/minecraft/world/World;Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/entity/EntityLivingBase;"))
     private static EntityLivingBase checkDisablePoppetPvX(World world, ItemStack stack, int index, Operation<EntityLivingBase> original) {
         EntityLivingBase targetEntity = original.call(world, stack, index);
-        if (ItemTweaks.poppetItem_tweakDisablePvE || ItemTweaks.poppetItem_tweakDisablePvP) {
-            if ((ItemTweaks.poppetItem_tweakDisablePvP && targetEntity instanceof EntityPlayer) ||
-                    ItemTweaks.poppetItem_tweakDisablePvE && !(targetEntity instanceof EntityPlayer)) {
+        if (ItemTweaks.PoppetsTweaks.poppetItem_tweakDisablePvE || ItemTweaks.PoppetsTweaks.poppetItem_tweakDisablePvP) {
+            if ((ItemTweaks.PoppetsTweaks.poppetItem_tweakDisablePvP && targetEntity instanceof EntityPlayer) ||
+                    ItemTweaks.PoppetsTweaks.poppetItem_tweakDisablePvE && !(targetEntity instanceof EntityPlayer)) {
                 return null;
             }
         }
@@ -109,7 +109,7 @@ public abstract class CommonEventsMixin {
     @WrapOperation(method = "onLivingUpdate", remap = false, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/block/state/IBlockState;getBlock()Lnet/minecraft/block/Block;"))
     private static Block barkBeltCrafttweakerIntegration(IBlockState instance, Operation<Block> original) {
-        if (!ItemTweaks.barkBelt_tweakCraftTweakerIntegration) {
+        if (!ItemTweaks.OtherItemsTweaks.barkBelt_tweakCraftTweakerIntegration) {
             return original.call(instance);
         }
         if (BarkBeltApi.canRechargeBarkBelt(instance)) {
@@ -121,7 +121,7 @@ public abstract class CommonEventsMixin {
     @Inject(method = "onEntityJoinWorld", remap = false, cancellable = true, at = @At(value = "INVOKE", ordinal = 1,
             target = "Lnet/minecraft/entity/ai/EntityAITasks;addTask(ILnet/minecraft/entity/ai/EntityAIBase;)V", remap = true))
     private static void removeInjectedAIs(EntityJoinWorldEvent event, CallbackInfo ci) {
-        if (EntityTweaks.villager_disableBackportedAI) {
+        if (EntityTweaks.OtherEntitiesTweaks.villager_disableBackportedAI) {
             ci.cancel();
         }
     }
@@ -163,7 +163,7 @@ public abstract class CommonEventsMixin {
     @Inject(method = "onPlayerDrops", remap = false, at = @At("HEAD"), cancellable = true)
     private static void removePriorIncarnationAdd(PlayerDropsEvent event, CallbackInfo ci) {
 
-        if (!ModConfig.PatchesConfiguration.RitesTweaks.priorIncarnation_tweakDisableRite) {
+        if (!ModConfig.PatchesConfiguration.RiteEffectsTweaks.PriorIncarnationTweaks.priorIncarnation_tweakDisableRite) {
             return;
         }
 

@@ -41,9 +41,9 @@ public abstract class WitcheryPoppetItemsMixin {
                                                        EntityLivingBase targetEntity, boolean allowLightning,
                                                        boolean onlyBoosted, CallbackInfoReturnable<Boolean> cir) {
 
-        if (ModConfig.PatchesConfiguration.ItemTweaks.voodooProtectionPoppet_fixCrashOnCurseProtect) {
+        if (ModConfig.PatchesConfiguration.ItemTweaks.PoppetsTweaks.voodooProtectionPoppet_fixCrashOnCurseProtect) {
 
-            int amount = ModConfig.PatchesConfiguration.ItemTweaks.voodooProtectionPoppet_tweakDamageTaken;
+            int amount = ModConfig.PatchesConfiguration.ItemTweaks.PoppetsTweaks.voodooProtectionPoppet_tweakDamageTaken;
             if (targetEntity instanceof EntityPlayer) {
                 EntityPlayer targetPlayer = (EntityPlayer) targetEntity;
                 ItemStack defenseStack = findBoundPoppetInWorld(VOODOO_PROTECTION, targetPlayer, amount, false, onlyBoosted);
@@ -75,9 +75,9 @@ public abstract class WitcheryPoppetItemsMixin {
                                                      EntityLivingBase targetEntity, boolean allowLightning,
                                                      CallbackInfoReturnable<Boolean> cir) {
 
-        if (ModConfig.PatchesConfiguration.ItemTweaks.poppetProtectionPoppet_fixCrashOnProtect) {
+        if (ModConfig.PatchesConfiguration.ItemTweaks.PoppetsTweaks.poppetProtectionPoppet_fixCrashOnProtect) {
 
-            int amount = ModConfig.PatchesConfiguration.ItemTweaks.poppetProtectionPoppet_tweakDamageTakenOnProtect;
+            int amount = ModConfig.PatchesConfiguration.ItemTweaks.PoppetsTweaks.poppetProtectionPoppet_tweakDamageTakenOnProtect;
             if (targetEntity instanceof EntityPlayer) {
                 EntityPlayer targetPlayer = (EntityPlayer) targetEntity;
                 ItemStack defenseStack = findBoundPoppetInWorld(POPPET_PROTECTION, targetPlayer, amount, false, false);

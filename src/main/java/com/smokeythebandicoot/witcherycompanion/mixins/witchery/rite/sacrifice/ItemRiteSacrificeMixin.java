@@ -72,7 +72,7 @@ public abstract class ItemRiteSacrificeMixin extends RiteSacrifice implements II
 
     @Inject(method = "parseIdentifier", remap = false, cancellable = true, at = @At("HEAD"))
     private static void fixParseIdentifier(String text, CallbackInfoReturnable<Long> cir) {
-        if (ModConfig.PatchesConfiguration.RitesTweaks.copyWaystone_fixResult) {
+        if (ModConfig.PatchesConfiguration.RiteEffectsTweaks.OtherRiteEffectsTweaks.copyWaystone_fixResult) {
             if (text.isEmpty()) {
                 cir.setReturnValue(0L);
                 return;

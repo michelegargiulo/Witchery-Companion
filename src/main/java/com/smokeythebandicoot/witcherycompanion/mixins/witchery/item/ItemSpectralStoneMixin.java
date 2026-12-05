@@ -21,7 +21,7 @@ public abstract class ItemSpectralStoneMixin {
         // on the ItemStack, so Inject at INVOKE is not feasible. So just remove NBT from itemstack next to
         // the ItemStack splitting. Original is always called
         ItemStack newStack = original.call(instance, i);
-        if (ModConfig.PatchesConfiguration.ItemTweaks.spectralStone_fixEntityReleaseExploit)
+        if (ModConfig.PatchesConfiguration.ItemTweaks.OtherItemsTweaks.spectralStone_fixEntityReleaseExploit)
             newStack.setTagCompound(null);
         return newStack;
     }

@@ -41,7 +41,7 @@ public abstract class BlockEnderChestMixin extends BlockContainer implements ICu
 
     @Override
     public boolean isTriggerEnabled() {
-        return ModConfig.PatchesConfiguration.BrewsTweaks.TriggeredDispersalTweaks.enable_dispersalRework &&
-                ModConfig.PatchesConfiguration.BrewsTweaks.TriggeredDispersalTweaks.enable_enderChest;
+        return ModConfig.PatchesConfiguration.BrewsTweaks.TriggeredDispersalTweaks.triggeredDispersal_enableRework &&
+                ModConfig.PatchesConfiguration.BrewsTweaks.TriggeredDispersalTweaks.triggeredDispersal_enableEnderChest;
     }
 }

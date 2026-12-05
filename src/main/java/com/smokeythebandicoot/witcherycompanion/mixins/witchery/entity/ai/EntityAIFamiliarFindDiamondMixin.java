@@ -40,7 +40,7 @@ public abstract class EntityAIFamiliarFindDiamondMixin {
      * the sniffed item should be considered sittable **/
     @Inject(method = "isSittableBlock", remap = false, at = @At("HEAD"), cancellable = true)
     private void injectSittableBlocks(World world, int x, int y, int z, CallbackInfoReturnable<Boolean> cir) {
-        if (EntityTweaks.spectralFamiliar_tweakEnableCrafttweakerCompat) {
+        if (EntityTweaks.SpectralFamiliarTweaks.spectralFamiliar_tweakEnableCrafttweakerCompat) {
 
             if (this.spectralFamiliar instanceof IEntitySpectralFamiliarAccessor) {
                 IEntitySpectralFamiliarAccessor accessor = (IEntitySpectralFamiliarAccessor) this.spectralFamiliar;
@@ -63,7 +63,7 @@ public abstract class EntityAIFamiliarFindDiamondMixin {
      * sniffed item is not null instead **/
     @Inject(method = "shouldExecute", remap = false, at = @At("HEAD"), cancellable = true)
     private void injectShouldExecute(CallbackInfoReturnable<Boolean> cir) {
-        if (EntityTweaks.spectralFamiliar_tweakEnableCrafttweakerCompat) {
+        if (EntityTweaks.SpectralFamiliarTweaks.spectralFamiliar_tweakEnableCrafttweakerCompat) {
 
             EntityLivingBase owner = this.spectralFamiliar.getOwner();
             IEntitySpectralFamiliarAccessor accessor = (IEntitySpectralFamiliarAccessor) this.spectralFamiliar;

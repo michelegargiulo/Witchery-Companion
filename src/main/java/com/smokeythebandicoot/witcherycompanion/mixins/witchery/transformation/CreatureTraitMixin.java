@@ -1,11 +1,10 @@
 package com.smokeythebandicoot.witcherycompanion.mixins.witchery.transformation;
 
+import net.minecraftforge.common.MinecraftForge;
+import com.smokeythebandicoot.witcherycompanion.api.progress.WitcheryCreatureTraitLevelEvent;
 import com.smokeythebandicoot.witcherycompanion.api.progress.ProgressUtils;
 import com.smokeythebandicoot.witcherycompanion.api.progress.WitcheryProgressEvent;
-import com.smokeythebandicoot.witcherycompanion.integrations.patchouli.PatchouliApiIntegration;
-import com.smokeythebandicoot.witcherycompanion.utils.Mods;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraftforge.fml.common.Loader;
 import net.msrandom.witchery.extensions.PlayerExtendedData;
 import net.msrandom.witchery.transformation.CreatureTrait;
 import net.msrandom.witchery.transformation.CreatureTraitType;
@@ -45,13 +44,8 @@ public abstract class CreatureTraitMixin {
         EntityPlayer player = playerEx.getEntity();
         if (player.world.isRemote) return;
 
-        // Set Patchouli Config flags, before launching progress event (that reloads book if Patchouli is installed)
-        if (Loader.isModLoaded(Mods.PATCHOULI)) {
-            for (int i = 1; i <= 10; i++) {
-                String flagId = ProgressUtils.getCreatureTraitSecret(type, i);
-                PatchouliApiIntegration.updateFlag(flagId, i <= newLevel);
-            }
-        }
+        // Let documentation mods know that the level is about to change, before the progress events are fired
+        MinecraftForge.EVENT_BUS.post(new WitcheryCreatureTraitLevelEvent(player, type, newLevel));
 
         // Unlock or lock the progress
         if (newLevel > prevLevel) {
@@ -75,11 +69,6 @@ public abstract class CreatureTraitMixin {
                             WitcheryProgressEvent.EProgressTriggerActivity.TRAIT_LEVEL_UP.activityTrigger);
                 }
             }
-        }
-
-        // Reload book
-        if (Loader.isModLoaded(Mods.PATCHOULI)) {
-            PatchouliApiIntegration.reloadBook();
         }
     }
 

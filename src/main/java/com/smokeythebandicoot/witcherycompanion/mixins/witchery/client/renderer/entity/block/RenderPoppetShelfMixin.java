@@ -42,7 +42,7 @@ public abstract class RenderPoppetShelfMixin {
     @Inject(method = "render(Lnet/msrandom/witchery/block/entity/TileEntityPoppetShelf;DDDFIF)V", remap = true,
         at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/RenderManager;renderEntity(Lnet/minecraft/entity/Entity;DDDFFZ)V", remap = true))
     public void WPrenderPoppetsUpsideUp(TileEntityPoppetShelf te, double x, double y, double z, float partialTicks, int destroyStage, float alpha, CallbackInfo ci) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.poppetShelf_fixUpsideDownPoppetRendering) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.OtherDevicesTweaks.poppetShelf_fixUpsideDownPoppetRendering) {
             GlStateManager.translate(0.0f, 1.0f, 0.0f);
             GlStateManager.scale(1.0f, -1.0f, 1.0f);
         }

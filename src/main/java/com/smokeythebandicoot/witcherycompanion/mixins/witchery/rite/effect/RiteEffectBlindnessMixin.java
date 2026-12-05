@@ -16,7 +16,7 @@ public class RiteEffectBlindnessMixin {
     @WrapOperation(method = "doRadiusAction", remap = false, at = @At(value = "INVOKE", remap = false,
             target = "Lnet/msrandom/witchery/item/WitcheryPoppetItems;voodooProtectionActivated(Lnet/minecraft/entity/player/EntityPlayer;Lnet/minecraft/item/ItemStack;Lnet/minecraft/entity/EntityLivingBase;I)Z"))
     public boolean strengthTweak(EntityPlayer allowLightning, ItemStack i, EntityLivingBase attackingEntity, int strength, Operation<Boolean> original) {
-        return original.call(allowLightning, i, attackingEntity, ModConfig.PatchesConfiguration.RitesTweaks.blindness_tweakStrength);
+        return original.call(allowLightning, i, attackingEntity, ModConfig.PatchesConfiguration.RiteEffectsTweaks.OtherRiteEffectsTweaks.blindness_tweakStrength);
     }
 
 }

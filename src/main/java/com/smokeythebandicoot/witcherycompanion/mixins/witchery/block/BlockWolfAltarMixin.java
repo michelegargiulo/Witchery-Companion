@@ -1,6 +1,5 @@
 package com.smokeythebandicoot.witcherycompanion.mixins.witchery.block;
 
-import com.smokeythebandicoot.witcherycompanion.config.ModConfig;
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.BlockTweaks;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
@@ -44,7 +43,7 @@ public abstract class BlockWolfAltarMixin extends BlockContainer {
      * Also buttons, levers, etc., except for the bottom side. **/
     @Override @Nonnull
     public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
-        if (BlockTweaks.wolfAltar_fixFaceShape) {
+        if (BlockTweaks.StatuesTweaks.wolfAltar_fixFaceShape) {
             return face == EnumFacing.DOWN ? BlockFaceShape.SOLID : BlockFaceShape.UNDEFINED;
         }
         return super.getBlockFaceShape(worldIn, state, pos, face);
@@ -54,7 +53,7 @@ public abstract class BlockWolfAltarMixin extends BlockContainer {
      * being kicked from for flying **/
     @Inject(method = "<clinit>", remap = false, at = @At("TAIL"))
     private static void reduceAABBHeight(CallbackInfo ci) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.wolfAltar_fixFlyingOnServers) {
+        if (BlockTweaks.StatuesTweaks.wolfAltar_fixFlyingOnServers) {
             AABB = new AxisAlignedBB(0.1, 0.0, 0.1, 0.9, 1.6, 0.9);
         }
     }

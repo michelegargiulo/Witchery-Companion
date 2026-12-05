@@ -34,7 +34,7 @@ public abstract class RiteConditionMixin {
     @Inject(method = "invoke(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;)Ljava/lang/Boolean;",
             remap = false, at = @At("HEAD"), cancellable = true)
     private void witcherycompanion$fixNegation(World world, BlockPos position, CallbackInfoReturnable<Boolean> cir) {
-        if (!ModConfig.PatchesConfiguration.RitesTweaks.riteConditions_fixNegatedConditions) return;
+        if (!ModConfig.PatchesConfiguration.CircleMagicTweaks.riteConditions_fixNegatedConditions) return;
 
         boolean result = this.predicate.test(world, position) != this.negated;
         if (!result && this.orCondition != null) {

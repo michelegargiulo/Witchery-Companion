@@ -74,7 +74,7 @@ public abstract class EntityWingedMonkeyMixin extends EntityFlyingTameable {
     /** Cancel the original processInteract function in favor of the new one from Companion **/
     @Inject(method = "processInteract", remap = true, at = @At("HEAD"), cancellable = true)
     private void fixProcessInteract(EntityPlayer player, EnumHand hand, CallbackInfoReturnable<Boolean> cir) {
-        if (EntityTweaks.wingedMonkey_fixAI) {
+        if (EntityTweaks.OtherEntitiesTweaks.wingedMonkey_fixAI) {
             cir.setReturnValue(witcherycompanion$fixedProcessInteract(player, hand));
         }
     }
@@ -187,7 +187,7 @@ public abstract class EntityWingedMonkeyMixin extends EntityFlyingTameable {
     /** This mixin makes it so that the Monkey is actually on top instead of intersecting with the carried entity **/
     @Inject(method = "getMountedYOffset", remap = true, at = @At("HEAD"), cancellable = true)
     private void getMountedYOffset(CallbackInfoReturnable<Double> cir) {
-        if (EntityTweaks.wingedMonkey_tweakEntityCarryMountOffset) {
+        if (EntityTweaks.OtherEntitiesTweaks.wingedMonkey_tweakEntityCarryMountOffset) {
             cir.setReturnValue(!this.getPassengers().isEmpty() ? (double) (-this.getPassengers().get(0).height) : 0.0);
         }
     }
@@ -196,7 +196,7 @@ public abstract class EntityWingedMonkeyMixin extends EntityFlyingTameable {
     @WrapOperation(method = "<init>", remap = false, at = @At(value = "INVOKE", remap = true, ordinal = 2,
             target = "Lnet/minecraft/entity/ai/EntityAITasks;addTask(ILnet/minecraft/entity/ai/EntityAIBase;)V"))
     private void fixDefendOwnerAI(EntityAITasks instance, int i, EntityAIBase entityAIBase, Operation<Void> original) {
-        if (EntityTweaks.wingedMonkey_fixAI) {
+        if (EntityTweaks.OtherEntitiesTweaks.wingedMonkey_fixAI) {
             instance.addTask(i, new EntityAIFlyerAttackOnCollide(this, 1.0, true));
         }
         else {
@@ -209,7 +209,7 @@ public abstract class EntityWingedMonkeyMixin extends EntityFlyingTameable {
     @WrapOperation(method = "<init>", remap = false, at = @At(value = "INVOKE", remap = true,
             target = "Lnet/msrandom/witchery/entity/EntityWingedMonkey;getNavigator()Lnet/minecraft/pathfinding/PathNavigate;"))
     private PathNavigate injectIntoInit(EntityWingedMonkey instance, Operation<PathNavigate> original) {
-        if (EntityTweaks.wingedMonkey_fixAI) {
+        if (EntityTweaks.OtherEntitiesTweaks.wingedMonkey_fixAI) {
             return new PathNavigateGround((EntityWingedMonkey) (Object) this, this.world);
         }
         return original.call(instance);
@@ -218,7 +218,7 @@ public abstract class EntityWingedMonkeyMixin extends EntityFlyingTameable {
     @Override
     @Nonnull
     protected PathNavigate createNavigator(@Nonnull World worldIn) {
-        if (EntityTweaks.wingedMonkey_fixAI) {
+        if (EntityTweaks.OtherEntitiesTweaks.wingedMonkey_fixAI) {
             PathNavigateFlying pathnavigateflying = new PathNavigateFlying((EntityWingedMonkey) (Object) this, worldIn);
             pathnavigateflying.setCanOpenDoors(false);
             pathnavigateflying.setCanFloat(true);

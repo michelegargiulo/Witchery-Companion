@@ -21,7 +21,7 @@ public abstract class TileEntityBeartrapMixin extends WitcheryTileEntity {
     @Inject(method = "update", remap = true, at = @At(value = "INVOKE", remap = false,
             target = "Lnet/msrandom/witchery/util/WitcheryUtils;summonEntity(Lnet/minecraft/world/World;Lnet/minecraft/entity/EntityType;Lnet/minecraft/util/math/BlockPos;IILkotlin/jvm/functions/Function1;)Lnet/minecraft/entity/Entity;"))
     private void sendMessageForWolfSpawn(CallbackInfo ci) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.wolfTrap_warnPlayers) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.OtherDevicesTweaks.wolfTrap_warnPlayers) {
             BlockPos pos = this.getPos();
             for (EntityPlayer player : this.world.getPlayers(EntityPlayer.class, player -> player.getDistanceSq(pos) < 256.0)) {
                 player.sendMessage(new TextComponentTranslation("witcherycompanion.message.wolftrap.approaching"));

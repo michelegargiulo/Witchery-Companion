@@ -28,7 +28,7 @@ public class ItemSeerStoneMixin {
                 from = @At(value = "INVOKE", target = "Lnet/msrandom/witchery/extensions/PlayerExtendedData;getThrowingSkill()I", remap = false),
                 to = @At(value = "INVOKE", target = "Lnet/msrandom/witchery/registry/WitcheryIdentityRegistry;iterator()Ljava/util/Iterator;", remap = false)))
     public ITextComponent WPunprintThrowingSkills(ITextComponent instance, ITextComponent iTextComponent, Operation<ITextComponent> original) {
-        if (ModConfig.PatchesConfiguration.ItemTweaks.seerStone_tweakUnprintThrowingSkill) {
+        if (ModConfig.PatchesConfiguration.ItemTweaks.OtherItemsTweaks.seerStone_tweakUnprintThrowingSkill) {
             return instance;
         }
         return original.call(instance, iTextComponent);
@@ -45,7 +45,7 @@ public class ItemSeerStoneMixin {
                 from = @At(value = "INVOKE", target = "Lnet/msrandom/witchery/extensions/PlayerExtendedData;getThrowingSkill()I", remap = false),
                 to = @At(value = "INVOKE", target = "Lnet/msrandom/witchery/registry/WitcheryIdentityRegistry;iterator()Ljava/util/Iterator;", remap = false)))
     public ITextComponent WPunprintLineFeedChar(ITextComponent instance, String s, Operation<ITextComponent> original) {
-        if (ModConfig.PatchesConfiguration.ItemTweaks.seerStone_tweakUnprintThrowingSkill) {
+        if (ModConfig.PatchesConfiguration.ItemTweaks.OtherItemsTweaks.seerStone_tweakUnprintThrowingSkill) {
             return instance;
         }
         return original.call(instance, s);

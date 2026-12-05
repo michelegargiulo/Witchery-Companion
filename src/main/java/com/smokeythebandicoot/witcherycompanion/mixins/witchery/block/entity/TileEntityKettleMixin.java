@@ -43,7 +43,7 @@ public abstract class TileEntityKettleMixin extends WitcheryTileEntity implement
     @WrapOperation(method = "update", remap = true, at = @At(value = "INVOKE", remap = true,
             target = "Lnet/minecraft/block/state/IBlockState;getMaterial()Lnet/minecraft/block/material/Material;"))
     private Material injectHeatSources(IBlockState instance, Operation<Material> original) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.kettle_tweakCustomHeatSources) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.OtherDevicesTweaks.kettle_tweakCustomHeatSources) {
             return KettleApi.isHeatSource(instance) ? KettleApi.getFireMaterial() : Material.AIR;
         }
         return original.call(instance);

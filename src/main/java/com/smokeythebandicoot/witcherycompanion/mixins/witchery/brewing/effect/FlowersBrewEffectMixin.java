@@ -1,6 +1,5 @@
 package com.smokeythebandicoot.witcherycompanion.mixins.witchery.brewing.effect;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.smokeythebandicoot.witcherycompanion.api.FlowersBrewApi;
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig;
 import net.minecraft.block.state.IBlockState;
@@ -35,7 +34,7 @@ public abstract class FlowersBrewEffectMixin extends BrewActionBlockCircle {
     @Inject(method = "onCircleBlock", remap = false, cancellable = true, at = @At("HEAD"))
     private void injectFlowersBrewApi(World world, BlockPos p, ModifiersEffect modifiers, AtomicInteger counter, CallbackInfo ci) {
 
-        if (ModConfig.PatchesConfiguration.BrewsTweaks.flowers_tweakEnableCrafttweakerCompat) {
+        if (ModConfig.PatchesConfiguration.BrewsTweaks.OtherBrewTweaks.flowers_tweakEnableCrafttweakerCompat) {
 
             IBlockState[] flowers = FlowersBrewApi.getValidFlowers(world.getBiome(p));
             if (flowers == null || flowers.length == 0) {

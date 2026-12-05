@@ -43,7 +43,7 @@ public abstract class BlockStatueGoddessMixin extends BlockContainer {
      * Also buttons, levers, etc., except for the bottom side. **/
     @Override @Nonnull
     public BlockFaceShape getBlockFaceShape(IBlockAccess worldIn, IBlockState state, BlockPos pos, EnumFacing face) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.wolfAltar_fixFaceShape) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.StatuesTweaks.wolfAltar_fixFaceShape) {
             return face == EnumFacing.DOWN ? BlockFaceShape.SOLID : BlockFaceShape.UNDEFINED;
         }
         return super.getBlockFaceShape(worldIn, state, pos, face);
@@ -53,7 +53,7 @@ public abstract class BlockStatueGoddessMixin extends BlockContainer {
      * being kicked from for flying **/
     @Inject(method = "<clinit>", remap = false, at = @At("TAIL"))
     private static void reduceAABBHeight(CallbackInfo ci) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.goddessStatue_fixFlyingOnServers) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.StatuesTweaks.goddessStatue_fixFlyingOnServers) {
             AABB = new AxisAlignedBB(0.15, 0.0, 0.15, 0.85, 1.6, 0.85);
         }
     }

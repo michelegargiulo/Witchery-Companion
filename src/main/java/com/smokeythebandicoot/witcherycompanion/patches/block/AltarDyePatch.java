@@ -26,7 +26,7 @@ public class AltarDyePatch {
 
     @SubscribeEvent
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
-        if (!BlockTweaks.altar_tweakDyeableCloth) return;
+        if (!BlockTweaks.AltarTweaks.altar_tweakDyeableCloth) return;
 
         EntityPlayer player = event.getEntityPlayer();
         if (!player.isSneaking()) return;

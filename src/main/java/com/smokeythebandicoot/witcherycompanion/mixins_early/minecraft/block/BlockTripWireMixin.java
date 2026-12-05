@@ -2,7 +2,6 @@ package com.smokeythebandicoot.witcherycompanion.mixins_early.minecraft.block;
 
 import com.smokeythebandicoot.witcherycompanion.api.dispersaltrigger.ICursableTrigger;
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.BrewsTweaks.TriggeredDispersalTweaks;
-import crafttweaker.api.block.IBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockTripWire;
 import net.minecraft.block.BlockTripWireHook;
@@ -125,8 +124,8 @@ public abstract class BlockTripWireMixin extends Block implements ICursableTrigg
 
     @Override
     public boolean isTriggerEnabled() {
-        return TriggeredDispersalTweaks.enable_dispersalRework &&
-                TriggeredDispersalTweaks.enable_tripwireHook;
+        return TriggeredDispersalTweaks.triggeredDispersal_enableRework &&
+                TriggeredDispersalTweaks.triggeredDispersal_enableTripwireHook;
     }
 
 }

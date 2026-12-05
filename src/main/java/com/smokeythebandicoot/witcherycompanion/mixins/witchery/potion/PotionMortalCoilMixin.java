@@ -19,7 +19,7 @@ public abstract class PotionMortalCoilMixin extends WitcheryPotion {
 
     @Inject(method = "performEffect", remap = false, cancellable = true, at = @At("HEAD"))
     private void tweakDontKillSpectators(EntityLivingBase entity, int amplifier, CallbackInfo ci) {
-        if (ModConfig.PatchesConfiguration.PotionTweaks.mortalCoil_tweakSpareSpectators && entity instanceof EntityPlayer) {
+        if (ModConfig.PatchesConfiguration.PotionTweaks.OtherPotionsTweaks.mortalCoil_tweakSpareSpectators && entity instanceof EntityPlayer) {
             EntityPlayer player = (EntityPlayer) entity;
             if (player.isSpectator()) {
                 ci.cancel();

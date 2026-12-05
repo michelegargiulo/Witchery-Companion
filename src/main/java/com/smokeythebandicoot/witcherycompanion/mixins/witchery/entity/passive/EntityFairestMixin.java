@@ -48,7 +48,7 @@ public abstract class EntityFairestMixin extends EntityCreature {
      * to 4) and if outside of range, it still generates a random within valid range */
     @Inject(method = "setType", remap = false, cancellable = true, at = @At("HEAD"))
     private void fixTypeRange(int value, CallbackInfo ci) {
-        if (!EntityTweaks.fairest_fixBrokenTextures) return;
+        if (!EntityTweaks.OtherEntitiesTweaks.fairest_fixBrokenTextures) return;
 
         // valid input range is 0-3
         if (value >= 0 && value <= 3){
@@ -68,7 +68,7 @@ public abstract class EntityFairestMixin extends EntityCreature {
     @WrapOperation(method = "entityInit", remap = true, at = @At(value = "INVOKE", remap = false,
             target = "Lnet/minecraft/network/datasync/EntityDataManager;register(Lnet/minecraft/network/datasync/DataParameter;Ljava/lang/Object;)V"))
     private void fixTypeRange(EntityDataManager instance, DataParameter<Integer> dataParameter, Object o, Operation<Void> original) {
-        Integer initParam = EntityTweaks.fairest_fixBrokenTextures ? (new Random()).nextInt(4) + 1 : 0;
+        Integer initParam = EntityTweaks.OtherEntitiesTweaks.fairest_fixBrokenTextures ? (new Random()).nextInt(4) + 1 : 0;
         original.call(instance, dataParameter, initParam);
     }
 

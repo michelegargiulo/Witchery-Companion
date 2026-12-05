@@ -37,6 +37,6 @@ public abstract class BlockRemovedBlockMixin extends BlockContainer {
     public boolean isFullCube(IBlockState state) {
         // Problem is here: if it is a full cube, the entity suffocates, depending on the material
         // By setting this to false, the entity does not suffocate regardless of the material of the block
-        return !ModConfig.PatchesConfiguration.BrewsTweaks.tidalHold_fixEntitySuffocation;
+        return !ModConfig.PatchesConfiguration.BrewsTweaks.OtherBrewTweaks.tidalHold_fixEntitySuffocation;
     }
 }

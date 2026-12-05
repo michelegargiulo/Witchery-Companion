@@ -12,7 +12,7 @@ public abstract class TileEntityPoppetShelfMixin {
 
     @Inject(method = "forceChunk", remap = false, at = @At(value = "HEAD"), cancellable = true)
     private void cancelForceChunk(CallbackInfo ci) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.poppetShelf_tweakDisableChunkloading) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.OtherDevicesTweaks.poppetShelf_tweakDisableChunkloading) {
             ci.cancel();
         }
     }

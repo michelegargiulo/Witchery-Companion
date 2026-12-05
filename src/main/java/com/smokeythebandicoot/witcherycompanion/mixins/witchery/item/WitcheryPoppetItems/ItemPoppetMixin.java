@@ -37,7 +37,7 @@ public abstract class ItemPoppetMixin {
             target = "Lnet/msrandom/witchery/item/ItemTaglockKit;getBoundEntity(Lnet/minecraft/world/World;Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/entity/EntityLivingBase;"))
     public EntityLivingBase storeIsBoundToPlayer(World world, ItemStack stack, int index, Operation<EntityLivingBase> original) {
         EntityLivingBase target = original.call(world, stack, index);
-        if (ItemTweaks.poppetItem_tweakDisablePvP || ItemTweaks.poppetItem_tweakDisablePvE) {
+        if (ItemTweaks.PoppetsTweaks.poppetItem_tweakDisablePvP || ItemTweaks.PoppetsTweaks.poppetItem_tweakDisablePvE) {
             witchery_Patcher$boundToPlayer = target instanceof EntityPlayerMP;
             witchery_Patcher$boundChecked = true;
         }
@@ -48,8 +48,8 @@ public abstract class ItemPoppetMixin {
             target = "Lnet/msrandom/witchery/item/ItemTaglockKit;getBoundEntity(Lnet/minecraft/world/World;Lnet/minecraft/item/ItemStack;I)Lnet/minecraft/entity/EntityLivingBase;"))
     public void cancelIfBoundToPlayer(ItemStack itemstack, World world, EntityLivingBase livingBase, int ticks, CallbackInfo ci) {
         if (!witchery_Patcher$boundChecked) return;
-        if ((ItemTweaks.poppetItem_tweakDisablePvP && witchery_Patcher$boundToPlayer) ||
-                (ItemTweaks.poppetItem_tweakDisablePvE && !witchery_Patcher$boundToPlayer)) {
+        if ((ItemTweaks.PoppetsTweaks.poppetItem_tweakDisablePvP && witchery_Patcher$boundToPlayer) ||
+                (ItemTweaks.PoppetsTweaks.poppetItem_tweakDisablePvE && !witchery_Patcher$boundToPlayer)) {
             ci.cancel();
         }
     }
@@ -65,11 +65,11 @@ public abstract class ItemPoppetMixin {
         }
 
         // In case of Vampiric or VooDoo, add a tooltip
-        if (ItemTweaks.poppetItem_tweakAddTargetRestrictionTooltip) {
-            if (ItemTweaks.poppetItem_tweakDisablePvP) {
+        if (ItemTweaks.PoppetsTweaks.poppetItem_tweakAddTargetRestrictionTooltip) {
+            if (ItemTweaks.PoppetsTweaks.poppetItem_tweakDisablePvP) {
                 list.add(new TextComponentTranslation("witcherycompanion.poppetitem.restrictiontooltip.pvp").getFormattedText());
             }
-            if (ItemTweaks.poppetItem_tweakDisablePvE) {
+            if (ItemTweaks.PoppetsTweaks.poppetItem_tweakDisablePvE) {
                 list.add(new TextComponentTranslation("witcherycompanion.poppetitem.restrictiontooltip.pve").getFormattedText());
             }
         }

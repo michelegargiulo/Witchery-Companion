@@ -41,7 +41,7 @@ public abstract class BlockStatueOfWorshipMixin extends BlockContainer {
     /** This Mixin injects after the second call to WitcheryNetworkChannel.sendToAllAround() and returns true instead of false **/
     @Inject(method = "onBlockActivated", remap = false, cancellable = true, at = @At(value = "RETURN"))
     private void preventBlockPlacingOnRightClick(World world, BlockPos pos, IBlockState state, EntityPlayer player, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ, CallbackInfoReturnable<Boolean> cir) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.hobgoblinPatronStatue_fixBlockPlacing) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.StatuesTweaks.hobgoblinPatronStatue_fixBlockPlacing) {
             cir.setReturnValue(true);
         }
     }

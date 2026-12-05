@@ -1,10 +1,8 @@
 package com.smokeythebandicoot.witcherycompanion.mixins.witchery.block;
 
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig;
-import kotlin.jvm.internal.Intrinsics;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
-import net.minecraft.block.properties.IProperty;
 import net.minecraft.block.properties.PropertyDirection;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityLivingBase;
@@ -38,7 +36,7 @@ public abstract class BlockDreamWeaverMixin extends BlockContainer {
     /** This Mixin fixes the facing on placement to not be the player facing, but rather the block's **/
     @Inject(method = "getStateForPlacement", remap = true, at = @At("HEAD"), cancellable = true)
     private void fixPlacement(World worldIn, BlockPos pos, EnumFacing facing, float hitX, float hitY, float hitZ, int meta, EntityLivingBase placer, CallbackInfoReturnable<IBlockState> cir) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.DreamweaverTweaks.fixPlacement) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.DreamweaverTweaks.dreamweaver_fixPlacement) {
             return;
         }
 
@@ -54,7 +52,7 @@ public abstract class BlockDreamWeaverMixin extends BlockContainer {
     /** This Mixin prevents the 'onBlockPlacedBy' function to overwrite the result of 'getStateForPlacement' **/
     @Inject(method = "onBlockPlacedBy", remap = true, at = @At("HEAD"), cancellable = true)
     private void fixPlacement(World worldIn, BlockPos pos, IBlockState state, EntityLivingBase placer, ItemStack stack, CallbackInfo ci) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.DreamweaverTweaks.fixPlacement) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.DreamweaverTweaks.dreamweaver_fixPlacement) {
             return;
         }
         ci.cancel();
@@ -63,7 +61,7 @@ public abstract class BlockDreamWeaverMixin extends BlockContainer {
     /** This Mixin overrides the canPlaceBlockOnSide to perform additional checks **/
     @Override
     public boolean canPlaceBlockOnSide(World worldIn, BlockPos pos, EnumFacing side) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.DreamweaverTweaks.fixPlacement) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.DreamweaverTweaks.dreamweaver_fixPlacement) {
             return super.canPlaceBlockOnSide(worldIn, pos, side);
         }
         return side.getAxis().isHorizontal() && // Axis must be horizontal

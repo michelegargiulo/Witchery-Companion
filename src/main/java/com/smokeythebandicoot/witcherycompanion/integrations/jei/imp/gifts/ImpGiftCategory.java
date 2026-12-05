@@ -80,7 +80,7 @@ public class ImpGiftCategory extends BaseRecipeCategory<ImpGiftWrapper> {
                 List<ItemStack> lootStacks = new ArrayList<>();
 
                 // Case 1: Stacks are decided by loot table
-                if (ModConfig.PatchesConfiguration.EntityTweaks.flameImp_tweakCustomExtraItems) {
+                if (ModConfig.PatchesConfiguration.EntityTweaks.FlameImpTweaks.flameImp_tweakCustomExtraItems) {
                     List<LootDrop> lootDrops = LootTableHelper.toDrops(LootTableHelper.getManager().getLootTableFromLocation(LootTables.IMP_GIFT));
                     for (LootDrop drop : lootDrops) {
                         lootStacks.add(drop.item);

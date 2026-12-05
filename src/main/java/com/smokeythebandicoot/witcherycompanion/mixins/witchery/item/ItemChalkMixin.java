@@ -23,7 +23,7 @@ public abstract class ItemChalkMixin extends ItemBlock {
 
     @Inject(method = "getItemStackLimit", at = @At("HEAD"), remap = false, cancellable = true)
     private void WPgetItemStackLimit(ItemStack stack, CallbackInfoReturnable<Integer> cir) {
-        if (ModConfig.PatchesConfiguration.ItemTweaks.itemChalk_tweakUnstackableChalk) {
+        if (ModConfig.PatchesConfiguration.ItemTweaks.OtherItemsTweaks.itemChalk_tweakUnstackableChalk) {
             cir.setReturnValue(1);
         }
     }

@@ -4,7 +4,6 @@ import com.smokeythebandicoot.witcherycompanion.config.ModConfig;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
-import net.minecraft.block.state.BlockFaceShape;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumFacing;
@@ -36,7 +35,7 @@ public abstract class BlockBeartrapMixin extends BlockContainer {
     /** This Mixin checks if the trap has a solid surface underneath, and if not, drops the block as item **/
     @Override
     public void neighborChanged(IBlockState state, World world, BlockPos pos, Block block, BlockPos fromPos) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.bearTrap_tweakNeedsSolidSurface &&
+        if (ModConfig.PatchesConfiguration.BlockTweaks.OtherDevicesTweaks.bearTrap_tweakNeedsSolidSurface &&
                 !world.isSideSolid(pos.down(), EnumFacing.UP, true)) {
 
             this.dropBlockAsItem(world, pos, state, 0);
@@ -48,7 +47,7 @@ public abstract class BlockBeartrapMixin extends BlockContainer {
      * makes it so that the call to super.getDrops() is always executed if the tweak is active **/
     @Inject(method = "getDrops", remap = false, cancellable = true, at = @At("HEAD"))
     public void dropEvenWhenSilvered(NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune, CallbackInfo ci) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.wolfTrap_tweakDropOnBreak) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.OtherDevicesTweaks.wolfTrap_tweakDropOnBreak) {
             super.getDrops(drops, world, pos, state, fortune);
             ci.cancel();
         }

@@ -44,7 +44,7 @@ public abstract class BlockFetishMixin extends BlockContainer {
     @Inject(method = "onBlockHarvested", remap = false, at = @At(value = "INVOKE", remap = true,
             target = "Lnet/minecraft/block/BlockContainer;onBlockHarvested(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;Lnet/minecraft/block/state/IBlockState;Lnet/minecraft/entity/player/EntityPlayer;)V"))
     public void WPpreserveTE(World world, BlockPos pos, IBlockState state, EntityPlayer player, CallbackInfo ci) {
-        if (!ModConfig.PatchesConfiguration.BlockTweaks.blockFetish_fixNoDropsOnHarvest) return;
+        if (!ModConfig.PatchesConfiguration.BlockTweaks.OtherDevicesTweaks.blockFetish_fixNoDropsOnHarvest) return;
         witchery_Patcher$tileEntityPreserve = WitcheryTileEntities.FETISH.getAt(world, pos);
         witchery_Patcher$dropType = new ItemStack(Item.getItemFromBlock(world.getBlockState(pos).getBlock()));
     }
@@ -53,7 +53,7 @@ public abstract class BlockFetishMixin extends BlockContainer {
     @Inject(method = "getDrops", remap = false, cancellable = true, at = @At("HEAD"))
     public void WPrestoreTE(NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune, CallbackInfo ci) {
 
-        if (!ModConfig.PatchesConfiguration.BlockTweaks.blockFetish_fixNoDropsOnHarvest) return;
+        if (!ModConfig.PatchesConfiguration.BlockTweaks.OtherDevicesTweaks.blockFetish_fixNoDropsOnHarvest) return;
         TileEntityFetish tile = witchery_Patcher$tileEntityPreserve;
 
         if (tile != null && witchery_Patcher$dropType != null) {

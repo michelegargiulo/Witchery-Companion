@@ -118,7 +118,7 @@ public class ErosionBrewApi {
         );
 
         // If destroy list is a BLACKLIST, then add more unbreakable blocks to it
-        if (ModConfig.PatchesConfiguration.BrewsTweaks.erosion_fixUnbreakables && !destroyWhiteList) {
+        if (ModConfig.PatchesConfiguration.BrewsTweaks.ErosionBrewTweaks.erosion_fixUnbreakables && !destroyWhiteList) {
             set.add(WitcheryBlocks.TORMENT_STONE.getDefaultState());
             set.add(WitcheryBlocks.TORMENT_PORTAL.getDefaultState());
             set.add(WitcheryBlocks.MIRROR.getDefaultState());

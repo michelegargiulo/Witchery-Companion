@@ -22,6 +22,6 @@ public abstract class BlockCrystalBallMixin extends BlockContainer {
     /** This Mixin changes the hardcoded constant of 500 Altar power for a Crystal Ball prediction **/
     @ModifyConstant(method = "tryConsumePower", remap = false, constant = @Constant(floatValue = 500.0f))
     private static float modifyRequiredPower(float constant) {
-        return (float) ModConfig.PatchesConfiguration.BlockTweaks.crystalBall_tweakRequiredPower;
+        return (float) ModConfig.PatchesConfiguration.BlockTweaks.CrystalBallTweaks.crystalBall_tweakRequiredPower;
     }
 }

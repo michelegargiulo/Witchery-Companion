@@ -49,7 +49,7 @@ public final class CovenQuestEntry {
     /** The entry that a quest has when nothing says otherwise: it behaves like in Witchery. Levels go from 0 to the maximum
      * coven size (see the config) - 1 */
     public static CovenQuestEntry witcheryDefault(ResourceLocation id) {
-        int maxLevel = ModConfig.PatchesConfiguration.EntityTweaks.covenWitch_tweakMaxCovenSize - 1;
+        int maxLevel = ModConfig.PatchesConfiguration.EntityTweaks.CovenWitchTweaks.covenWitch_tweakMaxCovenSize - 1;
         return new CovenQuestEntry(id, 0, maxLevel, 1, CovenQuestRequirement.witcheryDefault());
     }
 

@@ -17,7 +17,7 @@ public class PotionInsanityMixin {
 
     @Inject(method = "performEffect", remap = true, cancellable = true, at = @At("HEAD"))
     public void fixGhostEntities(EntityLivingBase entity, int amplifier, CallbackInfo ci) {
-        if (ModConfig.PatchesConfiguration.PotionTweaks.insanity_fixGhostEntities && entity.world.isRemote) {
+        if (ModConfig.PatchesConfiguration.PotionTweaks.OtherPotionsTweaks.insanity_fixGhostEntities && entity.world.isRemote) {
             ci.cancel();
         }
     }
