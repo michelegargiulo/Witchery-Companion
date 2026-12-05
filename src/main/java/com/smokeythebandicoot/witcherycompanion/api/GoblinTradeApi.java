@@ -231,7 +231,7 @@ public class GoblinTradeApi {
             // Add generated recipes depending on chance and configuration
             for (GoblinTrade trade : tradePool) {
                 if (random.nextFloat() < trade.getChance() &&
-                        tradeList.size() < EntityTweaks.goblin_maxTradesPerLevel) {
+                        tradeList.size() < EntityTweaks.HobgoblinTweaks.goblin_maxTradesPerLevel) {
                     tradeList.add(trade.genNewTrade());
                 }
             }

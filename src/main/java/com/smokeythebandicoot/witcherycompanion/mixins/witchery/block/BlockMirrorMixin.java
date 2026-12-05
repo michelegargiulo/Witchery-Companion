@@ -113,7 +113,7 @@ public abstract class BlockMirrorMixin extends BlockContainer implements IBlockM
         // to another dimension, and the second half is then dispatched with the (pos, state) of the old dimension, but
         // with the world of the new one. Witchery would read 'facing' from whatever block is there (lava, a wall...)
         // and crash. Cancelling also stops Witchery's own method body, that would crash on the same stale data
-        if (ModConfig.PatchesConfiguration.BlockTweaks.mirror_fixStaleCollisionCrash
+        if (ModConfig.PatchesConfiguration.BlockTweaks.MirrorTweaks.mirror_fixStaleCollisionCrash
                 && this.witcherycompanion$isStaleCollision(world, pos, state)) {
             ci.cancel();
             return;
@@ -197,7 +197,7 @@ public abstract class BlockMirrorMixin extends BlockContainer implements IBlockM
 
                                 /** Bugfix: world.isAirBlock was checked against 'pos' instead of the new blockpos 'np'
                                  * which caused the check to always be false **/
-                                BlockPos newPos = ModConfig.PatchesConfiguration.BlockTweaks.mirror_fixMirrorInMirror ? np : pos;
+                                BlockPos newPos = ModConfig.PatchesConfiguration.DimensionTweaks.MirrorDimensionTweaks.mirror_fixMirrorInMirror ? np : pos;
                                 if (world.isAirBlock(newPos) && world.isAirBlock(newPos.down())) {
                                     boolean isPlayerEntryCell = false;
                                     if (entity instanceof EntityPlayer) {
@@ -214,7 +214,7 @@ public abstract class BlockMirrorMixin extends BlockContainer implements IBlockM
                                     boolean isEntryCell = world.getBlockState(new BlockPos(cx, cy, cz)).getBlock() == WitcheryBlocks.UNBREAKABLE_MIRROR;
                                     if (!isEntryCell || isPlayerEntryCell) {
                                         IPowerSource power = PowerSources.findClosestPowerSource(world, pos);
-                                        if (power != null && power.consumePower(ModConfig.PatchesConfiguration.BlockTweaks.mirror_inMirrorPowerConsumption)) {
+                                        if (power != null && power.consumePower(ModConfig.PatchesConfiguration.DimensionTweaks.MirrorDimensionTweaks.mirror_inMirrorPowerConsumption)) {
                                             TeleportationUtil.teleportToLocation(0.5 + nx - xShift, ny + 0.01, 0.5 + nz - zShift, world.provider.getDimension(), entity, true, EnumParticleTypes.WATER_SPLASH, WitcherySounds.BLOCK_MIRROR_SPLASH);
                                         }
                                     }
@@ -398,7 +398,7 @@ public abstract class BlockMirrorMixin extends BlockContainer implements IBlockM
     @WrapOperation(method = "mirrorGoHome", remap = false, at = @At(value = "INVOKE", remap = false,
             target = "Lnet/msrandom/witchery/util/TeleportationUtil;teleportToLocation(Lnet/minecraft/util/math/BlockPos;ILnet/minecraft/entity/Entity;ZLnet/minecraft/util/EnumParticleTypes;Lnet/minecraft/util/SoundEvent;)V"))
     private static void disableSplashSoundMirrorGoHome(BlockPos pos, int dim, Entity entity, boolean presetPos, EnumParticleTypes particles, SoundEvent sound, Operation<Void> original) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.mirror_tweakDisableSplashSoundMirrorGoHome) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.MirrorTweaks.mirror_tweakDisableSplashSoundMirrorGoHome) {
             original.call(pos, dim, entity, presetPos, particles, null);
             return;
         }
@@ -408,7 +408,7 @@ public abstract class BlockMirrorMixin extends BlockContainer implements IBlockM
     @WrapOperation(method = "onEntityCollision", remap = false, at = @At(value = "INVOKE", remap = false, ordinal = 0,
             target = "Lnet/msrandom/witchery/util/TeleportationUtil;teleportToLocation(DDDILnet/minecraft/entity/Entity;ZLnet/minecraft/util/EnumParticleTypes;Lnet/minecraft/util/SoundEvent;)V"))
     private void disableSplashSoundOnEntityCollision0(double posX, double posY, double posZ, int dimension, Entity entity, boolean presetPosition, EnumParticleTypes particle, SoundEvent sound, Operation<Void> original) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.mirror_tweakDisableSplashSoundOnCollision) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.MirrorTweaks.mirror_tweakDisableSplashSoundOnCollision) {
             original.call(posX, posY, posZ, dimension, entity, presetPosition, particle, null);
             return;
         }
@@ -428,7 +428,7 @@ public abstract class BlockMirrorMixin extends BlockContainer implements IBlockM
     @WrapOperation(method = "onBlockPlacedBy", remap = false, at = @At(value = "INVOKE", remap = false,
             target = "Lnet/msrandom/witchery/block/entity/TileEntityMirror;notifyBlockUpdate(Z)V"))
     private void fixAlwaysTpToOverworld(TileEntityMirror instance, boolean b, Operation<Void> original) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.mirror_fixAlwaysTpToOverworld && witcherycompanion$capturedDim != null) {
+        if (ModConfig.PatchesConfiguration.DimensionTweaks.MirrorDimensionTweaks.mirror_fixAlwaysTpToOverworld && witcherycompanion$capturedDim != null) {
             instance.dim = this.witcherycompanion$capturedDim;
             witcherycompanion$capturedDim = null;
         }

@@ -28,7 +28,7 @@ public abstract class TileEntityFetishMixin extends WitcheryTileEntity {
      * Even if not required, it is better to avoid code duplication */
     @Inject(method = "getUpdatePacket", remap = true, cancellable = true, at = @At("HEAD"))
     public void getUpdatePacket(CallbackInfoReturnable<SPacketUpdateTileEntity> cir) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.blockFetish_fixMissingDataOnWorldReload) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.OtherDevicesTweaks.blockFetish_fixMissingDataOnWorldReload) {
             NBTTagCompound nbtTag = getUpdateTag();
             cir.setReturnValue(new SPacketUpdateTileEntity(this.getPos(), 1, nbtTag));
         }
@@ -39,7 +39,7 @@ public abstract class TileEntityFetishMixin extends WitcheryTileEntity {
      * getUpdateTag() of TileEntity class. Since it is missing, super() is called and returns an empty NBT,
      * get decorated with default Forge-added data (see SPacketChunkData constructor) and sent to clients */
     public NBTTagCompound getUpdateTag() {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.blockFetish_fixMissingDataOnWorldReload) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.OtherDevicesTweaks.blockFetish_fixMissingDataOnWorldReload) {
             NBTTagCompound nbtTag = new NBTTagCompound();
             this.writeToNBT(nbtTag);
             return nbtTag;
@@ -51,7 +51,7 @@ public abstract class TileEntityFetishMixin extends WitcheryTileEntity {
     @WrapOperation(method = "readSubDataFromNBT", remap = false, at = @At(value = "INVOKE", remap = true,
             target = "Lnet/minecraft/nbt/NBTTagCompound;getTagList(Ljava/lang/String;I)Lnet/minecraft/nbt/NBTTagList;"))
     public NBTTagList fixReadSubdataFromNBT(NBTTagCompound instance, String nbtKey, int nbtType, Operation<NBTTagList> original) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.blockFetish_fixMissingDataOnWorldReload) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.OtherDevicesTweaks.blockFetish_fixMissingDataOnWorldReload) {
             return original.call(instance, nbtKey, 8);
         }
         return original.call(instance, nbtKey, 10);

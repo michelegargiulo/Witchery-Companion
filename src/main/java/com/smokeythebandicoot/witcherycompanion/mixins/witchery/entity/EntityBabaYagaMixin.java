@@ -55,13 +55,13 @@ public abstract class EntityBabaYagaMixin extends EntityMob {
             target = "Lnet/msrandom/witchery/entity/EntityBabaYaga;getDistanceSq(Lnet/minecraft/entity/Entity;)D"))
     public void WPdropItemsFromLootTable(CallbackInfo ci) {
 
-        if (ModConfig.PatchesConfiguration.EntityTweaks.babaYaga_enableTweaks) {
+        if (ModConfig.PatchesConfiguration.EntityTweaks.BossesTweaks.babaYaga_enableTweaks) {
 
             double distance = this.getDistanceSq(owner);
-            int delay = ModConfig.PatchesConfiguration.EntityTweaks.babaYaga_tweakGiveLootTickInterval;
+            int delay = ModConfig.PatchesConfiguration.EntityTweaks.BossesTweaks.babaYaga_tweakGiveLootTickInterval;
 
             // Configurable distance and delay
-            if (distance < ModConfig.PatchesConfiguration.EntityTweaks.babaYaga_tweakLivingDropMaxDistance && this.ticksExisted % delay == 0) {
+            if (distance < ModConfig.PatchesConfiguration.EntityTweaks.BossesTweaks.babaYaga_tweakLivingDropMaxDistance && this.ticksExisted % delay == 0) {
 
                 // Drop based on Loot Tables
                 if (ModConfig.PatchesConfiguration.LootTweaks.babaYaga_tweakGiveDropLootTable) {
@@ -85,7 +85,7 @@ public abstract class EntityBabaYagaMixin extends EntityMob {
 
             }
 
-            if (this.ticksExisted > ModConfig.PatchesConfiguration.EntityTweaks.babaYaga_tweakMaxGiveTicks) {
+            if (this.ticksExisted > ModConfig.PatchesConfiguration.EntityTweaks.BossesTweaks.babaYaga_tweakMaxGiveTicks) {
                 this.setDead();
                 this.playSound(SoundEvents.ENTITY_ENDERMEN_TELEPORT, 0.5F, 0.4F / (this.world.rand.nextFloat() * 0.4F + 0.8F));
                 this.world.setEntityState(this, (byte) 16);

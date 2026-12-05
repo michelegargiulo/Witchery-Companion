@@ -29,7 +29,7 @@ public abstract class TileEntitySilverVatMixin extends TileEntity implements ICa
 
     @Override
     public boolean hasCapability(@Nonnull Capability<?> capability, @Nullable EnumFacing facing) {
-        return (BlockTweaks.silverVat_tweakEnableItemHandlerCap && capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) || super.hasCapability(capability, facing);
+        return (BlockTweaks.OtherDevicesTweaks.silverVat_tweakEnableItemHandlerCap && capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) || super.hasCapability(capability, facing);
     }
 
     @SuppressWarnings("unchecked")
@@ -37,7 +37,7 @@ public abstract class TileEntitySilverVatMixin extends TileEntity implements ICa
     @Nullable
     public <T> T getCapability(@Nonnull Capability<T> capability, @Nullable EnumFacing facing) {
         if (capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY &&
-                BlockTweaks.silverVat_tweakEnableItemHandlerCap && facing != null) {
+                BlockTweaks.OtherDevicesTweaks.silverVat_tweakEnableItemHandlerCap && facing != null) {
             return (T) witcherycompanion$itemHandler;
         }
         return super.getCapability(capability, facing);

@@ -64,7 +64,7 @@ public class BlockMandrakeCropIntegration {
 
         // Check if it is at max age
         BlockMandrakeCrop cropBlock = (BlockMandrakeCrop) state.getBlock();
-        if (!cropBlock.isMaxAge(state) || !ModConfig.PatchesConfiguration.BlockTweaks.mandrakeCrop_fixMandrakeSpawningNotMature)
+        if (!cropBlock.isMaxAge(state) || !ModConfig.PatchesConfiguration.BlockTweaks.CropTweaks.mandrakeCrop_fixMandrakeSpawningNotMature)
             return false;
 
         // Check if world is remote or difficulty is peaceful
@@ -74,8 +74,8 @@ public class BlockMandrakeCropIntegration {
         // Depending on daytime and chance, spawn the mandrake (same chances as the Mandrake Crop mixin: Witchery's
         // defaults are 90% during the day and 10% at night, the values here were swapped and ignored the config)
         double chance = world.provider.isDaytime() ?
-                ModConfig.PatchesConfiguration.BlockTweaks.mandrakeCrop_tweakDaytimeSpawnChance :
-                ModConfig.PatchesConfiguration.BlockTweaks.mandrakeCrop_tweakNighttimeSpawnChance;
+                ModConfig.PatchesConfiguration.BlockTweaks.CropTweaks.mandrakeCrop_tweakDaytimeSpawnChance :
+                ModConfig.PatchesConfiguration.BlockTweaks.CropTweaks.mandrakeCrop_tweakNighttimeSpawnChance;
         if (world.rand.nextDouble() < chance) {
             return spawnMandrake(world, pos, cropBlock, player);
         }

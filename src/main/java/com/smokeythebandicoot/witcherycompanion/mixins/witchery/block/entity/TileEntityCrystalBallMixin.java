@@ -27,7 +27,7 @@ public abstract class TileEntityCrystalBallMixin extends TileEntity implements I
     /** This Mixin changes the hardcoded constant of 500 Altar power for a Crystal Ball prediction **/
     @ModifyConstant(method = "canBeUsed", remap = false, constant = @Constant(longValue = 100L))
     private long modifyRequiredPower(long constant) {
-        return ModConfig.PatchesConfiguration.BlockTweaks.crystalBall_tweakCooldown;
+        return ModConfig.PatchesConfiguration.BlockTweaks.CrystalBallTweaks.crystalBall_tweakCooldown;
     }
 
     /** W:R sets lastUsedTime in onUsed() but never notifies the clients, so their copy of the tile keeps the old value
@@ -36,7 +36,7 @@ public abstract class TileEntityCrystalBallMixin extends TileEntity implements I
      * needs to be requested. markDirty() also makes sure the new value is saved with the chunk */
     @Inject(method = "onUsed", remap = false, at = @At("RETURN"))
     private void witcherycompanion$syncLastUsedTime(CallbackInfo ci) {
-        if (!ModConfig.PatchesConfiguration.BlockTweaks.crystalBall_fixCooldownSync) return;
+        if (!ModConfig.PatchesConfiguration.BlockTweaks.CrystalBallTweaks.crystalBall_fixCooldownSync) return;
         if (this.world == null || this.world.isRemote) return;
 
         this.markDirty();

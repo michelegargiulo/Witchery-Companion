@@ -28,7 +28,7 @@ public abstract class TileEntitySpinningWheelMixin extends TileEntity implements
 
     @Override
     public boolean hasCapability(@Nonnull Capability<?> capability, @Nullable EnumFacing facing) {
-        return (BlockTweaks.spinningWheel_tweakEnableItemHandlerCap && capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) || super.hasCapability(capability, facing);
+        return (BlockTweaks.OtherDevicesTweaks.spinningWheel_tweakEnableItemHandlerCap && capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) || super.hasCapability(capability, facing);
     }
 
 
@@ -37,7 +37,7 @@ public abstract class TileEntitySpinningWheelMixin extends TileEntity implements
     @Nullable
     public <T> T getCapability(@Nonnull Capability<T> capability, @Nullable EnumFacing facing) {
         if (capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY &&
-                BlockTweaks.spinningWheel_tweakEnableItemHandlerCap && facing != null) {
+                BlockTweaks.OtherDevicesTweaks.spinningWheel_tweakEnableItemHandlerCap && facing != null) {
             return (T) witcherycompanion$itemHandler;
         }
         return super.getCapability(capability, facing);

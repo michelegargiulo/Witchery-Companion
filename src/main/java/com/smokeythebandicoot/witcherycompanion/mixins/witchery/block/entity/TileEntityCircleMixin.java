@@ -3,8 +3,6 @@ package com.smokeythebandicoot.witcherycompanion.mixins.witchery.block.entity;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.smokeythebandicoot.witcherycompanion.WitcheryCompanion;
-import com.smokeythebandicoot.witcherycompanion.api.progress.IWitcheryProgress;
 import com.smokeythebandicoot.witcherycompanion.api.progress.ProgressUtils;
 import com.smokeythebandicoot.witcherycompanion.api.progress.WitcheryProgressEvent;
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig;
@@ -20,8 +18,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 import java.util.concurrent.atomic.AtomicInteger;
-
-import static com.smokeythebandicoot.witcherycompanion.api.progress.CapabilityWitcheryProgress.WITCHERY_PROGRESS_CAPABILITY;
 
 /**
  * Mixins:
@@ -60,7 +56,7 @@ public abstract class TileEntityCircleMixin extends WitcheryTileEntity {
     @ModifyExpressionValue(method = "update", at = @At(value = "FIELD", remap = false,
             target = "Lnet/msrandom/witchery/block/entity/TileEntityCircle;COVEN_WITCH_POSITIONS:[Lnet/minecraft/util/math/BlockPos;"))
     private BlockPos[] witcherycompanion$extendCovenWitchPositions(BlockPos[] original) {
-        if (ModConfig.PatchesConfiguration.RitesTweaks.circle_fixCovenSummonPositions) {
+        if (ModConfig.PatchesConfiguration.CircleMagicTweaks.circle_fixCovenSummonPositions) {
             return CovenSummonPositions.extendPositions(original);
         }
         return original;
@@ -75,7 +71,7 @@ public abstract class TileEntityCircleMixin extends WitcheryTileEntity {
             target = "Lnet/msrandom/witchery/block/entity/TileEntityCircle$ActivatedRitual;access$202(Lnet/msrandom/witchery/block/entity/TileEntityCircle$ActivatedRitual;Z)Z"))
     private boolean witcherycompanion$skipCovenSummonWithoutCoven(TileEntityCircle.ActivatedRitual ritual, boolean summoningCoven, Operation<Boolean> original) {
         boolean value = summoningCoven;
-        if (ModConfig.PatchesConfiguration.RitesTweaks.circle_fixCovenSummonWithoutCoven && ritual.covenSize <= 0) {
+        if (ModConfig.PatchesConfiguration.CircleMagicTweaks.circle_fixCovenSummonWithoutCoven && ritual.covenSize <= 0) {
             value = false;
         }
         return original.call(ritual, value);

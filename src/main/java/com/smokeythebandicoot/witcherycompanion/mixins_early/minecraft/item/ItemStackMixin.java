@@ -26,7 +26,7 @@ public abstract class ItemStackMixin {
     @Inject(method = "onItemUse", remap = true, cancellable = true, at = @At("HEAD"))
     private void witcherycompanion$placeOnAltar(EntityPlayer player, World world, BlockPos pos, EnumHand hand, EnumFacing side,
                                                 float hitX, float hitY, float hitZ, CallbackInfoReturnable<EnumActionResult> cir) {
-        if (!BlockTweaks.placedItems_tweakEnableCrafttweakerCompat) {
+        if (!BlockTweaks.AltarTweaks.placedItems_tweakEnableCrafttweakerCompat) {
             return;
         }
 

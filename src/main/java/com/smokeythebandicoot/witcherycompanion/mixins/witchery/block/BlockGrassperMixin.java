@@ -1,6 +1,5 @@
 package com.smokeythebandicoot.witcherycompanion.mixins.witchery.block;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.smokeythebandicoot.witcherycompanion.api.dispersaltrigger.ICursableTrigger;
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig;
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.BrewsTweaks.TriggeredDispersalTweaks;
@@ -20,7 +19,6 @@ import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -57,7 +55,7 @@ public abstract class BlockGrassperMixin extends BlockContainer implements ICurs
 
     @Override
     public boolean isTriggerEnabled() {
-        return TriggeredDispersalTweaks.enable_dispersalRework &&
-            TriggeredDispersalTweaks.enable_grasspers;
+        return TriggeredDispersalTweaks.triggeredDispersal_enableRework &&
+            TriggeredDispersalTweaks.triggeredDispersal_enableGrasspers;
     }
 }

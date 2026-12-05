@@ -37,7 +37,7 @@ public abstract class CauldronRecipeMixin {
     @Inject(method = "craft(Lnet/msrandom/witchery/block/entity/TileEntityCauldron;)Lnet/minecraft/item/ItemStack;",
             remap = false, at = @At("HEAD"), cancellable = true)
     private void witcherycompanion$matchInputsOneToOne(TileEntityCauldron cauldron, CallbackInfoReturnable<ItemStack> cir) {
-        if (!BlockTweaks.witchsCauldron_fixCustomRecipeIngredients) return;
+        if (!BlockTweaks.WitchsCauldronTweaks.witchsCauldron_fixCustomRecipeIngredients) return;
 
         List<ItemStack> pool = ((ITileEntityCauldronAccessor) cauldron).witcherycompanion$accessor$getCraftingPool();
         cir.setReturnValue(CauldronApi.areInputsSatisfied(this.inputs, pool) ? this.result.copy() : ItemStack.EMPTY);

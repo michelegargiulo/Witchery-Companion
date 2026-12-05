@@ -48,7 +48,7 @@ public abstract class BlockAltarMixin extends BlockContainer implements IBlockAl
     /** This Mixin catches the Altar Pattern computed by findParts, for later use in onNeighborChanged */
     @Inject(method = "getCore", remap = false, cancellable = true, at = @At("HEAD"))
     public void fixedGetCore(IBlockAccess world, BlockPos pos, CallbackInfoReturnable<BlockPos> cir) {
-        if (BlockTweaks.altar_fixPowerSourcePersistency) {
+        if (BlockTweaks.AltarTweaks.altar_fixPowerSourcePersistency) {
             BlockAltar.AltarPatternMatch altarPattern = this.findParts(world, pos);
             BlockPos corePos;
             if (altarPattern != null) {
@@ -66,7 +66,7 @@ public abstract class BlockAltarMixin extends BlockContainer implements IBlockAl
     @Inject(method = "neighborChanged", remap = true, cancellable = true, at = @At("HEAD"))
     public void neighborChanged(IBlockState state, World world, BlockPos pos, Block blockIn, BlockPos fromPos, CallbackInfo ci) {
 
-        if (BlockTweaks.altar_fixPowerSourcePersistency) {
+        if (BlockTweaks.AltarTweaks.altar_fixPowerSourcePersistency) {
             if (!world.isRemote) {
                 // Call getCore, to re-compute Altar Pattern
                 BlockPos corePos = this.getCore(world, pos);
@@ -107,7 +107,7 @@ public abstract class BlockAltarMixin extends BlockContainer implements IBlockAl
 
     @Inject(method = "onBlockPlacedBy", remap = true, at = @At("TAIL"))
     public void onPlaceSetInvalid(World world, BlockPos pos, IBlockState state, EntityLivingBase placer, ItemStack stack, CallbackInfo ci) {
-        if (BlockTweaks.altar_fixPowerSourcePersistency) {
+        if (BlockTweaks.AltarTweaks.altar_fixPowerSourcePersistency) {
             if (world.isRemote) return;
             TileEntity te = world.getTileEntity(pos);
             if (te instanceof TileEntityAltar) {

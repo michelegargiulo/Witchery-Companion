@@ -44,7 +44,7 @@ public abstract class BlockWorkbenchMixin extends Block implements ICursableTrig
 
     @Override
     public boolean isTriggerEnabled() {
-        return TriggeredDispersalTweaks.enable_dispersalRework &&
-                TriggeredDispersalTweaks.enable_craftingTable;
+        return TriggeredDispersalTweaks.triggeredDispersal_enableRework &&
+                TriggeredDispersalTweaks.triggeredDispersal_enableCraftingTable;
     }
 }

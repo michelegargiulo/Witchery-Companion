@@ -78,7 +78,7 @@ public abstract class BlockBedMixin extends BlockHorizontal implements ICursable
 
     @Override
     public boolean isTriggerEnabled() {
-        return TriggeredDispersalTweaks.enable_dispersalRework &&
-                TriggeredDispersalTweaks.enable_beds;
+        return TriggeredDispersalTweaks.triggeredDispersal_enableRework &&
+                TriggeredDispersalTweaks.triggeredDispersal_enableBeds;
     }
 }

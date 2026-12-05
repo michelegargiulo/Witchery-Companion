@@ -22,7 +22,7 @@ public class CompanionMixin {
     @ModifyExpressionValue(method = "processCovenSummon", remap = false, at = @At(value = "INVOKE", remap = false,
             target = "Lnet/msrandom/witchery/entity/passive/coven/EntityCovenWitch;access$getFACING$cp()[F"))
     private float[] witcherycompanion$extendCovenWitchFacings(float[] original) {
-        if (ModConfig.PatchesConfiguration.RitesTweaks.circle_fixCovenSummonPositions) {
+        if (ModConfig.PatchesConfiguration.CircleMagicTweaks.circle_fixCovenSummonPositions) {
             return CovenSummonPositions.extendFacings(original);
         }
         return original;

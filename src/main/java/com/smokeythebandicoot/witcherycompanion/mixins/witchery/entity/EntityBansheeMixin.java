@@ -33,7 +33,7 @@ public abstract class EntityBansheeMixin extends EntitySummonedUndead {
      except other Banshees */
     @Inject(method = "<init>", remap = false, at = @At(value = "TAIL"))
     public void friendlyToOtherBanshees(World world, CallbackInfo ci) {
-        if (EntityTweaks.banshee_tweakDoNotAttackOtherBanshees) {
+        if (EntityTweaks.OtherEntitiesTweaks.banshee_tweakDoNotAttackOtherBanshees) {
 
             // Clear existing tasks
             this.targetTasks.taskEntries.clear();

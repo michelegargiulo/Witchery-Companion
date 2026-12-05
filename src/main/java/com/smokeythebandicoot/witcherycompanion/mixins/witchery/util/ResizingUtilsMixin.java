@@ -20,7 +20,7 @@ public class ResizingUtilsMixin {
     @Inject(method = "setSize", remap = false, cancellable = true, at = @At("HEAD"))
     private static void forceSetSizePlayers(Entity entity, float targetWidth, float targetHeight, CallbackInfo ci) {
 
-        if (!PotionTweaks.resizing_fixEffectOnPlayers ||
+        if (!PotionTweaks.ResizingPotionTweaks.resizing_fixEffectOnPlayers ||
             !(entity instanceof EntityPlayer)) {
             return;
         }

@@ -69,7 +69,7 @@ public abstract class TileEntityWitchesOvenMixin extends TileEntity implements I
 
     @Override
     public boolean hasCapability(@Nonnull Capability<?> capability, @Nullable EnumFacing facing) {
-        return (BlockTweaks.witchesOven_tweakEnableItemHandlerCap && capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) || super.hasCapability(capability, facing);
+        return (BlockTweaks.WitchesOvenTweaks.witchesOven_tweakEnableItemHandlerCap && capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) || super.hasCapability(capability, facing);
     }
 
     @SuppressWarnings("unchecked")
@@ -77,7 +77,7 @@ public abstract class TileEntityWitchesOvenMixin extends TileEntity implements I
     @Nullable
     public <T> T getCapability(@Nonnull Capability<T> capability, @Nullable EnumFacing facing) {
         if (capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY &&
-                BlockTweaks.witchesOven_tweakEnableItemHandlerCap && facing != null) {
+                BlockTweaks.WitchesOvenTweaks.witchesOven_tweakEnableItemHandlerCap && facing != null) {
             switch (facing) {
                 case UP:
                     return (T) witcherycompanion$itemHandlerUp;
@@ -97,7 +97,7 @@ public abstract class TileEntityWitchesOvenMixin extends TileEntity implements I
     @WrapOperation(method = "update", remap = false, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/item/ItemStack;shrink(I)V", remap = true))
     private void fixVoidedLavaBucket(ItemStack instance, int i, Operation<Void> original) {
-        if (BlockTweaks.witchesOven_fixVoidingLavaBuckets) {
+        if (BlockTweaks.WitchesOvenTweaks.witchesOven_fixVoidingLavaBuckets) {
             ItemStack result = instance.getItem().getContainerItem(instance);
             this.items.set(2, result);
         }
@@ -108,7 +108,7 @@ public abstract class TileEntityWitchesOvenMixin extends TileEntity implements I
     @WrapOperation(method = "update", remap = false, at = @At(value = "INVOKE", ordinal = 0,
             target = "Lnet/minecraft/util/NonNullList;set(ILjava/lang/Object;)Ljava/lang/Object;", remap = true))
     private Object fixVoidedLavaBucketPreventOverride(NonNullList<?> instance, int i, Object o, Operation<Object> original) {
-        if (!BlockTweaks.witchesOven_fixVoidingLavaBuckets) {
+        if (!BlockTweaks.WitchesOvenTweaks.witchesOven_fixVoidingLavaBuckets) {
             return original.call(instance, i, o);
         }
         return null;
@@ -118,7 +118,7 @@ public abstract class TileEntityWitchesOvenMixin extends TileEntity implements I
      * any item that is not fuel (for example Empty Buckets after Lava in Lava Bucket has been consumed) **/
     @Inject(method = "canExtractItem", remap = true, at = @At("HEAD"), cancellable = true, require = 1)
     private void fixInventorySideness(int slot, ItemStack stack, EnumFacing side, CallbackInfoReturnable<Boolean> cir) {
-        if (BlockTweaks.witchesOven_fixInventorySidedness) {
+        if (BlockTweaks.WitchesOvenTweaks.witchesOven_fixInventorySidedness) {
             if (side == EnumFacing.UP) {
                 cir.setReturnValue(false);
             } else if (side == EnumFacing.DOWN) {
@@ -138,7 +138,7 @@ public abstract class TileEntityWitchesOvenMixin extends TileEntity implements I
     @WrapOperation(method = {"canSmelt", "smeltItem"}, remap = false, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/item/crafting/FurnaceRecipes;getSmeltingResult(Lnet/minecraft/item/ItemStack;)Lnet/minecraft/item/ItemStack;", remap = true))
     private ItemStack tweakCacheSmeltingResult(FurnaceRecipes instance, ItemStack input, Operation<ItemStack> original) {
-        if (!BlockTweaks.witchesOven_tweakCacheSmeltingResult || this.world == null || input.isEmpty() || input.hasTagCompound()) {
+        if (!BlockTweaks.WitchesOvenTweaks.witchesOven_tweakCacheSmeltingResult || this.world == null || input.isEmpty() || input.hasTagCompound()) {
             return original.call(instance, input);
         }
 

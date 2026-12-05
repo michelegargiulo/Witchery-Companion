@@ -1,7 +1,6 @@
 package com.smokeythebandicoot.witcherycompanion.mixins.witchery.brewing.action.effect;
 
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig;
-import com.smokeythebandicoot.witcherycompanion.utils.Utils;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
@@ -27,7 +26,7 @@ public abstract class FrogsTongueBrewEffectMixin extends BrewActionEffect {
 
     @Inject(method = "doApplyToEntity", at = @At("HEAD"), remap = false, cancellable = true)
     private void WPdoApplyToEntity(World world, EntityLivingBase targetEntity, ModifiersEffect modifiers, ItemStack actionStack, CallbackInfo cbi) {
-        if (ModConfig.PatchesConfiguration.BrewsTweaks.frogsTongue_fixPullNullEntity) {
+        if (ModConfig.PatchesConfiguration.BrewsTweaks.OtherBrewTweaks.frogsTongue_fixPullNullEntity) {
             if (targetEntity == null) {
                 cbi.cancel();
             }

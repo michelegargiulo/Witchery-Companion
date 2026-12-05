@@ -23,9 +23,9 @@ public abstract class DimensionsMixin {
     private final static HashMap<String, Integer> witchery_Patches$dimensionOverrides = new HashMap<>();
 
     static {
-        witchery_Patches$dimensionOverrides.put("spirit_world", ModConfig.PatchesConfiguration.DimensionTweaks.spiritWorld_tweakID);
-        witchery_Patches$dimensionOverrides.put("torment", ModConfig.PatchesConfiguration.DimensionTweaks.torment_tweakID);
-        witchery_Patches$dimensionOverrides.put("mirror", ModConfig.PatchesConfiguration.DimensionTweaks.mirror_tweakID);
+        witchery_Patches$dimensionOverrides.put("spirit_world", ModConfig.PatchesConfiguration.DimensionTweaks.SpiritDimensionTweaks.spiritWorld_tweakID);
+        witchery_Patches$dimensionOverrides.put("torment", ModConfig.PatchesConfiguration.DimensionTweaks.TormentDimensionTweaks.torment_tweakID);
+        witchery_Patches$dimensionOverrides.put("mirror", ModConfig.PatchesConfiguration.DimensionTweaks.MirrorDimensionTweaks.mirror_tweakID);
     }
 
     @SuppressWarnings("UnnecessaryUnboxing")

@@ -41,7 +41,7 @@ public class CustomCovenQuestDefinition {
     @Nullable private String notInterestedMessage;
 
     private int minLevel = 0;
-    private int maxLevel = ModConfig.PatchesConfiguration.EntityTweaks.covenWitch_tweakMaxCovenSize - 1;
+    private int maxLevel = ModConfig.PatchesConfiguration.EntityTweaks.CovenWitchTweaks.covenWitch_tweakMaxCovenSize - 1;
     private int weight = 1;
     private List<CovenQuestRequirement> requirements = CovenQuestRequirement.witcheryDefault();
 

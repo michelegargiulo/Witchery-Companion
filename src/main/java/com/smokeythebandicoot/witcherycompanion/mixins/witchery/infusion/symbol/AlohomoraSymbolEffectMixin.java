@@ -27,7 +27,7 @@ public abstract class AlohomoraSymbolEffectMixin extends ProjectileSymbolEffect 
     @Inject(method = "onCollision", remap = false, cancellable = true, at = @At("HEAD"))
     public void onCollision(World world, EntityLivingBase caster, RayTraceResult hit, EntitySpellEffect spell, CallbackInfo ci) {
 
-        if (!ModConfig.PatchesConfiguration.InfusionTweaks.alohomora_fixOnRowanDoors) {
+        if (!ModConfig.PatchesConfiguration.SpellEffectTweaks.OtherSpellTweaks.alohomora_fixOnRowanDoors) {
             return;
         }
 

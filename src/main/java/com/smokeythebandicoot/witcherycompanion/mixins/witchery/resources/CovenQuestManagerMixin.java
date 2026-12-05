@@ -25,7 +25,7 @@ public abstract class CovenQuestManagerMixin {
      * the player's coven is loaded */
     @Inject(method = "apply(Ljava/util/Map;Lnet/minecraft/resources/ResourceManager;)V", remap = false, at = @At("RETURN"))
     private void witcherycompanion$addCustomQuests(Map<ResourceLocation, ? extends JsonElement> value, ResourceManager resourceManager, CallbackInfo ci) {
-        if (ModConfig.PatchesConfiguration.EntityTweaks.covenWitch_tweakQuestSystem) {
+        if (ModConfig.PatchesConfiguration.EntityTweaks.CovenWitchTweaks.covenWitch_tweakQuestSystem) {
             CovenQuestApi.injectCustomQuests(CovenQuestManager.INSTANCE.getRegistry());
         }
     }

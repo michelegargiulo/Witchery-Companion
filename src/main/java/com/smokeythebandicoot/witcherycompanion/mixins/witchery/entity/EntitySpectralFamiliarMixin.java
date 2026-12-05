@@ -63,14 +63,14 @@ public abstract class EntitySpectralFamiliarMixin extends EntityOcelot implement
 
     @Inject(method = "entityInit", remap = true, at = @At("RETURN"))
     private void injectNewDataparameters(CallbackInfo ci) {
-        if (!EntityTweaks.spectralFamiliar_tweakEnableCrafttweakerCompat)
+        if (!EntityTweaks.SpectralFamiliarTweaks.spectralFamiliar_tweakEnableCrafttweakerCompat)
             return;
         this.dataManager.register(SNIFFED_ITEM, ItemStack.EMPTY);
     }
 
     @Inject(method = "writeEntityToNBT", remap = true, at = @At("RETURN"))
     private void writeSniffedItemToNBT(NBTTagCompound nbtTag, CallbackInfo ci) {
-        if (!EntityTweaks.spectralFamiliar_tweakEnableCrafttweakerCompat)
+        if (!EntityTweaks.SpectralFamiliarTweaks.spectralFamiliar_tweakEnableCrafttweakerCompat)
             return;
         // The original method also writes ItemToFind. Kept for compatibility
         nbtTag.setString("SniffedItemName", this.dataManager.get(SNIFFED_ITEM).getItem().getRegistryName().toString());
@@ -79,7 +79,7 @@ public abstract class EntitySpectralFamiliarMixin extends EntityOcelot implement
 
     @Inject(method = "readEntityFromNBT", remap = true, at = @At("RETURN"))
     private void readSniffedItemFromNBT(NBTTagCompound nbtTag, CallbackInfo ci) {
-        if (!EntityTweaks.spectralFamiliar_tweakEnableCrafttweakerCompat)
+        if (!EntityTweaks.SpectralFamiliarTweaks.spectralFamiliar_tweakEnableCrafttweakerCompat)
             return;
         // The original method also writes ItemToFind. Kept for compatibility
         String itemId = nbtTag.getString("SniffedItemName");
@@ -94,7 +94,7 @@ public abstract class EntitySpectralFamiliarMixin extends EntityOcelot implement
      * instead of having hard-coded depths where to look for ores **/
     @Inject(method = "getDepthToFind", remap = false, at = @At("HEAD"), cancellable = true)
     private void searchAllDepth(CallbackInfoReturnable<Integer> cir) {
-        if (EntityTweaks.spectralFamiliar_tweakEnableCrafttweakerCompat) {
+        if (EntityTweaks.SpectralFamiliarTweaks.spectralFamiliar_tweakEnableCrafttweakerCompat) {
             cir.setReturnValue(this.getPosition().getY());
         }
     }
@@ -103,7 +103,7 @@ public abstract class EntitySpectralFamiliarMixin extends EntityOcelot implement
     @Inject(method = "processInteract", remap = true, at = @At("HEAD"), cancellable = true)
     private void processInteractToSniff(EntityPlayer player, EnumHand hand, CallbackInfoReturnable<Boolean> cir) {
         // Fix Familiar not doing anything if right-clicking with a sniffable item while it's sitting
-        if (EntityTweaks.spectralFamiliar_fixSniffingWhileSitting && !this.world.isRemote) {
+        if (EntityTweaks.SpectralFamiliarTweaks.spectralFamiliar_fixSniffingWhileSitting && !this.world.isRemote) {
             if (this.isSitting()) {
                 this.aiSit.setSitting(false);
                 cir.setReturnValue(true);
@@ -120,7 +120,7 @@ public abstract class EntitySpectralFamiliarMixin extends EntityOcelot implement
             ItemStack item = player.getHeldItemMainhand();
 
             // CraftTweaker compat is enabled: call the API
-            if (EntityTweaks.spectralFamiliar_tweakEnableCrafttweakerCompat) {
+            if (EntityTweaks.SpectralFamiliarTweaks.spectralFamiliar_tweakEnableCrafttweakerCompat) {
                 Set<IBlockState> ore = SpectralFamiliarApi.getOre(item);
 
                 // Sets item to sniff and proceeds with searches
@@ -165,7 +165,7 @@ public abstract class EntitySpectralFamiliarMixin extends EntityOcelot implement
             double despawnChance = this.witcherycompanion$getChance();
 
             // Despawn if too many searches or just unlucky
-            if (this.searches > EntityTweaks.spectralFamiliar_tweakMaxSearches || this.world.rand.nextDouble() < despawnChance) {
+            if (this.searches > EntityTweaks.SpectralFamiliarTweaks.spectralFamiliar_tweakMaxSearches || this.world.rand.nextDouble() < despawnChance) {
                 this.playSound(
                         SoundEvents.ENTITY_ENDERMEN_TELEPORT,
                         0.5F,
@@ -191,12 +191,12 @@ public abstract class EntitySpectralFamiliarMixin extends EntityOcelot implement
 
     @Unique
     private double witcherycompanion$getChance() {
-        int l = EntityTweaks.spectralFamiliar_tweakDespawnChances.length;
+        int l = EntityTweaks.SpectralFamiliarTweaks.spectralFamiliar_tweakDespawnChances.length;
         // Empty configuration, return 0.0 (never despawn)
         if (l == 0) {
             return 0.0;
         }
-        return EntityTweaks.spectralFamiliar_tweakDespawnChances[Math.min(this.searches, l) - 1];
+        return EntityTweaks.SpectralFamiliarTweaks.spectralFamiliar_tweakDespawnChances[Math.min(this.searches, l) - 1];
     }
 
     @Unique

@@ -28,14 +28,14 @@ public abstract class EntityMandrakeMixin extends EntityMob {
      * the wrong one when porting the sounds */
     @Inject(method = "getAmbientSound", remap = false, cancellable = true, at = @At("HEAD"))
     private void witcherycompanion$fixAmbientSound(CallbackInfoReturnable<SoundEvent> cir) {
-        if (EntityTweaks.mandrake_fixScreamSound) {
+        if (EntityTweaks.OtherEntitiesTweaks.mandrake_fixScreamSound) {
             cir.setReturnValue(SoundEvents.ENTITY_GHAST_HURT);
         }
     }
 
     @Inject(method = "getHurtSound", remap = false, cancellable = true, at = @At("HEAD"))
     private void witcherycompanion$fixHurtSound(DamageSource source, CallbackInfoReturnable<SoundEvent> cir) {
-        if (EntityTweaks.mandrake_fixScreamSound) {
+        if (EntityTweaks.OtherEntitiesTweaks.mandrake_fixScreamSound) {
             cir.setReturnValue(SoundEvents.ENTITY_GHAST_HURT);
         }
     }

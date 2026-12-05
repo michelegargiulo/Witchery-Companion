@@ -49,8 +49,8 @@ public class BlockButtonMixin extends BlockDirectional implements ICursableTrigg
 
     @Override
     public boolean isTriggerEnabled() {
-        return TriggeredDispersalTweaks.enable_dispersalRework &&
-                TriggeredDispersalTweaks.enable_button;
+        return TriggeredDispersalTweaks.triggeredDispersal_enableRework &&
+                TriggeredDispersalTweaks.triggeredDispersal_enableButton;
     }
 
 }

@@ -96,7 +96,7 @@ public final class CovenQuestInteraction {
     /** True if the witch chose her quest when the coven of the player had a different size. Quests that were offered before
      * the witch started to remember the level are never stale */
     private static boolean isStale(EntityCovenWitch witch, EntityPlayer player) {
-        if (!ModConfig.PatchesConfiguration.EntityTweaks.covenWitch_tweakResetQuestsOnJoin) return false;
+        if (!ModConfig.PatchesConfiguration.EntityTweaks.CovenWitchTweaks.covenWitch_tweakResetQuestsOnJoin) return false;
         NBTTagCompound data = witch.getEntityData();
         return data.hasKey(LEVEL_KEY) && data.getInteger(LEVEL_KEY) != PlayerExtendedDataApi.getCovenSize(player);
     }
@@ -145,7 +145,7 @@ public final class CovenQuestInteraction {
         int level = PlayerExtendedDataApi.getCovenSize(player);
         ResourceLocation questId = CovenQuestApi.pickQuest(player, level, random);
 
-        int rerolls = ModConfig.PatchesConfiguration.EntityTweaks.covenWitch_tweakFightQuestsPeacefulRerolls;
+        int rerolls = ModConfig.PatchesConfiguration.EntityTweaks.CovenWitchTweaks.covenWitch_tweakFightQuestsPeacefulRerolls;
         if (witch.world.getDifficulty() == EnumDifficulty.PEACEFUL) {
             WitcheryRegistry<ResourceLocation, CovenQuest> registry = CovenQuestManager.INSTANCE.getRegistry();
             while (rerolls > 0 && questId != null && registry.get(questId) instanceof FightPetCovenQuest) {
@@ -391,7 +391,7 @@ public final class CovenQuestInteraction {
     /** Every other witch that is offering (or waiting for the completion of) a quest to the player forgets it. This also
      * drops the items they still need: a player completes a quest at a time. Only the witches that are loaded are reached */
     public static void resetOtherQuests(EntityPlayer player, @Nullable EntityCovenWitch joined) {
-        if (!ModConfig.PatchesConfiguration.EntityTweaks.covenWitch_tweakResetQuestsOnJoin) return;
+        if (!ModConfig.PatchesConfiguration.EntityTweaks.CovenWitchTweaks.covenWitch_tweakResetQuestsOnJoin) return;
         MinecraftServer server = player.getServer();
         if (server == null) return;
 

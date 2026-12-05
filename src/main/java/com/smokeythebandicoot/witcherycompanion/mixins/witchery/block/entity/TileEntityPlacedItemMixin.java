@@ -22,7 +22,7 @@ public abstract class TileEntityPlacedItemMixin {
 
     @Inject(method = "getStack", remap = false, cancellable = true, at = @At("HEAD"))
     public void WPdontCrashWhenNotInitialized(CallbackInfoReturnable<ItemStack> cir) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.placedItems_fixNotInitializedCrash) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.AltarTweaks.placedItems_fixNotInitializedCrash) {
             cir.setReturnValue(this.stack);
         }
     }

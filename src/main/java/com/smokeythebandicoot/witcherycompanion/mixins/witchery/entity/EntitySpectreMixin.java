@@ -31,7 +31,7 @@ public abstract class EntitySpectreMixin extends EntitySummonedUndead implements
     private int lifetime;
 
     @Unique
-    protected int witcherycompanion$despawnDelay = ModConfig.PatchesConfiguration.EntityTweaks.spectre_tweakDelayTicksBeforeDespawn;
+    protected int witcherycompanion$despawnDelay = ModConfig.PatchesConfiguration.EntityTweaks.SpectreTweaks.spectre_tweakDelayTicksBeforeDespawn;
 
     private EntitySpectreMixin(World world) {
         super(world);
@@ -40,11 +40,11 @@ public abstract class EntitySpectreMixin extends EntitySummonedUndead implements
     /** Injects at head to modify entity attributes **/
     @Inject(method = "applyEntityAttributes", remap = false, cancellable = true, at = @At("HEAD"))
     public void WPtweakEntityAttributes(CallbackInfo ci) {
-        if (ModConfig.PatchesConfiguration.EntityTweaks.spectre_tweakAttributes) {
+        if (ModConfig.PatchesConfiguration.EntityTweaks.SpectreTweaks.spectre_tweakAttributes) {
             super.applyEntityAttributes();
-            getEntityAttribute(SharedMonsterAttributes.FOLLOW_RANGE).setBaseValue(ModConfig.PatchesConfiguration.EntityTweaks.spectre_tweakFollowRange);
-            getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(ModConfig.PatchesConfiguration.EntityTweaks.spectre_tweakMovementSpeed);
-            getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(ModConfig.PatchesConfiguration.EntityTweaks.spectre_tweakAttackDamage);
+            getEntityAttribute(SharedMonsterAttributes.FOLLOW_RANGE).setBaseValue(ModConfig.PatchesConfiguration.EntityTweaks.SpectreTweaks.spectre_tweakFollowRange);
+            getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(ModConfig.PatchesConfiguration.EntityTweaks.SpectreTweaks.spectre_tweakMovementSpeed);
+            getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(ModConfig.PatchesConfiguration.EntityTweaks.SpectreTweaks.spectre_tweakAttackDamage);
             ci.cancel();
         }
     }
@@ -52,13 +52,13 @@ public abstract class EntitySpectreMixin extends EntitySummonedUndead implements
     /** On initial spawn, sets the custom lifetime of the Spectre to the configured value **/
     @Inject(method = "onInitialSpawn", remap = false, at = @At("RETURN"), cancellable = false)
     private void tweakCustomLifetime(DifficultyInstance difficulty, IEntityLivingData livingData, CallbackInfoReturnable<IEntityLivingData> cir) {
-        this.lifetime = ModConfig.PatchesConfiguration.EntityTweaks.spectre_tweakMaxLifetime;
+        this.lifetime = ModConfig.PatchesConfiguration.EntityTweaks.SpectreTweaks.spectre_tweakMaxLifetime;
     }
 
     /** This Mixin replaces the updateAITasks logic to include the custom delay despawn **/
     @Inject(method = "updateAITasks", remap = true, cancellable = true, at = @At("HEAD"))
     protected void updateAITasks(CallbackInfo ci) {
-        if (ModConfig.PatchesConfiguration.EntityTweaks.spectre_tweakDelayBeforeDespawn) {
+        if (ModConfig.PatchesConfiguration.EntityTweaks.SpectreTweaks.spectre_tweakDelayBeforeDespawn) {
             super.updateAITasks();
             if (this.world != null && !this.isDead && !this.world.isRemote && (--this.lifetime <= 0 || witcherycompanion$despawnDelay == 0)) {
                 this.world.setEntityState(this, (byte)5);
@@ -68,7 +68,7 @@ public abstract class EntitySpectreMixin extends EntitySummonedUndead implements
             if (this.getAttackTarget() == null || this.getAttackTarget().isDead) {
                 witcherycompanion$despawnDelay -= 1;
             } else {
-                witcherycompanion$despawnDelay = ModConfig.PatchesConfiguration.EntityTweaks.spectre_tweakDelayTicksBeforeDespawn;
+                witcherycompanion$despawnDelay = ModConfig.PatchesConfiguration.EntityTweaks.SpectreTweaks.spectre_tweakDelayTicksBeforeDespawn;
             }
 
             ci.cancel();

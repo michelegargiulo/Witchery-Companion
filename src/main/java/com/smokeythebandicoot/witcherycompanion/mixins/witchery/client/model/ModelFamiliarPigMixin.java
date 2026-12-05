@@ -22,7 +22,7 @@ public abstract class ModelFamiliarPigMixin extends ModelPig {
     @Inject(method = "setLivingAnimations", remap = false, at = @At("HEAD"), cancellable = true)
     private void injectLivingAnimations(EntityLivingBase entity, float par2, float par3, float par4, CallbackInfo ci) {
 
-        if (!EntityTweaks.spectralFamiliar_fixIncorrectModel) {
+        if (!EntityTweaks.SpectralFamiliarTweaks.spectralFamiliar_fixIncorrectModel) {
             return;
         }
 

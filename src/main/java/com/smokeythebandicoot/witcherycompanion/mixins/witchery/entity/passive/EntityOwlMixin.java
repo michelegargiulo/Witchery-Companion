@@ -42,7 +42,7 @@ public abstract class EntityOwlMixin extends EntityFlyingTameable implements Fam
 
     @Inject(method = "processInteract", remap = true, at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/ai/EntityAISit;setSitting(Z)V", remap = true))
     public void WPfixSitting(EntityPlayer player, EnumHand hand, CallbackInfoReturnable<Boolean> cir) {
-        if (EntityTweaks.owl_fixSitting) {
+        if (EntityTweaks.FamiliarsTweaks.owl_fixSitting) {
             this.setVariant(this.isSitting() ? 1 : 0);
             this.setSitting(!this.isSitting());
         }
@@ -52,7 +52,7 @@ public abstract class EntityOwlMixin extends EntityFlyingTameable implements Fam
     @WrapOperation(method = "processInteract", remap = true,
             at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/EntityPlayer;getHeldItem(Lnet/minecraft/util/EnumHand;)Lnet/minecraft/item/ItemStack;", remap = true))
     public ItemStack WPsimulateEmptyHand(EntityPlayer instance, EnumHand enumHand, Operation<ItemStack> original) {
-        if (EntityTweaks.owl_tweakDisableTakeItems) {
+        if (EntityTweaks.FamiliarsTweaks.owl_tweakDisableTakeItems) {
 
             // Get the original stack. If not special item, return empty stack to simulate right-click
             // with an empty hand, so that nothing happens
@@ -74,7 +74,7 @@ public abstract class EntityOwlMixin extends EntityFlyingTameable implements Fam
     /** This Mixin overrides the getOwner(Entity) function inherited by IEntityOwnable */
     @Inject(method = "getOwner()Lnet/minecraft/entity/Entity;", remap = true, cancellable = true, at = @At("HEAD"))
     public void getOwnerEntity(CallbackInfoReturnable<EntityLivingBase> cir) {
-        if (EntityTweaks.familiarOwl_fixOwnerDisconnect) {
+        if (EntityTweaks.FamiliarsTweaks.owl_fixOwnerDisconnect) {
             UUID id = this.getOwnerId();
             if (id == null) {
                 cir.setReturnValue(null);
@@ -86,7 +86,7 @@ public abstract class EntityOwlMixin extends EntityFlyingTameable implements Fam
     /** This Mixin overrides the getOwner(Entity) function inherited by EntityTameable */
     @Inject(method = "getOwner()Lnet/minecraft/entity/EntityLivingBase;", remap = true, cancellable = true, at = @At("HEAD"))
     public void getOwnerEntityLivingBase(CallbackInfoReturnable<EntityLivingBase> cir) {
-        if (EntityTweaks.familiarOwl_fixOwnerDisconnect) {
+        if (EntityTweaks.FamiliarsTweaks.owl_fixOwnerDisconnect) {
             UUID id = this.getOwnerId();
             if (id == null) {
                 cir.setReturnValue(null);

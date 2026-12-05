@@ -51,13 +51,13 @@ public abstract class ItemMysticBranchMixin extends Item {
     @Inject(method = "onItemUse", remap = true, cancellable = true, at = @At("HEAD"))
     private void witcherycompanion$onItemUseHead(EntityPlayer player, World world, BlockPos pos, EnumHand hand, EnumFacing facing,
                                                  float hitX, float hitY, float hitZ, CallbackInfoReturnable<EnumActionResult> cir) {
-        if (BlockTweaks.placedItems_tweakEnableCrafttweakerCompat &&
+        if (BlockTweaks.AltarTweaks.placedItems_tweakEnableCrafttweakerCompat &&
                 PlacedItemApi.shouldBlockNativePlacement(player, world, pos, hand, facing)) {
             cir.setReturnValue(EnumActionResult.PASS);
             return;
         }
 
-        if (BlockTweaks.placedItems_fixOpensAltarGui) {
+        if (BlockTweaks.AltarTweaks.placedItems_fixOpensAltarGui) {
             EnumActionResult result = PlacedItemApi.placeNativeOnClient(player, world, pos, hand, facing);
             if (result != null) {
                 cir.setReturnValue(result);

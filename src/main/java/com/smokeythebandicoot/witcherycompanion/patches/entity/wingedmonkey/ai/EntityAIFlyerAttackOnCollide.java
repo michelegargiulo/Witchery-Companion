@@ -1,6 +1,5 @@
 package com.smokeythebandicoot.witcherycompanion.patches.entity.wingedmonkey.ai;
 
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.ai.EntityAIBase;
@@ -11,6 +10,7 @@ import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
+
 
 public class EntityAIFlyerAttackOnCollide extends EntityAIBase {
 

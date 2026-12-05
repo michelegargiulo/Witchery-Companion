@@ -30,7 +30,7 @@ public abstract class BlockCircleGlyphMixin extends Block {
      otherwise it returns the getDefaultState() */
     @Inject(method = "getStateFromMeta", remap = true, cancellable = true, at = @At("HEAD"))
     public void fixOutOfBoundsMeta(int meta, CallbackInfoReturnable<IBlockState> cir) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.circleGlyph_fixOutOfBoundsCrash) {
+        if (ModConfig.PatchesConfiguration.CircleMagicTweaks.circleGlyph_fixOutOfBoundsCrash) {
             // If the state is outside the possible values, return default state
             if (meta < 0 || meta > 11) {
                 cir.setReturnValue(this.getDefaultState());
@@ -42,7 +42,7 @@ public abstract class BlockCircleGlyphMixin extends Block {
     @Unique
     @Override
     public boolean isReplaceable(IBlockAccess worldIn, BlockPos pos) {
-        return !ModConfig.PatchesConfiguration.BlockTweaks.circleGlyph_preventBeingReplaced && super.isReplaceable(worldIn, pos);
+        return !ModConfig.PatchesConfiguration.CircleMagicTweaks.circleGlyph_preventBeingReplaced && super.isReplaceable(worldIn, pos);
     }
 
 }

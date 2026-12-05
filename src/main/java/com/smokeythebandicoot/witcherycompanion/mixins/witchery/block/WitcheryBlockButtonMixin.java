@@ -53,7 +53,7 @@ public abstract class WitcheryBlockButtonMixin extends BlockContainer implements
      * and instead refers to the ICursableTrigger interface to trigger curse effects */
     @Inject(method = "onBlockActivated", remap = true, cancellable = true, at = @At("HEAD"))
     private void injectOnActivate(World world, BlockPos pos, IBlockState state, EntityPlayer playerIn, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ, CallbackInfoReturnable<Boolean> cir) {
-        if (!TriggeredDispersalTweaks.enable_dispersalRework || !TriggeredDispersalTweaks.enable_button) {
+        if (!TriggeredDispersalTweaks.triggeredDispersal_enableRework || !TriggeredDispersalTweaks.triggeredDispersal_enableButton) {
             return;
         }
         if (!(Boolean)state.getValue(POWERED)) {
@@ -75,7 +75,7 @@ public abstract class WitcheryBlockButtonMixin extends BlockContainer implements
     /** This Mixin prevents any TileEntity from being created when the 'createTileEntity' function is executed */
     @Inject(method = "createNewTileEntity", remap = true, cancellable = true, at = @At("HEAD"))
     private void preventCreateNewTileEntity(World worldIn, int meta, CallbackInfoReturnable<TileEntity> cir) {
-        if (!TriggeredDispersalTweaks.enable_dispersalRework || !TriggeredDispersalTweaks.enable_button) {
+        if (!TriggeredDispersalTweaks.triggeredDispersal_enableRework || !TriggeredDispersalTweaks.triggeredDispersal_enableButton) {
             cir.setReturnValue(null);
         }
     }
@@ -83,14 +83,14 @@ public abstract class WitcheryBlockButtonMixin extends BlockContainer implements
     /** This Mixin prevents any code in the 'replaceButton' function from being executed */
     @Inject(method = "replaceButton", remap = false, cancellable = true, at = @At("HEAD"))
     private void preventReplaceButton(World world, BlockPos pos, ModifiersImpact impactModifiers, BrewActionList actionList, CallbackInfo ci) {
-        if (!TriggeredDispersalTweaks.enable_dispersalRework || !TriggeredDispersalTweaks.enable_button) {
+        if (!TriggeredDispersalTweaks.triggeredDispersal_enableRework || !TriggeredDispersalTweaks.triggeredDispersal_enableButton) {
             ci.cancel();
         }
     }
 
     @Override
     public boolean isTriggerEnabled() {
-        return TriggeredDispersalTweaks.enable_dispersalRework &&
-                TriggeredDispersalTweaks.enable_button;
+        return TriggeredDispersalTweaks.triggeredDispersal_enableRework &&
+                TriggeredDispersalTweaks.triggeredDispersal_enableButton;
     }
 }

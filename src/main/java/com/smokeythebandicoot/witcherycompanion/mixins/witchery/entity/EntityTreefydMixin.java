@@ -69,7 +69,7 @@ public abstract class EntityTreefydMixin extends EntityMob implements IEntityOwn
             target = "Lnet/minecraft/item/ItemStack;getItem()Lnet/minecraft/item/Item;"))
     private Item rememberBoostWhenGaveCreeper(ItemStack instance, Operation<Item> original) {
         Item result = original.call(instance);
-        if (EntityTweaks.treefyd_tweakOverhaulUpgrades) {
+        if (EntityTweaks.TreefydTweaks.treefyd_tweakOverhaulUpgrades) {
             if (result == TreefydApi.getLevel1BoostItem() && this.dataManager.get(BOOST_LEVEL) == 0) {
                 this.dataManager.set(BOOST_LEVEL, (byte) 1);
                 return result;
@@ -89,7 +89,7 @@ public abstract class EntityTreefydMixin extends EntityMob implements IEntityOwn
             target = "Lnet/minecraft/item/ItemStack;getItem()Lnet/minecraft/item/Item;", ordinal = 3))
     private Item requireCreeperBeforeDemon(ItemStack instance, Operation<Item> original) {
         Item result = original.call(instance);
-        if (EntityTweaks.treefyd_tweakOverhaulUpgrades) {
+        if (EntityTweaks.TreefydTweaks.treefyd_tweakOverhaulUpgrades) {
             if (result == TreefydApi.getLevel2BoostItem() && this.dataManager.get(BOOST_LEVEL) == 1) {
                 this.dataManager.set(BOOST_LEVEL, (byte) 2);
                 return result;
@@ -115,30 +115,30 @@ public abstract class EntityTreefydMixin extends EntityMob implements IEntityOwn
 
     @ModifyConstant(method = "processInteract", remap = false, constant = @Constant(doubleValue = 100.0))
     private double tweakLevel1HealthBoost(double constant) {
-        return EntityTweaks.treefyd_tweakHealthWithCreeperHeart;
+        return EntityTweaks.TreefydTweaks.treefyd_tweakHealthWithCreeperHeart;
     }
 
     @ModifyConstant(method = "processInteract", remap = false, constant = @Constant(doubleValue = 4.0))
     private double tweakLevel1DamageBoost(double constant) {
-        return EntityTweaks.treefyd_tweakDamageWithCreeperHeart;
+        return EntityTweaks.TreefydTweaks.treefyd_tweakDamageWithCreeperHeart;
     }
 
     @ModifyConstant(method = "processInteract", remap = false, constant = @Constant(doubleValue = 150.0))
     private double tweakLevel2HealthBoost(double constant) {
-        return EntityTweaks.treefyd_tweakHealthWithDemonHeart;
+        return EntityTweaks.TreefydTweaks.treefyd_tweakHealthWithDemonHeart;
     }
 
     @ModifyConstant(method = "processInteract", remap = false, constant = @Constant(doubleValue = 5.0))
     private double tweakLevel2DamageBoost(double constant) {
-        return EntityTweaks.treefyd_tweakDamageWithDemonHeart;
+        return EntityTweaks.TreefydTweaks.treefyd_tweakDamageWithDemonHeart;
     }
 
     @Inject(method = "applyEntityAttributes", remap = false, cancellable = true, at = @At("HEAD"))
     private void tweakBaseAttributeValues(CallbackInfo ci) {
         super.applyEntityAttributes();
-        this.getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(EntityTweaks.treefyd_tweakSpeedUnboosted);
-        this.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(EntityTweaks.treefyd_tweakDamageUnboosted);
-        this.getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(EntityTweaks.treefyd_tweakHealthUnboosted);
+        this.getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(EntityTweaks.TreefydTweaks.treefyd_tweakSpeedUnboosted);
+        this.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(EntityTweaks.TreefydTweaks.treefyd_tweakDamageUnboosted);
+        this.getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(EntityTweaks.TreefydTweaks.treefyd_tweakHealthUnboosted);
         ci.cancel();
     }
 

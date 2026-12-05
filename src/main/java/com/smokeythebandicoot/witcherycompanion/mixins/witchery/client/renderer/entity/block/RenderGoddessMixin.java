@@ -24,7 +24,7 @@ public abstract class RenderGoddessMixin extends TileEntitySpecialRenderer<TileE
     @WrapOperation(method = "render(Lnet/msrandom/witchery/block/entity/TileEntityStatueGoddess;DDDFIF)V", remap = false, at = @At(value = "INVOKE", remap = false,
             target = "Lnet/msrandom/witchery/client/model/ModelGoddess;render(Lnet/minecraft/entity/Entity;FFFFFF)V"))
     private void renderAtSmallScale(ModelGoddess instance, Entity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, float scale, Operation<Void> original) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.goddessStatue_fixFlyingOnServers) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.StatuesTweaks.goddessStatue_fixFlyingOnServers) {
             GlStateManager.translate(0, 0.3, 0);
             original.call(instance, entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale * 0.8f);
             GlStateManager.translate(0, -0.3, 0);

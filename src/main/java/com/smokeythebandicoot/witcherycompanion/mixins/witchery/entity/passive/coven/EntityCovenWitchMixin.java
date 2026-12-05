@@ -10,10 +10,7 @@ import com.smokeythebandicoot.witcherycompanion.utils.LootTables;
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.passive.EntityTameable;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
-import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.management.PlayerInteractionManager;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.EnumDifficulty;
@@ -115,7 +112,7 @@ public abstract class EntityCovenWitchMixin extends EntityTameable implements IC
     @WrapOperation(method = "processInteract", remap = true,
             at = @At(value = "INVOKE", target = "Lnet/minecraft/item/ItemStack;shrink(I)V"))
     public void WPshrinkCorrectly(ItemStack instance, int i, Operation<Void> original) {
-        if (ModConfig.PatchesConfiguration.EntityTweaks.covenWitch_fixNegativeRequestAmount) {
+        if (ModConfig.PatchesConfiguration.EntityTweaks.CovenWitchTweaks.covenWitch_fixNegativeRequestAmount) {
             // Original is never called because the ItemStack.shrink() is called wrongly
             // Retrieve the maximum number of items to grab.
             // Cannot grab more than the items needed, cannot grab more than the stack
@@ -134,7 +131,7 @@ public abstract class EntityCovenWitchMixin extends EntityTameable implements IC
     @WrapOperation(method = "processInteract", remap = false,
             at = @At(value = "INVOKE", target = "Lnet/msrandom/witchery/entity/passive/coven/EntityCovenWitch;setQuestItemsNeeded(Ljava/lang/Integer;)V"))
     public void WPsetQuestItemsNeeded(EntityCovenWitch instance, Integer value, Operation<Void> original) {
-        if (ModConfig.PatchesConfiguration.EntityTweaks.covenWitch_fixNegativeRequestAmount && value < 0) {
+        if (ModConfig.PatchesConfiguration.EntityTweaks.CovenWitchTweaks.covenWitch_fixNegativeRequestAmount && value < 0) {
             original.call(instance, Integer.valueOf(0));
         } else {
             original.call(instance, value);
@@ -195,7 +192,7 @@ public abstract class EntityCovenWitchMixin extends EntityTameable implements IC
      * (nothing on the client, nothing if the witch is tamed or drinking, nothing in the Spirit World). See CovenQuestInteraction */
     @Inject(method = "processInteract", remap = true, cancellable = true, at = @At(value = "HEAD"))
     private void witcherycompanion$handleQuestInteraction(EntityPlayer player, EnumHand hand, CallbackInfoReturnable<Boolean> cir) {
-        if (!ModConfig.PatchesConfiguration.EntityTweaks.covenWitch_tweakQuestSystem) return;
+        if (!ModConfig.PatchesConfiguration.EntityTweaks.CovenWitchTweaks.covenWitch_tweakQuestSystem) return;
         if (this.world.isRemote || this.isTamed() || this.isDrinkingPotion() || WitcheryDimensions.SPIRIT_WORLD.isInDimension(player)) return;
 
         if (CovenQuestInteraction.handle((EntityCovenWitch) (Object) this, this, player, hand)) {
@@ -215,7 +212,7 @@ public abstract class EntityCovenWitchMixin extends EntityTameable implements IC
      * the "coven full" progress and quest rerolls follow it, as they use the same method */
     @ModifyConstant(method = "isCovenFull", remap = false, constant = @Constant(intValue = 6))
     private int witcherycompanion$maxCovenSize(int original) {
-        return ModConfig.PatchesConfiguration.EntityTweaks.covenWitch_tweakMaxCovenSize;
+        return ModConfig.PatchesConfiguration.EntityTweaks.CovenWitchTweaks.covenWitch_tweakMaxCovenSize;
     }
 
     /** This Mixin unlocks the corresponding quest's secret when the player completes a quest (a quest of W:R, the custom ones
@@ -240,9 +237,9 @@ public abstract class EntityCovenWitchMixin extends EntityTameable implements IC
         ResourceLocation result = original.call(instance, random);
         if (this.currentInteractingPlayer != null &&
                 this.currentInteractingPlayer.getServer() != null && this.currentInteractingPlayer.getServer().getDifficulty() == EnumDifficulty.PEACEFUL &&
-                ModConfig.PatchesConfiguration.EntityTweaks.covenWitch_tweakFightQuestsPeacefulRerolls > 0
+                ModConfig.PatchesConfiguration.EntityTweaks.CovenWitchTweaks.covenWitch_tweakFightQuestsPeacefulRerolls > 0
         ) {
-            int attempts = ModConfig.PatchesConfiguration.EntityTweaks.covenWitch_tweakFightQuestsPeacefulRerolls;
+            int attempts = ModConfig.PatchesConfiguration.EntityTweaks.CovenWitchTweaks.covenWitch_tweakFightQuestsPeacefulRerolls;
             CovenQuest quest = CovenQuestManager.INSTANCE.getRegistry().get(result);
             while (attempts > 0 && (quest instanceof FightPetCovenQuest)) {
                 attempts--;

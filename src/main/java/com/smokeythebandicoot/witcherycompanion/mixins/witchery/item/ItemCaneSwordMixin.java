@@ -5,7 +5,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemSword;
 import net.minecraft.util.ActionResult;
-import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumHand;
 import net.minecraft.world.World;
 import net.msrandom.witchery.item.ItemCaneSword;
@@ -28,7 +27,7 @@ public abstract class ItemCaneSwordMixin extends ItemSword {
     /** This Mixin will return a new ActionResult with a new ItemStack with the correct damage **/
     @Inject(method = "onItemRightClick", remap = true, at = @At(value = "RETURN"))
     private void preserveDamageOnUnsheating(World world, EntityPlayer player, EnumHand hand, CallbackInfoReturnable<ActionResult<ItemStack>> cir) {
-        if (ItemTweaks.caneSword_fixDamageOnSheathe) {
+        if (ItemTweaks.OtherItemsTweaks.caneSword_fixDamageOnSheathe) {
             ItemStack held = player.getHeldItem(hand);
             ItemStack result = cir.getReturnValue().getResult();
             if (result != held) result.setItemDamage(held.getItemDamage());

@@ -14,7 +14,7 @@ public abstract class ItemCreativeMedallionMixin {
     @WrapOperation(method = "onItemRightClick", remap = true, at = @At(value = "INVOKE",
             remap = true, target = "Lnet/minecraft/entity/player/EntityPlayer;isCreative()Z"))
     private boolean removeCreativeRequirement(EntityPlayer instance, Operation<Boolean> original) {
-        return original.call(instance) || ModConfig.PatchesConfiguration.ItemTweaks.creativeMedallion_tweakDisableCreativeRequirement;
+        return original.call(instance) || ModConfig.PatchesConfiguration.ItemTweaks.OtherItemsTweaks.creativeMedallion_tweakDisableCreativeRequirement;
     }
 
 }

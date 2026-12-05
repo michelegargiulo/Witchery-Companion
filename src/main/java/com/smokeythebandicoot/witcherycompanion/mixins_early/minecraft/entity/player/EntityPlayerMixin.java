@@ -59,7 +59,7 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IEnt
     private void updateSizeBeforeWitcheryAsm(CallbackInfo ci) {
         // If Aqua Acrobatics mod is loaded, then do not perform this. AA compat
         // is handled on the AA side
-        if (!ModConfig.PatchesConfiguration.PotionTweaks.resizing_fixEffectOnPlayers ||
+        if (!ModConfig.PatchesConfiguration.PotionTweaks.ResizingPotionTweaks.resizing_fixEffectOnPlayers ||
                 Loader.isModLoaded(Mods.AQUAACROBATICS)) {
             return;
         }
@@ -118,7 +118,7 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IEnt
     @WrapOperation(method = "getEyeHeight", remap = true, at = @At(value = "INVOKE", remap = false,
             target = "Lnet/msrandom/witchery/util/ResizingUtils;getPlayerEyeHeight(Lnet/minecraft/entity/player/EntityPlayer;F)F"))
     private float updateEyeHeightBeforeWitcheryAsm(EntityPlayer player, float eyeHeight, Operation<Float> original) {
-        if (!ModConfig.PatchesConfiguration.PotionTweaks.resizing_fixEffectOnPlayers ||
+        if (!ModConfig.PatchesConfiguration.PotionTweaks.ResizingPotionTweaks.resizing_fixEffectOnPlayers ||
                 Loader.isModLoaded(Mods.AQUAACROBATICS)) {
             return original.call(player, eyeHeight);
         }

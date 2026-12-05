@@ -20,7 +20,7 @@ public class CommonEventsPatch {
 
     private CommonEventsPatch() { }
 
-    // NOTE: this event is subscribed only if ritePriorIncarnation_fixNbtNotRemoved is enabled in config
+    // NOTE: this event is subscribed only if priorIncarnation_fixNbtNotRemoved is enabled in config
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onPlayerContainerOpenEvent(PlayerContainerEvent.Open event) {
 

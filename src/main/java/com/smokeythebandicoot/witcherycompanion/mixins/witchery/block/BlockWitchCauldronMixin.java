@@ -49,7 +49,7 @@ public abstract class BlockWitchCauldronMixin {
     @Inject(method = "onBlockActivated", remap = true,
             at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/EntityPlayer;addStat(Lnet/minecraft/stats/StatBase;)V", remap = true))
     public void WPpreserveActionsBeforeEmptyingCauldron(World world, BlockPos pos, IBlockState state, EntityPlayer player, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ, CallbackInfoReturnable<Boolean> cir) {
-        if (BlockTweaks.witchsCauldron_fixBottlingSkillIncrease) {
+        if (BlockTweaks.WitchsCauldronTweaks.witchsCauldron_fixBottlingSkillIncrease) {
             TileEntityCauldron cauldron = WitcheryTileEntities.CAULDRON.getAt(world, pos);
             if (cauldron != null) {
                 witchery_Patcher$preservedActions = cauldron.getActions();
@@ -63,7 +63,7 @@ public abstract class BlockWitchCauldronMixin {
     @WrapOperation(method = "onBlockActivated", remap = true, at = @At(value = "INVOKE", remap = false,
             target = "Lnet/msrandom/witchery/block/BlockWitchCauldron;processSkillChanges(Lnet/minecraft/entity/player/EntityPlayer;Lnet/msrandom/witchery/brewing/action/BrewActionList;)V"))
     public void WPrestorePreservedActions(BlockWitchCauldron instance, EntityPlayer player, BrewActionList actionList, Operation<Void> original) {
-        if (BlockTweaks.witchsCauldron_fixBottlingSkillIncrease
+        if (BlockTweaks.WitchsCauldronTweaks.witchsCauldron_fixBottlingSkillIncrease
                 && witchery_Patcher$preservedActions != null) {
             original.call(instance, player, witchery_Patcher$preservedActions);
         } else {
@@ -82,7 +82,7 @@ public abstract class BlockWitchCauldronMixin {
             at = @At(value = "INVOKE", target = "Lnet/msrandom/witchery/block/entity/TileEntityCauldron;drain(IZ)Lnet/minecraftforge/fluids/FluidStack;", remap = false))
     public void WPfixBucketPotionVoiding(World world, BlockPos pos, IBlockState state, EntityPlayer player, EnumHand hand, EnumFacing facing,
                                          float hitX, float hitY, float hitZ, CallbackInfoReturnable<Boolean> cir) {
-        if (BlockTweaks.witchsCauldron_fixBucketVoidingBrew) {
+        if (BlockTweaks.WitchsCauldronTweaks.witchsCauldron_fixBucketVoidingBrew) {
 
             TileEntityCauldron cauldron = WitcheryTileEntities.CAULDRON.getAt(world, pos);
             ItemStack heldStack = player.getHeldItem(hand);
@@ -107,7 +107,7 @@ public abstract class BlockWitchCauldronMixin {
      not accept the item, despite still technically existing (dead items are removed the next tick) */
     @Inject(method = "onEntityCollision", remap = true, at = @At("HEAD"), cancellable = true)
     public void fixItemMultipleCauldrons(World world, BlockPos pos, IBlockState state, Entity entity, CallbackInfo ci) {
-        if (!BlockTweaks.witchsCauldron_fixMultipleCauldronDupe) return;
+        if (!BlockTweaks.WitchsCauldronTweaks.witchsCauldron_fixMultipleCauldronDupe) return;
         if (entity.isDead) {
             ci.cancel();
         }
@@ -126,7 +126,7 @@ public abstract class BlockWitchCauldronMixin {
             target = "Lnet/msrandom/witchery/block/entity/TileEntityCauldron;addItem(Lnet/msrandom/witchery/brewing/action/BrewAction;Lnet/minecraft/item/ItemStack;)Z"))
     public boolean acceptCustomRecipeIngredients(TileEntityCauldron cauldron, BrewAction action, ItemStack stack, Operation<Boolean> original) {
         boolean accepted = original.call(cauldron, action, stack);
-        if (!accepted && action != null && BlockTweaks.witchsCauldron_fixCustomRecipeIngredients
+        if (!accepted && action != null && BlockTweaks.WitchsCauldronTweaks.witchsCauldron_fixCustomRecipeIngredients
                 && !cauldron.isRitualTriggered()
                 && CauldronApi.isCustomRecipeIngredient(cauldron.getWorld(), stack)) {
             return original.call(cauldron, null, stack);
@@ -139,7 +139,7 @@ public abstract class BlockWitchCauldronMixin {
     @WrapOperation(method = "onBlockActivated", remap = true, at = @At(value = "INVOKE", remap = false,
             target = "Lnet/minecraftforge/fluids/FluidUtil;getFluidHandler(Lnet/minecraft/item/ItemStack;)Lnet/minecraftforge/fluids/capability/IFluidHandlerItem;"))
     public IFluidHandlerItem ignoreFluidHandlers(ItemStack itemStack, Operation<IFluidHandlerItem> original) {
-        if (BlockTweaks.witchsCauldron_tweakIgnoreFluidHandlers && itemStack.getItem() != Items.BUCKET)
+        if (BlockTweaks.WitchsCauldronTweaks.witchsCauldron_tweakIgnoreFluidHandlers && itemStack.getItem() != Items.BUCKET)
             return null;
         else return original.call(itemStack);
     }
@@ -162,17 +162,17 @@ public abstract class BlockWitchCauldronMixin {
 
     @ModifyConstant(method = "onBlockActivated", remap = true, constant = @Constant(intValue = 334))
     public int smallerWaterBottleOnActivatedFill(int constant) {
-        return BlockTweaks.witchsCauldron_tweakSmallerBottle ? 250 : constant;
+        return BlockTweaks.WitchsCauldronTweaks.witchsCauldron_tweakSmallerBottle ? 250 : constant;
     }
 
     @ModifyConstant(method = "onBlockActivated", remap = true, constant = @Constant(intValue = 333))
     public int smallerWaterBottleOnActivatedDrain(int constant) {
-        return BlockTweaks.witchsCauldron_tweakSmallerBottle ? 250 : constant;
+        return BlockTweaks.WitchsCauldronTweaks.witchsCauldron_tweakSmallerBottle ? 250 : constant;
     }
 
     @ModifyConstant(method = "fillBottleFromCauldron", remap = false, constant = @Constant(intValue = 333))
     public int smallerWaterBottleOnFillBottle(int constant) {
-        return BlockTweaks.witchsCauldron_tweakSmallerBottle ? 250 : constant;
+        return BlockTweaks.WitchsCauldronTweaks.witchsCauldron_tweakSmallerBottle ? 250 : constant;
     }
 
 }

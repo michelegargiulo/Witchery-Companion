@@ -13,7 +13,6 @@ import net.minecraft.world.World;
 import net.msrandom.witchery.block.BlockPlacedItem;
 import net.msrandom.witchery.block.entity.TileEntityPlacedItem;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 
 import java.util.Random;
 
@@ -30,7 +29,7 @@ public abstract class BlockPlacedItemMixin extends BlockContainer {
 
     /** Injects the getDrops() function into the target class */
     public void getDrops(NonNullList<ItemStack> drops, IBlockAccess world, BlockPos pos, IBlockState state, int fortune) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.placedItems_fixNoDrops) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.AltarTweaks.placedItems_fixNoDrops) {
             Random rand = world instanceof World ? ((World) world).rand : new java.util.Random();
             TileEntity te = world.getTileEntity(pos);
             if (te instanceof TileEntity) {

@@ -53,15 +53,15 @@ public final class CovenSizeCheat {
     }
 
     public static int getMaxSize() {
-        return ModConfig.PatchesConfiguration.EntityTweaks.covenWitch_tweakMaxCovenSize;
+        return ModConfig.PatchesConfiguration.EntityTweaks.CovenWitchTweaks.covenWitch_tweakMaxCovenSize;
     }
 
     /** Same conditions under which W:R lets a player use the medallion: they hold it, and are in creative (unless the
      * config says otherwise) */
     private static boolean canUse(EntityPlayer player, EnumHand hand) {
-        if (!ModConfig.PatchesConfiguration.ItemTweaks.creativeMedallion_tweakCovenSizeTab) return false;
+        if (!ModConfig.PatchesConfiguration.ItemTweaks.OtherItemsTweaks.creativeMedallion_tweakCovenSizeTab) return false;
         if (player.getHeldItem(hand).getItem() != WitcheryGeneralItems.CREATIVE_MEDALLION) return false;
-        return player.isCreative() || ModConfig.PatchesConfiguration.ItemTweaks.creativeMedallion_tweakDisableCreativeRequirement;
+        return player.isCreative() || ModConfig.PatchesConfiguration.ItemTweaks.OtherItemsTweaks.creativeMedallion_tweakDisableCreativeRequirement;
     }
 
     private static void setSize(EntityPlayer player, PlayerExtendedData data, int target) {

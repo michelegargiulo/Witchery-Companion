@@ -3,7 +3,7 @@ package com.smokeythebandicoot.witcherycompanion.mixins.witchery.rite.effect;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.smokeythebandicoot.witcherycompanion.api.ErosionBrewApi;
-import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.RitesTweaks;
+import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.RiteEffectsTweaks;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.util.math.BlockPos;
 import net.msrandom.witchery.rite.effect.RiteEffect;
@@ -23,7 +23,7 @@ public abstract class RiteEffectPartEarthMixin extends RiteEffect {
     @WrapOperation(method = "drawPixel", remap = false, at = @At(value = "INVOKE", remap = false,
             target = "Lnet/msrandom/witchery/util/WitcheryUtils;canBreak(Lnet/minecraft/block/state/IBlockState;)Z"))
     protected boolean doMoreBreakableChecks(IBlockState state, Operation<Boolean> original) {
-        if (RitesTweaks.brokenEarth_tweakAlignBreakablesWithErosion) {
+        if (RiteEffectsTweaks.OtherRiteEffectsTweaks.brokenEarth_tweakAlignBreakablesWithErosion) {
             return ErosionBrewApi.canAffect(state);
         }
         return original.call(state);
@@ -37,7 +37,7 @@ public abstract class RiteEffectPartEarthMixin extends RiteEffect {
     @WrapOperation(method = "process", remap = false, at = @At(value = "INVOKE", remap = false,
             target = "Lnet/msrandom/witchery/rite/effect/RiteEffect$SacrificedItem;getLocation()Lnet/minecraft/util/math/BlockPos;"))
     private BlockPos fixNPEOnGetFoci(RiteEffect.SacrificedItem instance, Operation<BlockPos> original) {
-        if (RitesTweaks.brokenEarth_fixNPEOnNullFociLocation && instance == null) {
+        if (RiteEffectsTweaks.OtherRiteEffectsTweaks.brokenEarth_fixNPEOnNullFociLocation && instance == null) {
             return null;
         }
         return original.call(instance);

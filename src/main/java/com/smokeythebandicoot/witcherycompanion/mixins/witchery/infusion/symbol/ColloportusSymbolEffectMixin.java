@@ -1,12 +1,9 @@
 package com.smokeythebandicoot.witcherycompanion.mixins.witchery.infusion.symbol;
 
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig;
-import net.minecraft.block.Block;
 import net.minecraft.block.BlockDoor;
-import net.minecraft.block.properties.IProperty;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemDoor;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
@@ -31,7 +28,7 @@ public abstract class ColloportusSymbolEffectMixin extends ProjectileSymbolEffec
     @Inject(method = "onCollision", remap = false, cancellable = true, at = @At("HEAD"))
     private void fixCrashOnCollision(World world, EntityLivingBase caster, RayTraceResult hit, EntitySpellEffect spell, CallbackInfo ci) {
 
-        if (!ModConfig.PatchesConfiguration.InfusionTweaks.colloportus_fixPreserveDoorProperties) {
+        if (!ModConfig.PatchesConfiguration.SpellEffectTweaks.OtherSpellTweaks.colloportus_fixPreserveDoorProperties) {
             return;
         }
 

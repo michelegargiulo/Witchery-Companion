@@ -2,7 +2,7 @@ package com.smokeythebandicoot.witcherycompanion.mixins_early.minecraft.entity;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.CommonTweaks;
+import com.smokeythebandicoot.witcherycompanion.config.ModConfig;
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.TransformationTweaks;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -40,7 +40,7 @@ public abstract class EntityLivingBaseMixin {
     @WrapOperation(method = "updateElytra", remap = true, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/entity/EntityLivingBase;getFlag(I)Z", remap = true))
     private boolean disableElytraWhenResized(EntityLivingBase instance, int flag, Operation<Boolean> original) {
-        if (this.ticksElytraFlying > 1 && CommonTweaks.tweak_disallowElytraWhenTransformedOrResized) {
+        if (this.ticksElytraFlying > 1 && ModConfig.PatchesConfiguration.ShapeShiftingTweaks.shapeShift_tweakDisallowElytraWhenTransformedOrResized) {
             if ((Object)this instanceof EntityPlayer) {
                 EntityPlayer player = (EntityPlayer) (Object) this;
 

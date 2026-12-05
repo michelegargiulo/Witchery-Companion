@@ -24,7 +24,7 @@ public abstract class RenderWolfAltarMixin extends TileEntitySpecialRenderer<Til
     @WrapOperation(method = "render(Lnet/msrandom/witchery/block/entity/TileEntityWolfAltar;DDDFIF)V", remap = false, at = @At(value = "INVOKE", remap = false,
             target = "Lnet/msrandom/witchery/client/renderer/entity/block/model/ModelWolfAltar;render(Lnet/minecraft/entity/Entity;FFFFFF)V"))
     private void renderAtSmallScale(ModelWolfAltar instance, Entity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch, float scale, Operation<Void> original) {
-        if (ModConfig.PatchesConfiguration.BlockTweaks.wolfAltar_fixFlyingOnServers) {
+        if (ModConfig.PatchesConfiguration.BlockTweaks.StatuesTweaks.wolfAltar_fixFlyingOnServers) {
             GlStateManager.translate(0, 0.3, 0);
             original.call(instance, entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale * 0.8f);
             GlStateManager.translate(0, -0.3, 0);

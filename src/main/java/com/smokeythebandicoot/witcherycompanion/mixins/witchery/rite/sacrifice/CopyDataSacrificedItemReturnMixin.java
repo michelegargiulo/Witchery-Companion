@@ -19,7 +19,7 @@ public abstract class CopyDataSacrificedItemReturnMixin {
 
     @Inject(method = "handleItem", remap = false, at = @At("RETURN"))
     private void witcherycompanion$copyTag(ItemStack stack, CallbackInfoReturnable<ItemStack> cir) {
-        if (!ModConfig.PatchesConfiguration.RitesTweaks.copyDataReturn_fixCopyNbt) return;
+        if (!ModConfig.PatchesConfiguration.RiteEffectsTweaks.OtherRiteEffectsTweaks.copyDataReturn_fixCopyNbt) return;
 
         ItemStack result = cir.getReturnValue();
         if (result != null && stack.hasTagCompound()) {
