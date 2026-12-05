@@ -75,13 +75,13 @@ public class ModConfig {
         @Config.Name("Rites Tweaks")
         public static RiteEffectsTweaks rites;
 
-        @Config.Comment("Configuration for patches related to Spells")
-        @Config.Name("Spells Tweaks")
-        public static SpellEffectTweaks spells;
-
         @Config.Comment("Configuration for patches related to Shape Shifting")
         @Config.Name("Shape Shifting Tweaks")
         public static ShapeShiftingTweaks shapeShifting;
+
+        @Config.Comment("Configuration for patches related to Spells")
+        @Config.Name("Spells Tweaks")
+        public static SpellEffectTweaks spells;
 
         @Config.Comment("Configuration for patches related to Transformations")
         @Config.Name("Transformation Tweaks")
@@ -748,12 +748,14 @@ public class ModConfig {
                     "simply starts without the coven summoning stage")
             @Config.Name("Circle - Fix Seer Stone Crash Without Coven")
             public static boolean circle_fixCovenSummonWithoutCoven = true;
+
             @Config.Comment("If true, a circle can summon more than 6 Coven Witches before a rite (only possible when the " +
                     "maximum coven size is raised): Witchery only has a position and facing for six witches, and with a " +
                     "bigger coven the summoning stage crashes the game (ArrayIndexOutOfBoundsException). The additional " +
                     "witches stand on concentric rings around the circle, looking at its center")
             @Config.Name("Circle - Fix Summon More Than Six Coven Witches")
             public static boolean circle_fixCovenSummonPositions = true;
+
             @Config.Comment("Blocks of range that each witch of the coven adds to the maximum range at which a rite can be " +
                     "performed from the circle: the range is (coven size + 1) times this value. Default: 50, as in " +
                     "Witchery. Lower values mean that more witches are needed to reach the same range. Does not affect " +
@@ -761,11 +763,13 @@ public class ModConfig {
             @Config.Name("Circle - Tweak Rite Range Per Witch")
             @Config.RangeInt(min = 1, max = 100000)
             public static int circle_tweakRiteRangePerWitch = 50;
+
             @Config.Comment("If true, fixes circles being recognized as complete when most of the chalk is missing: a single " +
                     "chalk in the right place was enough for the rite to start. With this fix every piece of the circle " +
                     "must be drawn, or the rite does not start")
             @Config.Name("Circle - Fix Incomplete Circles Recognized")
             public static boolean circle_fixIncompleteCirclesRecognized = true;
+
             @Config.Comment("If true, fixes rite conditions that are negated (\"negate\": true) always passing, because the " +
                     "negation was never applied. With this fix, Rite of Total Eclipse and its portable version can only be " +
                     "performed during the day, as their data intends. Setting this to false restores the previous behaviour")
@@ -825,6 +829,7 @@ public class ModConfig {
                 @Config.Name("Mirror - Tweak MiM Power Requirement")
                 @Config.RangeDouble(min = 1.0, max = 10000.0)
                 public static float mirror_inMirrorPowerConsumption = 3000;
+
             }
 
             public static class SpiritDimensionTweaks {
