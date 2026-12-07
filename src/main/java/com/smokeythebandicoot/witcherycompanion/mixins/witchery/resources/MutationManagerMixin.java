@@ -9,6 +9,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.smokeythebandicoot.witcherycompanion.api.accessors.mutations.IMutationManagerAccessor;
 import com.smokeythebandicoot.witcherycompanion.api.MutationRegistry;
+import com.smokeythebandicoot.witcherycompanion.api.content.WitcheryContentReloadEvent;
 import net.minecraft.block.Block;
 import net.minecraft.block.properties.IProperty;
 import net.minecraft.block.state.BlockStateContainer;
@@ -16,6 +17,7 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
 import net.minecraft.resources.JsonReloadListener;
 import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import net.msrandom.witchery.mutation.MutationPattern;
 import net.msrandom.witchery.resources.MutationManager;
@@ -33,6 +35,7 @@ import java.util.Map;
  * Mixins:
  * [Feature] Add an ID to identity the mutation. Ignore the private included data structure and use an HashMap instead
  * [Feature] Implement accessor to access the mutation by ID (ResourceLocation)
+ * [Feature] Fires a WitcheryContentReloadEvent when the mutations are loaded (documentation mods refresh from it)
  */
 @Mixin(MutationManager.class)
 public abstract class MutationManagerMixin extends JsonReloadListener implements IMutationManagerAccessor {
@@ -88,6 +91,8 @@ public abstract class MutationManagerMixin extends JsonReloadListener implements
     private int printCorrectSize(HashSet<MutationPattern> instance, Operation<Integer> original) {
         this.witchery_Patcher$currentKey = null; // Release the key for next iteration
         this.witchery_Patcher$currentPattern = null;
+        // The mutations are in the registry now: documentation mods can refresh what they show from them
+        MinecraftForge.EVENT_BUS.post(new WitcheryContentReloadEvent(WitcheryContentReloadEvent.EContentType.MUTATIONS));
         return witchery_Patcher$mutations.size();
     }
 

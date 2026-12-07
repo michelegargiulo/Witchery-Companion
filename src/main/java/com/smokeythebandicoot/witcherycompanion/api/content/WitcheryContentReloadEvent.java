@@ -14,7 +14,8 @@ public class WitcheryContentReloadEvent extends Event {
         SYMBOL_EFFECTS,
         BREW_ACTIONS,
         CAULDRON_RECIPES,
-        SPIRIT_EFFECTS
+        SPIRIT_EFFECTS,
+        MUTATIONS
     }
 
     public final EContentType type;
