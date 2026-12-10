@@ -1689,6 +1689,10 @@ public class ModConfig {
             @Config.Name("Curses Tweaks")
             public static CursesTweaks curses;
 
+            @Config.Comment("Configuration for patches related to Rite Of The Forest")
+            @Config.Name("Rite Of The Forest Tweaks")
+            public static ForestationTweaks forestation;
+
             @Config.Comment("Configuration for patches related to Rite Of Moving Earth")
             @Config.Name("Rite Of Moving Earth Tweaks")
             public static MovingEarthTweaks movingEarth;
@@ -1723,6 +1727,43 @@ public class ModConfig {
                 @Config.Name("Rite Curse of The Wolf - Tweak Strength")
                 @Config.RangeInt(min = 1, max = 16)
                 public static int curseOfTheWolf_tweakStrength = 3;
+
+            }
+
+            public static class ForestationTweaks {
+
+                @Config.Comment("If true, adds the Rite of the Forest for Dark Oak and Acacia saplings, that Witchery does not " +
+                        "have. They work like the other ones: replace the sapling of the rite with the desired one. The new " +
+                        "rites are placed after the ones of Witchery. Default: true (the rites are missing in Witchery). " +
+                        "Needs a world reload")
+                @Config.Name("Rite of the Forest - Tweak Add Dark Oak And Acacia")
+                @Config.RequiresWorldRestart
+                public static boolean forestation_tweakAddDarkOakAndAcacia = true;
+
+                @Config.Comment("Saplings of other mods that get their own Rite of the Forest, one entry per rite. They are " +
+                        "added after the ones of Witchery. The sapling is sacrificed instead of the Oak Sapling and the tree " +
+                        "that grows is the one of the sapling, fully grown, like in the rites of Witchery. Format:\n" +
+                        "    modid:block[property=value,...]|width|depth\n" +
+                        "The block state is the one of the sapling BLOCK (not the item): many mods use one block for several " +
+                        "saplings, and the property tells which one (check it with F3 looking at the planted sapling). " +
+                        "width and depth are optional (default 1|1) and are the surface in blocks that the tree needs: the " +
+                        "ritual only plants a sapling if this area, centered on the sapling, is free at ground level and one " +
+                        "block above (no trees, leaves or saplings of this kind), so trees that need more space are spread " +
+                        "out more. Trees that only grow from a group of saplings (like Dark Oak, 2x2) take a fourth field, " +
+                        "'grid': the whole area is planted with saplings. Examples:\n" +
+                        "    natura:overworld_sapling2[foliage=eucalyptus]|5|5\n" +
+                        "    natura:redwood_sapling[foliage=redwood]|7|7|grid\n" +
+                        "Invalid entries are ignored and reported in the log. Default: empty. Needs a world reload")
+                @Config.Name("Rite of the Forest - Tweak Additional Saplings")
+                @Config.RequiresWorldRestart
+                public static String[] forestation_tweakAdditionalSaplings = new String[0];
+
+                @Config.Comment("If true, the added Rites of the Forest are shown in the Rites book. Witchery hides all its " +
+                        "forestation rites except the Oak one (its page says to replace the sapling), so they are hidden " +
+                        "by default. Needs a world reload")
+                @Config.Name("Rite of the Forest - Tweak Show Added Rites In Book")
+                @Config.RequiresWorldRestart
+                public static boolean forestation_tweakShowAddedRitesInBook = false;
 
             }
 

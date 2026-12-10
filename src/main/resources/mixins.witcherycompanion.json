@@ -180,6 +180,7 @@
     "witchery.rite.effect.RiteEffectBlindnessMixin",
     "witchery.rite.effect.RiteEffectCurseCreatureMixin",
     "witchery.rite.effect.RiteEffectCurseCreatureOfTheWolf",
+    "witchery.rite.effect.RiteEffectForestationMixin",
     "witchery.rite.effect.RiteEffectMovingEarthMixin",
     "witchery.rite.effect.RiteEffectPartEarthMixin",
     "witchery.rite.effect.RiteEffectPartEarth.DirectionMixin",

@@ -7,6 +7,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.smokeythebandicoot.witcherycompanion.api.CustomRiteApi;
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig;
+import com.smokeythebandicoot.witcherycompanion.patches.rite.ForestationRites;
 import net.minecraft.resources.ResourceManager;
 import net.minecraft.util.ResourceLocation;
 import net.msrandom.witchery.resources.RiteManager;
@@ -49,11 +50,13 @@ public abstract class RiteManagerMixin {
         return result;
     }
 
-    /** Appends the custom rites (see CustomRiteApi) to the rite data that RiteManager.apply() is about to parse. This way
-     * W:R parses sacrifices, circles, conditions and names exactly as it does for its own rites **/
+    /** Appends the additional forestation rites (see ForestationRites) and the custom rites (see CustomRiteApi) to the rite
+     * data that RiteManager.apply() is about to parse. This way W:R parses sacrifices, circles, conditions and names
+     * exactly as it does for its own rites. The forestation rites go first, so that custom rites can be inserted after them **/
     @ModifyVariable(method = "apply(Ljava/util/Map;Lnet/minecraft/resources/ResourceManager;)V", remap = false,
             at = @At("HEAD"), argsOnly = true)
     private Map<ResourceLocation, ? extends JsonElement> witcherycompanion$appendCustomRites(Map<ResourceLocation, ? extends JsonElement> value) {
+        value = ForestationRites.appendRites(value);
         if (!ModConfig.IntegrationConfigurations.CraftTweakerIntegration.enableCustomRites) {
             return value;
         }
