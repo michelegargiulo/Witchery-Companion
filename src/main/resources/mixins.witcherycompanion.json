@@ -143,6 +143,7 @@
     "witchery.integration.jei.SpinningWheelRecipeCategory.CompanionMixin",
     "witchery.integration.ThaumcraftIntegration.IntegrateThaumcraftMixin",
     "witchery.item.ItemArthanaMixin",
+    "witchery.item.ItemBolineMixin",
     "witchery.item.ItemCaneSwordMixin",
     "witchery.item.ItemCreativeMedallionMixin",
     "witchery.item.ItemIcyNeedleMixin",

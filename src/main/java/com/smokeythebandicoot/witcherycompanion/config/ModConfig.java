@@ -1603,6 +1603,18 @@ public class ModConfig {
                 @Config.Name("Bark Belt - Tweak Enable Crafttweaker Integration")
                 public static boolean barkBelt_tweakCraftTweakerIntegration = true;
 
+                @Config.Comment("If true, fixes the Boline having no attack speed attribute: it swung as fast as a bare hand, and its tooltip " +
+                        "showed no attack speed. With the fix it gets the attack speed of the option 'Tweak Attack Speed' below. Tweaker mods (CraftTweaker, ...) can still change " +
+                        "the attack speed of the item afterwards")
+                @Config.Name("Boline - Fix Missing Attack Speed")
+                public static boolean boline_fixMissingAttackSpeed = true;
+
+                @Config.Comment("Attack speed of the Boline, in attacks per second: the same value that the tooltip shows. Vanilla swords have " +
+                        "1.6, a bare hand has 4.0. Default 1.6 (like a sword). Needs 'Boline - Fix Missing Attack Speed' to work")
+                @Config.Name("Boline - Tweak Attack Speed")
+                @Config.RangeDouble(min = 0.1, max = 20.0)
+                public static double boline_tweakAttackSpeed = 1.6;
+
                 @Config.Comment("If true, Cane Sword will retain its damage when sheathing/unsheathing")
                 @Config.Name("Cane Sword - Fix Preserve Damage on Unsheathing")
                 public static boolean caneSword_fixDamageOnSheathe = true;
