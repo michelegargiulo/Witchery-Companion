@@ -146,6 +146,7 @@
     "witchery.item.ItemBolineMixin",
     "witchery.item.ItemCaneSwordMixin",
     "witchery.item.ItemCreativeMedallionMixin",
+    "witchery.item.ItemHuntsmanSpearMixin",
     "witchery.item.ItemIcyNeedleMixin",
     "witchery.item.ItemKobolditePentacleMixin",
     "witchery.item.ItemMutandisMixin",

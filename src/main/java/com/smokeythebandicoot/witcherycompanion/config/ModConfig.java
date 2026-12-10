@@ -1653,6 +1653,18 @@ public class ModConfig {
                 @Config.Name("Brew of Frost Item - Fix Ice Column Generation")
                 public static boolean itemFrostBrew_fixIceColumn = true;
 
+                @Config.Comment("If true, fixes the Huntsman's Spear having no attack speed attribute: it swung as fast as a bare hand, and its tooltip " +
+                        "showed no attack speed. With the fix it gets the attack speed of the option 'Tweak Attack Speed' below. Tweaker mods (CraftTweaker, ...) can still change " +
+                        "the attack speed of the item afterwards")
+                @Config.Name("Huntsman's Spear - Fix Missing Attack Speed")
+                public static boolean huntsmanSpear_fixMissingAttackSpeed = true;
+
+                @Config.Comment("Attack speed of the Huntsman's Spear, in attacks per second: the same value that the tooltip shows. Vanilla swords have " +
+                        "1.6, a bare hand has 4.0. Default 1.6 (like a sword). Needs 'Huntsman's Spear - Fix Missing Attack Speed' to work")
+                @Config.Name("Huntsman's Spear - Tweak Attack Speed")
+                @Config.RangeDouble(min = 0.1, max = 20.0)
+                public static double huntsmanSpear_tweakAttackSpeed = 1.6;
+
                 @Config.Comment("If true, enables CraftTweaker integration for all types of Mutandis conversions")
                 @Config.Name("Mutandis - Tweak Enable CraftTweaker Integration")
                 public static boolean mutandis_tweakEnableCraftTweaker = true;

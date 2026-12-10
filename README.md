@@ -90,7 +90,9 @@ jar in the resource packs folder.
   - **[Soul Brews]** Enable Forge Universal Bucket, otherwise fluids like Flowing Spirit could not be picked up (non-configurable)
 - **Items**
   - **[Arthana]** Fix opening Altar GUI when right-clicking on the altar to place it
+  - **[Boline]** Fix not having attack speed attribute
   - **[Cane Sword]** Fix regaining full durability upon sheathing/unsheathing
+  - **[Huntsman Spear]** Fix not having attack speed attribute
   - **[Icy Needle]** Fix having an effect only when right-clicking on a block
   - **[Mystic Branch]** Fix opening Altar GUI when right-clicking on the altar to place it
   - **[Rowan Boat]** Fix Rowan Boat not having texture (not configurable)
@@ -173,6 +175,8 @@ jar in the resource packs folder.
 - **Infusion**
   - **[Common]** Tweak Infusion Energy Bar and Creature Charge bar position
 - **Items**
+  - **[Boline]** Tweak to modify attack speed attribute
+  - **[Huntsman Spear]** Tweak to modify attack speed attribute
   - **[Chalk]** Tweak Chalk max stack size to 1, to avoid weird item loss due to stacking problems
   - **[Creative Medallion]** Tweak to modify player coven with the Creative Medallion
   - **[Creative Medallion]** Tweak to enable non-creative mode players to use the medallion
