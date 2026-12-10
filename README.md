@@ -5,6 +5,7 @@ configurability. Witchery: Resurrected is a required dependency, and is the orig
 jar in the resource packs folder.
 
 ## Current Features (as of v0.36.3-beta):
+
 ### Bugfixes:
 - **Common**
   - **[Common]** Fix crash when pulling null entity
@@ -92,6 +93,8 @@ jar in the resource packs folder.
   - **[Arthana]** Fix opening Altar GUI when right-clicking on the altar to place it
   - **[Boline]** Fix not having attack speed attribute
   - **[Cane Sword]** Fix regaining full durability upon sheathing/unsheathing
+  - **[Hunter Clothes]** Fix armor counting twice
+  - **[Vampire Clothes]** Fix armor counting twice
   - **[Huntsman Spear]** Fix not having attack speed attribute
   - **[Icy Needle]** Fix having an effect only when right-clicking on a block
   - **[Mystic Branch]** Fix opening Altar GUI when right-clicking on the altar to place it
@@ -115,15 +118,16 @@ jar in the resource packs folder.
   - **[Alohomora]** Fix crash on Rowan Doors
   - **[Colloportus]** Fix doors having different hinge and facing on transformation
 - **World**
-  - **[Apothecary] Fix crash when generating book in chests and item frames when Tinkers' Construct or Thaumcraft are 
+  - **[Apothecary]** Fix crash when generating book in chests and item frames when Tinkers' Construct or Thaumcraft are 
   installed due to duplicate loot pool entries
 - **Dimensions**
-  - **[Spirit World] Fix endless spawn of Nightmares
+  - **[Spirit World]** Fix endless spawn of Nightmares
 - **Integrations**
   - **[Botania]** Fix crash when a vampire player dies and Baubles is installed but Botania is not
   - **[Thaumcraft]** Fix Thaumcraft Integration registering aspects too early
   - **[Just Enough Items]** Fix JEI force reloading on world load or dimension change, causing the game to hang and 
   breaking other mods interacting with JEI (e.g. Calculator & Groovyscript)
+
 
 ### Tweaks
 - **Brews**
@@ -177,6 +181,7 @@ jar in the resource packs folder.
 - **Items**
   - **[Boline]** Tweak to modify attack speed attribute
   - **[Huntsman Spear]** Tweak to modify attack speed attribute
+  - **[Hunter Clothes]** Tweak to modify armor protection for silvered clothes against werewolves and for garlicked clothes against vampires
   - **[Chalk]** Tweak Chalk max stack size to 1, to avoid weird item loss due to stacking problems
   - **[Creative Medallion]** Tweak to modify player coven with the Creative Medallion
   - **[Creative Medallion]** Tweak to enable non-creative mode players to use the medallion
@@ -191,6 +196,8 @@ jar in the resource packs folder.
   - **[Common]** Tweak to modify Rite range multiplier per member of the Witch Coven
   - **[Common]** Add a blacklist of dimension IDs where the circle magic can not be performed. The Spirit World does not allow circle magic regardless.
   - **[Broken Earth]** Tweak to control what blocks can be destroyed using the same rules as the Brew of Erosion (including its CraftTweaker customization)
+  - **[Forestation]** Tweak to add missing Dark Oak and Acacia forestation rites
+  - **[Forestation]** Tweak to add custom Forestation rites in the config file
   - **[Moving Earth]** Tweak to disable moving TileEntity (for dupes)
   - **[Moving Earth]** Tweak to disable voiding blocks above the ritual. This will make the ritual stop (fail) when
     there is not enough space above to move the terrain upwards
@@ -220,6 +227,12 @@ jar in the resource packs folder.
   - **[Werewolf]** Tweak to prevent Werewolf transformation to remove armor with Curse of Binding. They can take configurable amount of damage if they happen to wear any armor. WARN: having this enabled with keepInventory can lead to death loops
   - **[Werewolf]** Tweak to configure certain dimension to always be "full moon", forcing transformations. Useful with space mods that add the Moon/Luna as a dimension, or for dimension mods like Twilight Forest or The Midnight
   - **[Werewolf]** Tweak to configure certain dimension to never be "full moon". Useful for space mods that add planets that are far away from the solar system/The Overworld 
+
+
+### New Content
+- **New Rites**
+  - Add Forestation rites
+
 
 ### Integrations
 - **Baubles**
@@ -253,7 +266,11 @@ jar in the resource packs folder.
     - **[Brew of Flowers]**
         - Customize which flowers can spawn in which biome types
     - **[Custom Rites]**
-        - Create brand-new Circle Magic rites using CraftTweaker code 
+        - Create brand-new Circle Magic rites using Zenscript
+    - **[Custom Creature Powers]**
+        - Manage existing creature powers for Infernal Infusion absorbed creatures
+        - Add or remove creature powers for any entity
+        - Create brand new powers using Zenscript and assign to any entity
     - **[Distillery]**
         - Custom recipes
     - **[Kettle]**
@@ -362,6 +379,7 @@ jar in the resource packs folder.
   - **Brazier** - Custom Recipes
   - **Witch's Cauldron** - Custom Recipes (does not support Custom Rituals yet)
   - **Coven Quests** - Manage custom quests (requirements, goals, messages and more)
+  - **Creature Powers** - Manage Infernal Infusion creature powers, select which creatures have which combination of powers, remove existing ones and create brand new ones
   - **Rites** - Custom rites (item sacrifices, altar power, effect, coven requirement, custom requirements)
   - **Distillery** - Custom recipes
   - **Erosion Brew** - Manage which blocks are transformed (eroded) or deleted on impact

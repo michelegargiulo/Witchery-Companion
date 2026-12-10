@@ -1653,6 +1653,28 @@ public class ModConfig {
                 @Config.Name("Brew of Frost Item - Fix Ice Column Generation")
                 public static boolean itemFrostBrew_fixIceColumn = true;
 
+                @Config.Comment("If true, fixes Witch Hunter armor pieces counting their armor value twice: once in the armor bar " +
+                        "(and in the vanilla armor attribute) and a second time through Witchery's own protection. With the fix, " +
+                        "the protection comes exclusively from the armor value of the item (the vanilla armor attribute), so the " +
+                        "armor bar, the tooltip and the damage reduction agree, and tweaker mods that change the armor value " +
+                        "of an item (Material Changer, CraftTweaker, ...) work as expected")
+                @Config.Name("Witch Hunter Clothes - Fix Double Armor Count")
+                public static boolean hunterClothes_fixDoubleArmorCount = true;
+
+                @Config.Comment("Armor multiplier of Garlicked Witch Hunter armor (and Dawn Hunter armor) against vampires. " +
+                        "While being attacked by a vampire, each piece counts its armor value multiplied by this number. " +
+                        "1.0 disables the bonus. Default 2.5 (Witchery value). Needs 'Witch Hunter Clothes - Fix Double Armor Count' to work")
+                @Config.Name("Witch Hunter Clothes - Tweak Armor Multiplier vs Vampires")
+                @Config.RangeDouble(min = 1.0, max = 10.0)
+                public static double hunterClothes_tweakVampireArmorMultiplier = 2.5;
+
+                @Config.Comment("Armor multiplier of Silvered Witch Hunter armor (and Dawn Hunter armor) against werewolves. " +
+                        "While being attacked by a werewolf, each piece counts its armor value multiplied by this number. " +
+                        "1.0 disables the bonus. Default 2.5 (Witchery value). Needs 'Witch Hunter Clothes - Fix Double Armor Count' to work")
+                @Config.Name("Witch Hunter Clothes - Tweak Armor Multiplier vs Werewolves")
+                @Config.RangeDouble(min = 1.0, max = 10.0)
+                public static double hunterClothes_tweakWerewolfArmorMultiplier = 2.5;
+
                 @Config.Comment("If true, fixes the Huntsman's Spear having no attack speed attribute: it swung as fast as a bare hand, and its tooltip " +
                         "showed no attack speed. With the fix it gets the attack speed of the option 'Tweak Attack Speed' below. Tweaker mods (CraftTweaker, ...) can still change " +
                         "the attack speed of the item afterwards")
@@ -1679,6 +1701,15 @@ public class ModConfig {
                 @Config.Name("TaglockKit - Tweak Max Item Use Duration")
                 @Config.RangeInt(min = 1, max = 12000)
                 public static int taglockKit_tweakMaxItemUseDuration = 1200;
+
+                @Config.Comment("If true, fixes Vampire clothes counting their armor value twice (armor bar and damage reduction " +
+                        "were higher than the item's tooltip), and makes the metallic (upgraded) Vampire armor actually have " +
+                        "the armor value of iron armor, as Witchery intends, instead of that of leather armor. " +
+                        "With the fix, the protection comes exclusively from the armor value of the item (the vanilla armor " +
+                        "attribute), so tweaker mods that change the armor value of an item (Material Changer, CraftTweaker, ...) " +
+                        "work as expected")
+                @Config.Name("Vampire Clothes - Fix Double Armor Count")
+                public static boolean vampireClothes_fixDoubleArmorCount = true;
 
             }
 
