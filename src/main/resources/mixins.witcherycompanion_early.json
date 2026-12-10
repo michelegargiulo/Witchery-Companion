@@ -22,6 +22,7 @@
     "minecraft.entity.ai.EntityAIOpenDoorMixin",
     "minecraft.entity.player.EntityPlayerMixin",
     "minecraft.item.ItemStackMixin",
+    "minecraft.potion.PotionMixin",
     "minecraft.tileentity.TileEntityBedMixin",
     "minecraft.tileentity.TileEntityChestMixin",
     "minecraft.tileentity.TileEntityEnderChestMixin",

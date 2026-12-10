@@ -19,6 +19,10 @@ import com.smokeythebandicoot.witcherycompanion.patches.block.AltarDyePatch;
 import com.smokeythebandicoot.witcherycompanion.patches.block.BlockMandrakeCropPatch;
 import com.smokeythebandicoot.witcherycompanion.patches.common.CommonEventsPatch;
 import com.smokeythebandicoot.witcherycompanion.patches.entity.familiar.FamiliarPatches;
+import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.CreaturePowerEventHandler;
+import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.CreaturePowerTickHandler;
+import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.ExtendedCreaturePowers;
+import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.ScriptedAbilitySerializer;
 import com.smokeythebandicoot.witcherycompanion.patches.infusion.symbol.SymbolEffectPatch;
 import com.smokeythebandicoot.witcherycompanion.patches.triggerdispersal.TileEntityCursedTrigger;
 import com.smokeythebandicoot.witcherycompanion.utils.LootConditionKilledInSpiritWorld;
@@ -47,6 +51,13 @@ public class CommonProxy {
 
         if (ModConfig.PatchesConfiguration.InfusionTweaks.soulBrews_fixPersistency)
             MinecraftForge.EVENT_BUS.register(SymbolEffectPatch.INSTANCE);
+
+        if (ModConfig.PatchesConfiguration.InfusionTweaks.creaturePowers_tweakEnableApi ||
+                ModConfig.PatchesConfiguration.InfusionTweaks.creaturePowers_fixRemovedPower)
+            MinecraftForge.EVENT_BUS.register(CreaturePowerTickHandler.INSTANCE);
+
+        if (ModConfig.PatchesConfiguration.InfusionTweaks.creaturePowers_tweakEnableApi)
+            MinecraftForge.EVENT_BUS.register(CreaturePowerEventHandler.INSTANCE);
 
         if (ModConfig.PatchesConfiguration.RiteEffectsTweaks.PriorIncarnationTweaks.priorIncarnation_fixNbtNotRemoved)
             MinecraftForge.EVENT_BUS.register(CommonEventsPatch.INSTANCE);
@@ -80,6 +91,15 @@ public class CommonProxy {
     public void init(FMLInitializationEvent event) {
         // Reload configs
         ModConfig.ConfigSyncHandler.reloadConfig();
+
+        // Adds the ability type of the custom creature powers to the registry of W:R. After W:R filled it (its preInit)
+        if (ModConfig.PatchesConfiguration.InfusionTweaks.creaturePowers_tweakEnableApi) {
+            ScriptedAbilitySerializer.register();
+
+            // Before the scripts run (they run in postInit or later): what a script says about a creature wins over these
+            if (ModConfig.PatchesConfiguration.InfusionTweaks.creaturePowers_tweakExtendedPowers)
+                ExtendedCreaturePowers.register();
+        }
 
         // Init compats
         if (Loader.isModLoaded(Mods.JER) &&

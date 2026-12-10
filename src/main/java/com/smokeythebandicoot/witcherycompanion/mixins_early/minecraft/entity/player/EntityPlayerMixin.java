@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.smokeythebandicoot.witcherycompanion.api.vanillaaccessors.player.IEntityPlayerAccessor;
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig;
+import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.IntangibleEffect;
 import com.smokeythebandicoot.witcherycompanion.utils.Mods;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -11,6 +12,7 @@ import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.common.Loader;
 import net.msrandom.witchery.init.WitcheryPotionEffects;
+import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Dynamic;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -22,6 +24,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  Mixins:
  [Bugfix] Fix eyeHeight not scaling with Player height
+ [Integration] Creature Powers API: the player does not collide with blocks while it has the Intangible effect (Vex power)
  [Priority] After Aqua Acrobatics (1000). It cancels the event and patch is not executed
     if AA is installed. AA compat is added in other ways
  */
@@ -51,6 +54,16 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IEnt
 
     private EntityPlayerMixin(World worldIn) {
         super(worldIn);
+    }
+
+    /** Minecraft sets noClip from the spectator mode at the start of every update of the player, which would undo it: it is set
+     * again right after, on both sides because the client moves the player and the server checks the movement **/
+    @Inject(method = "onUpdate", remap = true, at = @At(value = "FIELD", opcode = Opcodes.PUTFIELD, shift = At.Shift.AFTER,
+            target = "Lnet/minecraft/entity/player/EntityPlayer;noClip:Z"))
+    private void witcherycompanion$intangibleNoClip(CallbackInfo ci) {
+        if (IntangibleEffect.isIntangible(this)) {
+            this.noClip = true;
+        }
     }
 
     /** This Mixin updates player size accounting for Resizing Potion and player transformation. This patch
