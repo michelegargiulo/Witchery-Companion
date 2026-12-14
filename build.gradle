@@ -9,7 +9,7 @@ plugins {
     id 'java-library'
     id 'maven-publish'
     id 'org.jetbrains.gradle.plugin.idea-ext' version '1.1.7'
-    id 'com.gtnewhorizons.retrofuturagradle' version '1.4.0'
+    id 'com.gtnewhorizons.retrofuturagradle' version '1.4.9'
     id 'com.matthewprenger.cursegradle' version '1.4.0' apply false
     id 'com.modrinth.minotaur' version '2.+' apply false
 }
@@ -118,40 +118,40 @@ repositories {
 dependencies {
 
     // Baubles
-    compileOnly rfg.deobf('curse.maven:baubles-227083:2518667')
+    implementation rfg.deobf('curse.maven:baubles-227083:2518667')
 
     // Code Chicken Lib
-    compileOnly rfg.deobf('curse.maven:codechickenlib-242818:2779848')
+    implementation rfg.deobf('curse.maven:codechickenlib-242818:2779848')
 
     // Cosmetic Armor Reworked
-    compileOnly rfg.deobf('curse.maven:cosmeticarmorreworked-237307:2937869')
+    implementation rfg.deobf('curse.maven:cosmeticarmorreworked-237307:2937869')
 
     // Had Enough Items
-    compileOnly rfg.deobf('curse.maven:hei-557549:5229422')
+    implementation rfg.deobf('curse.maven:hei-557549:5229422')
 
     // iChunUtil
-    compileOnly rfg.deobf('curse.maven:ichunutil-229060:2801262')
+    implementation rfg.deobf('curse.maven:ichunutil-229060:2801262')
 
     // Just Enough Resources
-    compileOnly rfg.deobf('curse.maven:jer-240630:4440935')
+    implementation rfg.deobf('curse.maven:jer-240630:4440935')
 
     // Morph
-    compileOnly rfg.deobf('curse.maven:morph-229080:2995522')
+    implementation rfg.deobf('curse.maven:morph-229080:2995522')
 
     // Thaumcraft
-    compileOnly rfg.deobf('curse.maven:thaumcraft-223628:2629023')
+    implementation rfg.deobf('curse.maven:thaumcraft-223628:2629023')
 
     // The One Probe
-    compileOnly rfg.deobf('curse.maven:theoneprobe-245211:2667280')
+    implementation rfg.deobf('curse.maven:theoneprobe-245211:2667280')
 
     // Mantle
-    compileOnly rfg.deobf("curse.maven:mantle-74924:2713386")
+    implementation rfg.deobf("curse.maven:mantle-74924:2713386")
 
     // Tinkers' Construct
-    compileOnly rfg.deobf("curse.maven:tinkers-construct-74072:2902483")
+    implementation rfg.deobf("curse.maven:tinkers-construct-74072:2902483")
 
     // Crafttweaker
-    compileOnly rfg.deobf('CraftTweaker2:CraftTweaker2-MC1120-Main:1.12-4.1.20.684')
+    implementation rfg.deobf('CraftTweaker2:CraftTweaker2-MC1120-Main:1.12-4.1.20.684')
 
     // Witchery: Resurrected
     implementation rfg.deobf(files('libs/WitcheryResurrected-1.12.2-0.5.2.4-forge-all.jar'))
@@ -368,6 +368,35 @@ tasks.register('prioritizeCoremods') {
         copy {
             from("run/mods")
             into("run/obfuscated/mods")
+        }
+    }
+}
+
+tasks.named('compilePatchedMcJava') {
+    doFirst {
+        def source = file(
+                'build/rfg/minecraft-src/java/net/minecraft/client/renderer/chunk/CompiledChunk.java'
+        )
+
+        if (!source.exists()) {
+            throw new GradleException("CompiledChunk.java not found!")
+        }
+
+        def contents = source.getText('UTF-8')
+
+        def original = 'protected void setLayerUsed(BlockRenderLayer layer)'
+        def replacement = 'public void setLayerUsed(BlockRenderLayer layer)'
+
+        if (contents.contains(original)) {
+            source.setText(
+                    contents.replace(original, replacement),
+                    'UTF-8'
+            )
+            println 'Applied CompiledChunk access fix.'
+        } else if (!contents.contains(replacement)) {
+            throw new GradleException(
+                    'Could not locate setLayerUsed in CompiledChunk.java!'
+            )
         }
     }
 }
