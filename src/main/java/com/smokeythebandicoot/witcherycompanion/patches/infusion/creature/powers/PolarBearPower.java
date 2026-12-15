@@ -22,14 +22,18 @@ public class PolarBearPower implements CreaturePowerHandler {
                 CreaturePowersTweaks.polarBear_strengthAmplifier));
     }
 
-    /** The movement of the player is decided by its client, so the boost is applied there (like the swim boost of Witchery) */
+    /**
+     * The movement of the player is decided by its client, so the boost is applied there. It adds a part of the acceleration
+     * that swimming gives, in the direction of the keys: the player is as controllable as without the power, and the top speed
+     * grows by the same part (1.3 is 30% faster). Multiplying the speed instead would make the player keep its momentum and
+     * barely react to the keys
+     */
     @Override
     public void onClientTick(CreaturePowerContext context) {
         EntityPlayer player = context.getPlayer();
         if (!player.isInWater() || (player.moveForward == 0 && player.moveStrafing == 0)) return;
-        double boost = CreaturePowersTweaks.polarBear_swimBoost;
-        player.motionX *= boost;
-        player.motionZ *= boost;
+        player.moveRelative(player.moveStrafing, 0.0F, player.moveForward,
+                PowerMath.SWIM_ACCELERATION * (float) (CreaturePowersTweaks.polarBear_swimBoost - 1.0));
     }
 
 }

@@ -53,6 +53,10 @@ public class CreaturePowerTickHandler {
             return;
         }
 
+        if (ModConfig.PatchesConfiguration.InfusionTweaks.creaturePowers_tweakUndeadBurnInSun) {
+            UndeadSunlight.tick(player, data);
+        }
+
         if (!CreaturePowerApi.isEnabled()) return;
         for (CreatureAbility ability : power.getAbilities()) {
             if (ability instanceof ScriptedCreatureAbility) {

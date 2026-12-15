@@ -5,13 +5,10 @@ import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerH
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.CreaturePowersTweaks;
 import com.smokeythebandicoot.witcherycompanion.WitcheryCompanion;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.ai.EntityAITasks;
 import net.minecraft.entity.monster.EntityEnderman;
 import net.minecraft.entity.monster.EntityEndermite;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
-
-import java.util.ArrayList;
 
 /**
  * Endermite: no Endermites appear when the player throws an Ender Pearl (see EndermiteEvents), and hitting an Enderman spawns
@@ -37,10 +34,7 @@ public class EndermitePower implements CreaturePowerHandler {
             // Spawned by a player: it disappears after a while, like the ones of the pearls
             endermite.setSpawnedByPlayer(true);
             // They hunt players by default, including this one: only the Enderman is the target
-            for (EntityAITasks.EntityAITaskEntry entry : new ArrayList<>(endermite.targetTasks.taskEntries)) {
-                endermite.targetTasks.removeTask(entry.action);
-            }
-            endermite.setAttackTarget(target);
+            PowerMobs.huntOnly(endermite, target);
             world.spawnEntity(endermite);
         }
     }

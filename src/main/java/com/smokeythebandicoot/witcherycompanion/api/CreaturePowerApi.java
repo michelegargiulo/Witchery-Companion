@@ -44,8 +44,11 @@ import java.util.regex.Pattern;
  * Custom powers win if an id is both. The map is keyed by the entity class, like the one of W:R: two entity ids with the
  * same class are the same creature, and subclasses are not matched (a Husk is not a Zombie).
  * <p>
- * <b>Timing.</b> Register powers and operations before the world loads (CraftTweaker scripts do). To change them later
- * call {@link #refresh()}. Everything here must be called from the main thread.
+ * <b>Timing and priority.</b> Register powers and operations before the world loads (CraftTweaker scripts do). To change them
+ * later call {@link #refresh()}. Everything here must be called from the main thread. There are two layers: the operations of
+ * {@link #associateDefault} (the defaults of a mod, such as the extended powers of W:C) are applied first, and the ones of
+ * {@link #associate}, {@link #replace} and {@link #remove} (scripts, other mods) after them, so a script always wins over a default,
+ * whichever of the two ran first.
  * <p>
  * <b>Stacking.</b> W:R adds the charges of a sacrifice to the ones the player has when both give the same power object.
  * Creatures associated with the same power share it, so sacrificing one after the other stacks the charges, like
@@ -58,6 +61,8 @@ public final class CreaturePowerApi {
     private static final Map<ResourceLocation, CreaturePowerDefinition> DEFINITIONS = new LinkedHashMap<>();
     /** One operation at most for each entity id: the last one registered wins */
     private static final Map<ResourceLocation, PowerOperations.Op<ResourceLocation>> OPERATIONS = new LinkedHashMap<>();
+    /** Same, for the defaults of a mod. Applied before OPERATIONS, so they can always be overridden */
+    private static final Map<ResourceLocation, PowerOperations.Op<ResourceLocation>> DEFAULT_OPERATIONS = new LinkedHashMap<>();
 
     /** The map of W:R as it was when it was last filled from the data, before the operations. Null until then */
     @Nullable
@@ -140,6 +145,16 @@ public final class CreaturePowerApi {
         associate(entityId, powerId);
     }
 
+    /**
+     * Same as {@link #associate}, for the default of a mod: it is applied before anything registered with {@link #associate},
+     * {@link #replace} or {@link #remove}, which always win, regardless of which was registered first
+     */
+    public static void associateDefault(ResourceLocation entityId, ResourceLocation powerId) {
+        DEFAULT_OPERATIONS.remove(entityId);
+        DEFAULT_OPERATIONS.put(entityId, new PowerOperations.Op<>(entityId, powerId));
+        iconOverrides = null;
+    }
+
     /** The creature does not give any power when sacrificed (the sacrifice fails, like with any creature without a power) */
     public static void remove(ResourceLocation entityId) {
         put(new PowerOperations.Op<ResourceLocation>(entityId, null));
@@ -158,9 +173,17 @@ public final class CreaturePowerApi {
         iconOverrides = null;
     }
 
-    /** The operations registered with this API, in the order they are applied */
+    /** The operations registered with this API (not the defaults), in the order they are applied */
     public static Collection<PowerOperations.Op<ResourceLocation>> getOperations() {
         return Collections.unmodifiableCollection(new ArrayList<>(OPERATIONS.values()));
+    }
+
+    /** All the operations in the order they are applied: the defaults first, then the other ones. For an entity that has both, only the last counts */
+    private static List<PowerOperations.Op<ResourceLocation>> allOperations() {
+        List<PowerOperations.Op<ResourceLocation>> all = new ArrayList<>(DEFAULT_OPERATIONS.size() + OPERATIONS.size());
+        all.addAll(DEFAULT_OPERATIONS.values());
+        all.addAll(OPERATIONS.values());
+        return all;
     }
 
     // ------------------------------------------------------------------------------------------ Queries (the map, by entity id)
@@ -188,6 +211,7 @@ public final class CreaturePowerApi {
     @Nullable
     public static ResourceLocation getPowerId(ResourceLocation entityId) {
         PowerOperations.Op<ResourceLocation> op = OPERATIONS.get(entityId);
+        if (op == null) op = DEFAULT_OPERATIONS.get(entityId);
         if (op != null) return op.getPowerId();
         return hasPower(entityId) ? entityId : null;
     }
@@ -257,7 +281,7 @@ public final class CreaturePowerApi {
             }
         };
 
-        problems.addAll(PowerOperations.apply(map, OPERATIONS.values(), keyOf, powerOf));
+        problems.addAll(PowerOperations.apply(map, allOperations(), keyOf, powerOf));
         for (String problem : problems) {
             WitcheryCompanion.logger.warn("Creature powers: {}", problem);
         }
@@ -307,7 +331,7 @@ public final class CreaturePowerApi {
      */
     @Nullable
     public static ResourceLocation getIconOverride(@Nullable ResourceLocation icon) {
-        if (icon == null || OPERATIONS.isEmpty() || !isEnabled()) return icon;
+        if (icon == null || (OPERATIONS.isEmpty() && DEFAULT_OPERATIONS.isEmpty()) || !isEnabled()) return icon;
         Map<ResourceLocation, ResourceLocation> overrides = iconOverrides;
         if (overrides == null) {
             overrides = buildIconOverrides();
@@ -319,8 +343,12 @@ public final class CreaturePowerApi {
 
     private static Map<ResourceLocation, ResourceLocation> buildIconOverrides() {
         Map<ResourceLocation, ResourceLocation> overrides = new HashMap<>();
-        for (PowerOperations.Op<ResourceLocation> op : OPERATIONS.values()) {
-            if (op.isRemoval()) continue;
+        for (PowerOperations.Op<ResourceLocation> op : allOperations()) {
+            if (op.isRemoval()) {
+                // A later removal of the creature also removes the icon that an earlier operation gave it
+                overrides.remove(creatureIcon(op.getEntityId()));
+                continue;
+            }
             ResourceLocation powerId = op.getPowerId();
             CreaturePowerDefinition definition = DEFINITIONS.get(powerId);
             ResourceLocation icon;
@@ -329,7 +357,9 @@ public final class CreaturePowerApi {
             } else {
                 icon = creatureIcon(powerId);
             }
+            // No icon of its own: the creature must not keep the one that an earlier operation gave it
             if (icon != null) overrides.put(creatureIcon(op.getEntityId()), icon);
+            else overrides.remove(creatureIcon(op.getEntityId()));
         }
         return overrides;
     }

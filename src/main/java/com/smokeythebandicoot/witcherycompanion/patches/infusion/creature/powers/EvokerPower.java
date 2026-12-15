@@ -45,7 +45,8 @@ public class EvokerPower implements CreaturePowerHandler {
         vex.onInitialSpawn(world.getDifficultyForLocation(spawn), null);
         vex.setBoundOrigin(player.getPosition());
         vex.setLimitedLife(CreaturePowersTweaks.evoker_vexLifetime);
-        vex.setAttackTarget(target);
+        // A Vex looks for the nearest player: it would attack its summoner
+        PowerMobs.huntOnly(vex, target);
         world.spawnEntity(vex);
     }
 

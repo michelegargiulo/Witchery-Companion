@@ -3,6 +3,9 @@ package com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.power
 /** The numbers and conditions of the extended creature powers that do not need Minecraft, so they can be tested alone */
 public final class PowerMath {
 
+    /** What Minecraft adds to the speed of a swimming player every tick, in the direction of the keys (blocks per tick) */
+    public static final float SWIM_ACCELERATION = 0.02F;
+
     /** Hunger points of a full hunger bar */
     public static final int FULL_HUNGER = 20;
 
@@ -28,6 +31,17 @@ public final class PowerMath {
     public static int shortenedDuration(int duration, double fraction) {
         double kept = 1.0 - Math.max(0.0, Math.min(1.0, fraction));
         return (int) Math.floor(duration * kept);
+    }
+
+    /**
+     * True if the sun burns. Same rules as W:R uses for vampires
+     * @param brightness light level where the creature is, 0 to 1
+     * @param roll a random number from 0 to 1: the chance grows with the brightness
+     * @param helmetProtects if a helmet stops the sun
+     */
+    public static boolean sunBurns(boolean daytime, float brightness, boolean inWater, float roll, boolean canSeeSky,
+                                   boolean wearsHelmet, boolean helmetProtects) {
+        return daytime && brightness > 0.5F && !inWater && roll < brightness - 0.45F && canSeeSky && !(wearsHelmet && helmetProtects);
     }
 
     /** True once every {@code interval} ticks (an interval below 1 counts as 1) */

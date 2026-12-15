@@ -1352,6 +1352,20 @@ public class ModConfig {
             @Config.RequiresMcRestart
             public static boolean creaturePowers_fixRemovedPower = true;
 
+            @Config.Comment("If true, a player that has the creature power of an undead creature (Zombie, Skeleton, Zombie Pigman, Husk, \n" +
+                    "Stray, Skeleton Horse...: any creature that Minecraft considers undead) burns in the sunlight. It is much slower than the \n" +
+                    "burning of the vampires: see 'Undead Sunlight' in 'Creature Powers Tweaks' for the rate")
+            @Config.Name("Creature Powers - Tweak Undead Burn In Sunlight")
+            @Config.RequiresMcRestart
+            public static boolean creaturePowers_tweakUndeadBurnInSun = false;
+
+            @Config.Comment("If true, an infusion is not removed when its energy runs out: a player with an infusion that needs more energy \n" +
+                    "than the player has fails, with the failure sound, but keeps the infusion and the creature power (with 0 energy, if that was \n" +
+                    "what was left). The Rite of Infusion Recharge recharges the current infusion, and the infusion rites replace it with another one. \n" +
+                    "Witchery removes the infusion in this case (the player is 'defused')")
+            @Config.Name("Infusion - Tweak Keep Infusion When Energy Runs Out")
+            public static boolean infusion_tweakKeepWhenEnergyRunsOut = false;
+
             @Config.Comment("If true, adds the extended creature powers of Witchery: Companion (Llama, Mule, Donkey, Vindicator, Skeleton \n" +
                     "Horse, Hobgoblin, Polar Bear, Parrot, Enderman, Evoker, Guardian, Zombie, Husk, Stray, Cave Spider, Shulker, \n" +
                     "Endermite, Vex) using the Creature Powers API. Scripts can \n" +
@@ -1388,7 +1402,7 @@ public class ModConfig {
                 @Config.RangeInt(min = 1, max = 72000)
                 public static int polarBear_effectDuration = 600;
 
-                @Config.Comment("Multiplier of the horizontal speed of a swimming player with the Polar Bear power, applied every tick like the swim boost of Witchery (which is 1.15)")
+                @Config.Comment("How much faster a player with the Polar Bear power swims: 1.3 is 30% faster. The player keeps its controls: it adds a part of the acceleration that swimming gives, in the direction of the keys")
                 @Config.Name("Polar Bear - Swim Boost")
                 @Config.RangeDouble(min = 1, max = 3)
                 public static double polarBear_swimBoost = 1.3;
@@ -1493,6 +1507,20 @@ public class ModConfig {
                 @Config.Name("Endermite - Charge Cost")
                 @Config.RangeInt(min = 0, max = 20)
                 public static int endermite_chargeCost = 1;
+
+                @Config.Comment("Ticks between the checks of the sunlight for a player that has an undead creature power (see 'Creature Powers - Tweak Undead Burn In Sunlight'). The vampires of Witchery are checked every 20 ticks")
+                @Config.Name("Undead Sunlight - Burn Interval")
+                @Config.RangeInt(min = 1, max = 24000)
+                public static int undeadSun_burnInterval = 200;
+
+                @Config.Comment("Seconds that the player burns each time the sun reaches it")
+                @Config.Name("Undead Sunlight - Fire Seconds")
+                @Config.RangeInt(min = 1, max = 60)
+                public static int undeadSun_fireSeconds = 2;
+
+                @Config.Comment("If true, a helmet protects the player from the sunlight. Vampires of Witchery are not protected by it")
+                @Config.Name("Undead Sunlight - Helmet Protects")
+                public static boolean undeadSun_helmetProtects = true;
 
                 @Config.Comment("Multiplier of the damage that a player with the Vex power takes")
                 @Config.Name("Vex - Damage Taken Multiplier")

@@ -1,11 +1,21 @@
 package com.smokeythebandicoot.witcherycompanion.mixins.witchery.rite.effect;
 
 import com.smokeythebandicoot.witcherycompanion.patches.rite.ForestationRites;
+import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
+import net.minecraft.item.EnumDyeColor;
+import net.minecraft.item.ItemDye;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import net.msrandom.witchery.block.WitcheryBlockSapling;
 import net.msrandom.witchery.rite.effect.RiteEffectForestation;
+import net.msrandom.witchery.util.MutableBlock;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
@@ -28,11 +38,35 @@ public abstract class RiteEffectForestationMixin {
         if (!ForestationRites.prepare(world, pos, state)) ci.cancel();
     }
 
-    /** Replaces the "is it a W:R sapling" check of the bone meal loop: the saplings of the additional rites also qualify */
-    @Redirect(method = "drawPixel", remap = false, at = @At(value = "INSTANCEOF", remap = false,
-            args = "class=net/msrandom/witchery/block/WitcheryBlockSapling"))
-    private boolean witcherycompanion$keepFertilizingConfiguredSaplings(Object block) {
-        return block instanceof net.msrandom.witchery.block.WitcheryBlockSapling || ForestationRites.growsWithBonemeal(block);
+    /**
+     * Makes forestation rites apply bonemeal to all plants, not only minecraft and witchery saplings,
+     * but also to the ones specified in config (for example, saplings from other mods).
+     * Also optimizes the loop avoiding the instantiation of a bonemeal itemstack at every iteration
+     */
+    @Inject(method = "drawPixel", remap = false, cancellable = true, at = @At(value = "INVOKE", ordinal = 0, shift = At.Shift.AFTER,
+            target = "Lnet/minecraft/item/ItemDye;applyBonemeal(Lnet/minecraft/item/ItemStack;Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;)Z"))
+    protected void witcherycompanion$fertilizeAnyGrowable(World world, BlockPos pos, IBlockState state, CallbackInfo ci) {
+        // Create bonemeal stack just once
+        ItemStack bonemeal = new ItemStack(Items.DYE, 1, EnumDyeColor.WHITE.getDyeDamage());
+
+        // Fertilize the plant 10 times
+        for (int count = 0; count < 10; count++) {
+            Block block = world.getBlockState(pos).getBlock();
+            if (!witcherycompanion$canBeFertilized(block)) {
+                break;
+            }
+            ItemDye.applyBonemeal(bonemeal, world, pos);
+        }
+
+        // Return early from the function to prevent the original loop from running
+        ci.cancel();
+    }
+
+    @Unique
+    private boolean witcherycompanion$canBeFertilized(Block block) {
+        return block == Blocks.SAPLING ||
+                block instanceof WitcheryBlockSapling ||
+                ForestationRites.growsWithBonemeal(block);
     }
 
 }

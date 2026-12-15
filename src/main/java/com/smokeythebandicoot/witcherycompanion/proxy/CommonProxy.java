@@ -53,7 +53,8 @@ public class CommonProxy {
             MinecraftForge.EVENT_BUS.register(SymbolEffectPatch.INSTANCE);
 
         if (ModConfig.PatchesConfiguration.InfusionTweaks.creaturePowers_tweakEnableApi ||
-                ModConfig.PatchesConfiguration.InfusionTweaks.creaturePowers_fixRemovedPower)
+                ModConfig.PatchesConfiguration.InfusionTweaks.creaturePowers_fixRemovedPower ||
+                ModConfig.PatchesConfiguration.InfusionTweaks.creaturePowers_tweakUndeadBurnInSun)
             MinecraftForge.EVENT_BUS.register(CreaturePowerTickHandler.INSTANCE);
 
         if (ModConfig.PatchesConfiguration.InfusionTweaks.creaturePowers_tweakEnableApi)

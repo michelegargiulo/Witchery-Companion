@@ -28,7 +28,7 @@ import java.util.List;
 /**
  * The extra creature powers of Witchery: Companion, built with the Creature Powers API like any other mod or script
  * would. They are registered before the scripts run, so a script can remove or replace any of them
- * (CreaturePowers.remove / associate). Every power that is not a copy of another one is the power of the data of W:R of
+ * (CreaturePowers.remove / associate): these are registered as defaults, which the operations of the API always override. Every power that is not a copy of another one is the power of the data of W:R of
  * a creature (its abilities) plus the handler of the power.
  */
 public final class ExtendedCreaturePowers {
@@ -44,11 +44,11 @@ public final class ExtendedCreaturePowers {
 
     public static void register() {
         // The same power of W:R as another creature: the very same power, so the charges of both stack
-        CreaturePowerApi.associate(id("minecraft:llama"), HORSE);
-        CreaturePowerApi.associate(id("minecraft:mule"), HORSE);
-        CreaturePowerApi.associate(id("minecraft:donkey"), HORSE);
+        CreaturePowerApi.associateDefault(id("minecraft:llama"), HORSE);
+        CreaturePowerApi.associateDefault(id("minecraft:mule"), HORSE);
+        CreaturePowerApi.associateDefault(id("minecraft:donkey"), HORSE);
         // The Zombie of the data of W:R, without what this mod adds to the Zombie
-        CreaturePowerApi.associate(id("minecraft:vindication_illager"), ZOMBIE);
+        CreaturePowerApi.associateDefault(id("minecraft:vindication_illager"), ZOMBIE);
 
         // Horse, and the lesser underwater respiration of the Skeleton (its other ability, shooting arrows, is not included)
         add("minecraft:skeleton_horse", new CreaturePowerDefinition(power("skeleton_horse"))
@@ -98,7 +98,7 @@ public final class ExtendedCreaturePowers {
             WitcheryCompanion.logger.error("Could not add the creature power {}: {}", definition.getId(), problems);
             return;
         }
-        CreaturePowerApi.associate(id(entityId), definition.getId());
+        CreaturePowerApi.associateDefault(id(entityId), definition.getId());
     }
 
     private static ResourceLocation power(String name) {
