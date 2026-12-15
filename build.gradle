@@ -117,46 +117,6 @@ repositories {
 
 dependencies {
 
-    // Baubles
-    implementation rfg.deobf('curse.maven:baubles-227083:2518667')
-
-    // Code Chicken Lib
-    implementation rfg.deobf('curse.maven:codechickenlib-242818:2779848')
-
-    // Cosmetic Armor Reworked
-    implementation rfg.deobf('curse.maven:cosmeticarmorreworked-237307:2937869')
-
-    // Had Enough Items
-    implementation rfg.deobf('curse.maven:hei-557549:5229422')
-
-    // iChunUtil
-    implementation rfg.deobf('curse.maven:ichunutil-229060:2801262')
-
-    // Just Enough Resources
-    implementation rfg.deobf('curse.maven:jer-240630:4440935')
-
-    // Morph
-    implementation rfg.deobf('curse.maven:morph-229080:2995522')
-
-    // Thaumcraft
-    implementation rfg.deobf('curse.maven:thaumcraft-223628:2629023')
-
-    // The One Probe
-    implementation rfg.deobf('curse.maven:theoneprobe-245211:2667280')
-
-    // Mantle
-    implementation rfg.deobf("curse.maven:mantle-74924:2713386")
-
-    // Tinkers' Construct
-    implementation rfg.deobf("curse.maven:tinkers-construct-74072:2902483")
-
-    // Crafttweaker
-    implementation rfg.deobf('CraftTweaker2:CraftTweaker2-MC1120-Main:1.12-4.1.20.684')
-
-    // Witchery: Resurrected
-    implementation rfg.deobf(files('libs/WitcheryResurrected-1.12.2-0.5.2.4-forge-all.jar'))
-
-
     if (propertyBool('use_modern_java_syntax')) {
         annotationProcessor 'com.github.bsideup.jabel:jabel-javac-plugin:1.0.0'
         // Workaround for https://github.com/bsideup/jabel/issues/174
