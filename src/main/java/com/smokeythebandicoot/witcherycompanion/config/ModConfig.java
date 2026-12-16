@@ -1370,6 +1370,10 @@ public class ModConfig {
                     @Config.Name("Donkey")
                     public static DonkeyTweaks donkey;
 
+                    @Config.Comment("Configuration for the Rabbit creature power")
+                    @Config.Name("Rabbit")
+                    public static RabbitTweaks rabbit;
+
                     @Config.Comment("Configuration for the Vindicator creature power")
                     @Config.Name("Vindicator")
                     public static VindicatorTweaks vindicator;
@@ -1494,6 +1498,37 @@ public class ModConfig {
                         @Config.Name("Enabled")
                         @Config.RequiresMcRestart
                         public static boolean donkey_enabled = false;
+
+                    }
+
+                    public static class RabbitTweaks {
+
+                        @Config.Comment("If true, the Rabbit gives a passive, partial fall damage negation and Jump Boost upon activation")
+                        @Config.Name("Enabled")
+                        @Config.RequiresMcRestart
+                        public static boolean rabbit_enabled = false;
+
+                        @Config.Comment("Amplifier of the Jump Boost effect that the Rabbit power gives when activated (1 is Haste II)")
+                        @Config.Name("Jump Boost Amplifier")
+                        @Config.RangeInt(min = 0, max = 10)
+                        public static int rabbit_jumpBoostAmplifier = 1;
+
+                        @Config.Comment("Ticks of the Jump Boost effect that the Rabbit power gives (300 are 15 seconds)")
+                        @Config.Name("Jump Boost Duration")
+                        @Config.RangeInt(min = 1, max = 72000)
+                        public static int rabbit_jumpBoostDuration = 500;
+
+                        @Config.Comment("How much energy per unit of fall damage is consumed from the Rabbit power passive ability")
+                        @Config.Name("Energy per Unit of Damage")
+                        @Config.RangeDouble(min = 0.01, max = 200.0)
+                        public static float rabbit_energyPerDamageUnit = 1.0f;
+
+                        @Config.Comment("How much fall damage the Rabbit power passive ability absorbs in percent. " +
+                                "0 = no damage is absorbed, 1 = all damage is absorbed. " +
+                                "Energy is only consumed for absorbed damage")
+                        @Config.Name("Absorbed Fall Damage Percent")
+                        @Config.RangeDouble(min = 0.0, max = 1.0)
+                        public static float rabbit_absorbedFallDamagePercent = 0.5f;
 
                     }
 

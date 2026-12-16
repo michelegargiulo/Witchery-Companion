@@ -6,20 +6,7 @@ import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CompositeHandl
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerDefinition;
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerHandler;
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks;
-import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.CaveSpiderPower;
-import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.DrownGuardPower;
-import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.EndermanPower;
-import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.EndermiteEvents;
-import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.EndermitePower;
-import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.EvokerPower;
-import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.HobgoblinPower;
-import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.HuntedMobsEvents;
-import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.HuskPower;
-import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.ParrotPower;
-import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.PolarBearPower;
-import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.ShulkerPower;
-import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.VexPower;
-import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.ZombiePower;
+import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.*;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.common.MinecraftForge;
 
@@ -62,6 +49,9 @@ public final class ExtendedCreaturePowers {
 
         if (CreaturePowersTweaks.PolarBearTweaks.polarBear_enabled)
             add("minecraft:polar_bear", new CreaturePowerDefinition(power("polar_bear")), new PolarBearPower());
+
+        if (CreaturePowersTweaks.RabbitTweaks.rabbit_enabled)
+            add("minecraft:rabbit", new CreaturePowerDefinition(power("rabbit")), new RabbitPower());
 
         // Only the passive ability of the Bat (flying): the other one is the night vision that the bat gives on activation
         if (CreaturePowersTweaks.ParrotTweaks.parrot_enabled)
