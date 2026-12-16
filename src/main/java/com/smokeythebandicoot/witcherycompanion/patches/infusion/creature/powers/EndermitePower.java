@@ -2,7 +2,7 @@ package com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.power
 
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerContext;
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerHandler;
-import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.CreaturePowersTweaks;
+import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks.EndermiteTweaks;
 import com.smokeythebandicoot.witcherycompanion.WitcheryCompanion;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.monster.EntityEnderman;
@@ -21,8 +21,8 @@ public class EndermitePower implements CreaturePowerHandler {
     @Override
     public void onAttack(CreaturePowerContext.Attack context) {
         EntityLivingBase target = context.getTarget();
-        int count = CreaturePowersTweaks.endermite_spawnCount;
-        int cost = CreaturePowersTweaks.endermite_chargeCost;
+        int count = EndermiteTweaks.endermite_spawnCount;
+        int cost = EndermiteTweaks.endermite_chargeCost;
         if (!(target instanceof EntityEnderman) || count <= 0 || !context.hasCharges(cost)) return;
 
         context.consumeCharges(cost);
@@ -34,7 +34,7 @@ public class EndermitePower implements CreaturePowerHandler {
             // Spawned by a player: it disappears after a while, like the ones of the pearls
             endermite.setSpawnedByPlayer(true);
             // They hunt players by default, including this one: only the Enderman is the target
-            PowerMobs.huntOnly(endermite, target);
+            PowerMobs.huntOnly(endermite, target, EndermiteTweaks.endermite_huntLifetime);
             world.spawnEntity(endermite);
         }
     }

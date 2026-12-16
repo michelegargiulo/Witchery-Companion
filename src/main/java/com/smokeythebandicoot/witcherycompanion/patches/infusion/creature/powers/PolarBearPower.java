@@ -2,7 +2,7 @@ package com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.power
 
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerContext;
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerHandler;
-import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.CreaturePowersTweaks;
+import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks.PolarBearTweaks;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.MobEffects;
 import net.minecraft.potion.PotionEffect;
@@ -16,10 +16,10 @@ public class PolarBearPower implements CreaturePowerHandler {
     @Override
     public void onActivate(CreaturePowerContext.Activation context) {
         EntityPlayer player = context.getPlayer();
-        player.addPotionEffect(new PotionEffect(MobEffects.WATER_BREATHING, CreaturePowersTweaks.polarBear_effectDuration,
-                CreaturePowersTweaks.polarBear_waterBreathingAmplifier));
-        player.addPotionEffect(new PotionEffect(MobEffects.STRENGTH, CreaturePowersTweaks.polarBear_effectDuration,
-                CreaturePowersTweaks.polarBear_strengthAmplifier));
+        player.addPotionEffect(new PotionEffect(MobEffects.WATER_BREATHING, PolarBearTweaks.polarBear_effectDuration,
+                PolarBearTweaks.polarBear_waterBreathingAmplifier));
+        player.addPotionEffect(new PotionEffect(MobEffects.STRENGTH, PolarBearTweaks.polarBear_effectDuration,
+                PolarBearTweaks.polarBear_strengthAmplifier));
     }
 
     /**
@@ -33,7 +33,7 @@ public class PolarBearPower implements CreaturePowerHandler {
         EntityPlayer player = context.getPlayer();
         if (!player.isInWater() || (player.moveForward == 0 && player.moveStrafing == 0)) return;
         player.moveRelative(player.moveStrafing, 0.0F, player.moveForward,
-                PowerMath.SWIM_ACCELERATION * (float) (CreaturePowersTweaks.polarBear_swimBoost - 1.0));
+                PowerMath.SWIM_ACCELERATION * (float) (PolarBearTweaks.polarBear_swimBoost - 1.0));
     }
 
 }

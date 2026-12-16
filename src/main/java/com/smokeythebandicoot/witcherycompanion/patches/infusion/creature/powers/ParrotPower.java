@@ -2,7 +2,6 @@ package com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.power
 
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerContext;
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerHandler;
-import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.CreaturePowersTweaks;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.SoundEvents;
 import net.minecraft.util.SoundCategory;

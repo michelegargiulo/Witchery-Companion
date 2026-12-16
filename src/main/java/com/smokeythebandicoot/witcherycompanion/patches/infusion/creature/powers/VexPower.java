@@ -2,7 +2,7 @@ package com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.power
 
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerContext;
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerHandler;
-import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.CreaturePowersTweaks;
+import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks.VexTweaks;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.potion.PotionEffect;
 
@@ -24,18 +24,18 @@ public class VexPower implements CreaturePowerHandler {
 
     @Override
     public void onActivate(CreaturePowerContext.Activation context) {
-        Intangibility.begin(context.getPlayer(), CreaturePowersTweaks.vex_phaseDuration);
+        Intangibility.begin(context.getPlayer(), VexTweaks.vex_phaseDuration);
         context.consumeInfusionEnergy(context.getInfusionEnergy());
     }
 
     @Override
     public void onHurt(CreaturePowerContext.Hurt context) {
-        context.getEvent().setAmount((float) (context.getEvent().getAmount() * CreaturePowersTweaks.vex_damageTakenMultiplier));
+        context.getEvent().setAmount((float) (context.getEvent().getAmount() * VexTweaks.vex_damageTakenMultiplier));
     }
 
     @Override
     public void onAttack(CreaturePowerContext.Attack context) {
-        context.getEvent().setAmount((float) (context.getEvent().getAmount() * CreaturePowersTweaks.vex_damageGivenMultiplier));
+        context.getEvent().setAmount((float) (context.getEvent().getAmount() * VexTweaks.vex_damageGivenMultiplier));
     }
 
     private static boolean hasNegativeEffect(EntityPlayer player) {

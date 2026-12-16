@@ -135,7 +135,6 @@ public class ModConfig {
             @Config.Name("Others")
             public static OtherBrewTweaks others;
 
-
             @Config.Comment("Needs to be enabled for some Brew Patches to work. Enabled for extended flexibility on when certain" +
                     "brews should be applied")
             @Config.Name("Common - Extend Flexibility")
@@ -315,7 +314,6 @@ public class ModConfig {
             @Config.Comment("Configuration for patches related to other devices (Spinning Wheel, Poppet Shelf, etc.)")
             @Config.Name("Other Devices Tweaks")
             public static OtherDevicesTweaks otherDevices;
-
 
             @Config.Comment("Fix Alder Door rendering when disguised, as the rendering of the door does not reflect its state " +
                     "(for example it renders open while it is closed, etc.)")
@@ -791,7 +789,6 @@ public class ModConfig {
             @Config.Comment("Configuration for patches related to Torment Dimension")
             @Config.Name("Torment Dimension Tweaks")
             public static TormentDimensionTweaks torment;
-
 
             @Config.Comment("Specify a list of Dimension IDs where circle magic (rituals started from Circle Glyphs) is " +
                     "disabled, like Witchery already does for the Spirit World. Players get the same 'circle magic is being " +
@@ -1311,10 +1308,9 @@ public class ModConfig {
             @Config.Name("Overworld Infusion Tweaks")
             public static OverworldInfusionTweaks overworldInfusionTweaks;
 
-            @Config.Comment("Configuration for the numbers of the extended creature powers")
-            @Config.Name("Creature Powers Tweaks")
-            public static CreaturePowersTweaks creaturePowers;
-
+            @Config.Comment("Configuration for patches related to the Infernal (Nether) Infusion")
+            @Config.Name("Infernal Infusion Tweaks")
+            public static InfernalInfusionTweaks infernalInfusionTweaks;
 
             @Config.Comment("Fix Soul Infusions progress reset when player dies")
             @Config.Name("Soul Brews - Fix Persistency After Death")
@@ -1337,28 +1333,6 @@ public class ModConfig {
             @Config.Name("Infusion Creature Energy Bar - Offset Y")
             public static float infusion_tweakCreatureBarOffsetY = 0;
 
-            @Config.Comment("If true, enables the Creature Powers API: the creature powers of the Infernal (Nether) infusion \n" +
-                    "can be given to other creatures (like the ones of other mods), removed or replaced, and custom powers \n" +
-                    "can be registered, by other mods or by CraftTweaker. It adds a server tick for the abilities of the custom \n" +
-                    "powers. Does nothing by itself: without CraftTweaker scripts or mods that use it, nothing changes")
-            @Config.Name("Creature Powers - Tweak Enable API")
-            @Config.RequiresMcRestart
-            public static boolean creaturePowers_tweakEnableApi = true;
-
-            @Config.Comment("If true, a player that has the creature power of a creature that no longer gives one behaves as if \n" +
-                    "they never got it. It happens when the power was removed or replaced with the Creature Powers API, or when the \n" +
-                    "mod of the creature was removed. The power is dropped, instead of causing errors when the player data is loaded")
-            @Config.Name("Creature Powers - Fix Removed Power")
-            @Config.RequiresMcRestart
-            public static boolean creaturePowers_fixRemovedPower = true;
-
-            @Config.Comment("If true, a player that has the creature power of an undead creature (Zombie, Skeleton, Zombie Pigman, Husk, \n" +
-                    "Stray, Skeleton Horse...: any creature that Minecraft considers undead) burns in the sunlight. It is much slower than the \n" +
-                    "burning of the vampires: see 'Undead Sunlight' in 'Creature Powers Tweaks' for the rate")
-            @Config.Name("Creature Powers - Tweak Undead Burn In Sunlight")
-            @Config.RequiresMcRestart
-            public static boolean creaturePowers_tweakUndeadBurnInSun = false;
-
             @Config.Comment("If true, an infusion is not removed when its energy runs out: a player with an infusion that needs more energy \n" +
                     "than the player has fails, with the failure sound, but keeps the infusion and the creature power (with 0 energy, if that was \n" +
                     "what was left). The Rite of Infusion Recharge recharges the current infusion, and the infusion rites replace it with another one. \n" +
@@ -1366,180 +1340,453 @@ public class ModConfig {
             @Config.Name("Infusion - Tweak Keep Infusion When Energy Runs Out")
             public static boolean infusion_tweakKeepWhenEnergyRunsOut = false;
 
-            @Config.Comment("If true, adds the extended creature powers of Witchery: Companion (Llama, Mule, Donkey, Vindicator, Skeleton \n" +
-                    "Horse, Hobgoblin, Polar Bear, Parrot, Enderman, Evoker, Guardian, Zombie, Husk, Stray, Cave Spider, Shulker, \n" +
-                    "Endermite, Vex) using the Creature Powers API. Scripts can \n" +
-                    "remove or replace any of them. NOTE: Requires 'Creature Powers - Tweak Enable API' to be enabled")
-            @Config.Name("Creature Powers - Tweak Extended Powers")
-            @Config.RequiresMcRestart
-            public static boolean creaturePowers_tweakExtendedPowers = false;
+            @Config.Comment("If true, the Infusion Energy Bar is still drawn, empty, when the infusion has no energy left (Witchery hides it). \n" +
+                    "Useful with 'Infusion - Tweak Keep Infusion When Energy Runs Out', so that the player sees that it still has an infusion")
+            @Config.Name("Infusion Energy Bar - Tweak Draw When Empty")
+            public static boolean infusion_tweakDrawEmptyEnergyBar = true;
 
+            @Config.Comment("Only if 'Infusion Energy Bar - Tweak Draw When Empty' is false: also hides the Creature Power Energy Bar (the charges) \n" +
+                    "while the infusion has no energy, so that recharging the infusion makes both bars appear again")
+            @Config.Name("Infusion Creature Energy Bar - Tweak Hide When No Energy")
+            public static boolean infusion_tweakHideCreatureBarWithoutEnergy = false;
 
-            public static class CreaturePowersTweaks {
+            public static class InfernalInfusionTweaks {
 
-                @Config.Comment("Amplifier of the Haste effect that the Hobgoblin power gives when activated (1 is Haste II)")
-                @Config.Name("Hobgoblin - Haste Amplifier")
-                @Config.RangeInt(min = 0, max = 10)
-                public static int hobgoblin_hasteAmplifier = 1;
+                @Config.Comment("Configuration for the creature powers of the Infernal infusion: the API, and the extended powers of Witchery: Companion with the numbers of each")
+                @Config.Name("Creature Powers Tweaks")
+                public static CreaturePowersTweaks creaturePowers;
 
-                @Config.Comment("Ticks of the Haste effect that the Hobgoblin power gives (300 are 15 seconds)")
-                @Config.Name("Hobgoblin - Haste Duration")
-                @Config.RangeInt(min = 1, max = 72000)
-                public static int hobgoblin_hasteDuration = 300;
+                public static class CreaturePowersTweaks {
 
-                @Config.Comment("Amplifier of the Water Breathing effect that the Polar Bear power gives when activated")
-                @Config.Name("Polar Bear - Water Breathing Amplifier")
-                @Config.RangeInt(min = 0, max = 10)
-                public static int polarBear_waterBreathingAmplifier = 0;
+                    @Config.Comment("Configuration for the Llama creature power")
+                    @Config.Name("Llama")
+                    public static LlamaTweaks llama;
 
-                @Config.Comment("Amplifier of the Strength effect that the Polar Bear power gives when activated (1 is Strength II)")
-                @Config.Name("Polar Bear - Strength Amplifier")
-                @Config.RangeInt(min = 0, max = 10)
-                public static int polarBear_strengthAmplifier = 1;
+                    @Config.Comment("Configuration for the Mule creature power")
+                    @Config.Name("Mule")
+                    public static MuleTweaks mule;
 
-                @Config.Comment("Ticks of the effects that the Polar Bear power gives when activated (600 are 30 seconds)")
-                @Config.Name("Polar Bear - Effects Duration")
-                @Config.RangeInt(min = 1, max = 72000)
-                public static int polarBear_effectDuration = 600;
+                    @Config.Comment("Configuration for the Donkey creature power")
+                    @Config.Name("Donkey")
+                    public static DonkeyTweaks donkey;
 
-                @Config.Comment("How much faster a player with the Polar Bear power swims: 1.3 is 30% faster. The player keeps its controls: it adds a part of the acceleration that swimming gives, in the direction of the keys")
-                @Config.Name("Polar Bear - Swim Boost")
-                @Config.RangeDouble(min = 1, max = 3)
-                public static double polarBear_swimBoost = 1.3;
+                    @Config.Comment("Configuration for the Vindicator creature power")
+                    @Config.Name("Vindicator")
+                    public static VindicatorTweaks vindicator;
 
-                @Config.Comment("Infusion energy that the Husk power spends for each point of hunger that it refills")
-                @Config.Name("Husk - Infusion Per Hunger Point")
-                @Config.RangeInt(min = 0, max = 100)
-                public static int husk_infusionPerHungerPoint = 1;
+                    @Config.Comment("Configuration for the Skeleton Horse creature power")
+                    @Config.Name("Skeleton Horse")
+                    public static SkeletonHorseTweaks skeletonHorse;
 
-                @Config.Comment("Ticks between the hits of the Enderman power when the player is in water, or in the rain or snow")
-                @Config.Name("Enderman - Damage Interval")
-                @Config.RangeInt(min = 1, max = 200)
-                public static int enderman_damageInterval = 10;
+                    @Config.Comment("Configuration for the Hobgoblin creature power")
+                    @Config.Name("Hobgoblin")
+                    public static HobgoblinTweaks hobgoblin;
 
-                @Config.Comment("Damage of each hit of the Enderman power when the player is in water, or in the rain or snow")
-                @Config.Name("Enderman - Damage")
-                @Config.RangeDouble(min = 0, max = 100)
-                public static double enderman_damage = 1.0;
+                    @Config.Comment("Configuration for the Polar Bear creature power")
+                    @Config.Name("Polar Bear")
+                    public static PolarBearTweaks polarBear;
 
-                @Config.Comment("Infusion energy that the Evoker power spends for each Vex it summons, on top of what any activation costs")
-                @Config.Name("Evoker - Infusion Cost")
-                @Config.RangeInt(min = 0, max = 1000)
-                public static int evoker_infusionCost = 10;
+                    @Config.Comment("Configuration for the Parrot creature power")
+                    @Config.Name("Parrot")
+                    public static ParrotTweaks parrot;
 
-                @Config.Comment("Ticks that a Vex summoned with the Evoker power lives")
-                @Config.Name("Evoker - Vex Lifetime")
-                @Config.RangeInt(min = 20, max = 72000)
-                public static int evoker_vexLifetime = 600;
+                    @Config.Comment("Configuration for the Enderman creature power")
+                    @Config.Name("Enderman")
+                    public static EndermanTweaks enderman;
 
-                @Config.Comment("Creature charges that the Guardian and Stray powers spend to restore the air of the player when it runs out")
-                @Config.Name("Guardian - Charge Cost")
-                @Config.RangeInt(min = 0, max = 20)
-                public static int guardian_chargeCost = 1;
+                    @Config.Comment("Configuration for the Evoker creature power")
+                    @Config.Name("Evoker")
+                    public static EvokerTweaks evoker;
 
-                @Config.Comment("Infusion energy that the Guardian and Stray powers spend to restore the air of the player when it runs out")
-                @Config.Name("Guardian - Infusion Cost")
-                @Config.RangeInt(min = 0, max = 1000)
-                public static int guardian_infusionCost = 5;
+                    @Config.Comment("Configuration for the Guardian creature power")
+                    @Config.Name("Guardian")
+                    public static GuardianTweaks guardian;
 
-                @Config.Comment("Air (in ticks, 300 is a full bar) that the Guardian and Stray powers restore")
-                @Config.Name("Guardian - Air Restored")
-                @Config.RangeInt(min = 1, max = 300)
-                public static int guardian_airRestored = 300;
+                    @Config.Comment("Configuration for the Zombie creature power")
+                    @Config.Name("Zombie")
+                    public static ZombieTweaks zombie;
 
-                @Config.Comment("Charges that sacrificing a Stray gives (a Zombie gives 10)")
-                @Config.Name("Stray - Sacrifice Charges")
-                @Config.RequiresMcRestart
-                @Config.RangeInt(min = 1, max = 20)
-                public static int stray_sacrificeCharges = 5;
+                    @Config.Comment("Configuration for the Husk creature power")
+                    @Config.Name("Husk")
+                    public static HuskTweaks husk;
 
-                @Config.Comment("Infusion energy that the Zombie power drains for each health point that Regeneration, Poison or Instant Health move. It also applies to the Husk and the Stray")
-                @Config.Name("Zombie - Infusion Per Health Point")
-                @Config.RangeDouble(min = 0, max = 100)
-                public static double zombie_infusionPerHealthPoint = 1.0;
+                    @Config.Comment("Configuration for the Stray creature power")
+                    @Config.Name("Stray")
+                    public static StrayTweaks stray;
 
-                @Config.Comment("Chance (0 to 1) that a creature hit by a player with the Cave Spider power is poisoned (or healed, if undead)")
-                @Config.Name("Cave Spider - Poison Chance")
-                @Config.RangeDouble(min = 0, max = 1)
-                public static double caveSpider_poisonChance = 0.1;
+                    @Config.Comment("Configuration for the Cave Spider creature power")
+                    @Config.Name("Cave Spider")
+                    public static CaveSpiderTweaks caveSpider;
 
-                @Config.Comment("Ticks of the Poison that the Cave Spider power gives (100 are 5 seconds)")
-                @Config.Name("Cave Spider - Poison Duration")
-                @Config.RangeInt(min = 1, max = 72000)
-                public static int caveSpider_poisonDuration = 100;
+                    @Config.Comment("Configuration for the Shulker creature power")
+                    @Config.Name("Shulker")
+                    public static ShulkerTweaks shulker;
 
-                @Config.Comment("Amplifier of the Poison that the Cave Spider power gives (0 is Poison I)")
-                @Config.Name("Cave Spider - Poison Amplifier")
-                @Config.RangeInt(min = 0, max = 10)
-                public static int caveSpider_poisonAmplifier = 0;
+                    @Config.Comment("Configuration for the Endermite creature power")
+                    @Config.Name("Endermite")
+                    public static EndermiteTweaks endermite;
 
-                @Config.Comment("Health points that the Cave Spider power gives to an undead creature that it would have poisoned: undead cannot be poisoned in Minecraft. 4 is what Poison I does in 5 seconds")
-                @Config.Name("Cave Spider - Undead Heal")
-                @Config.RangeDouble(min = 0, max = 100)
-                public static double caveSpider_undeadHeal = 4.0;
+                    @Config.Comment("Configuration for the Vex creature power")
+                    @Config.Name("Vex")
+                    public static VexTweaks vex;
 
-                @Config.Comment("Fraction (0 to 1) of the duration that the Cave Spider power removes from every Poison effect applied to the player")
-                @Config.Name("Cave Spider - Poison Resistance")
-                @Config.RangeDouble(min = 0, max = 1)
-                public static double caveSpider_poisonResistance = 0.2;
+                    @Config.Comment("If true, enables the Creature Powers API: the creature powers of the Infernal (Nether) infusion \n" +
+                            "can be given to other creatures (like the ones of other mods), removed or replaced, and custom powers \n" +
+                            "can be registered, by other mods or by CraftTweaker. It adds a server tick for the abilities of the custom \n" +
+                            "powers. Does nothing by itself: without CraftTweaker scripts or mods that use it, nothing changes")
+                    @Config.Name("Creature Powers - Tweak Enable API")
+                    @Config.RequiresMcRestart
+                    public static boolean creaturePowers_tweakEnableApi = true;
 
-                @Config.Comment("Infusion energy that the Cave Spider power spends each time it shortens a Poison effect. Without it, the effect is not shortened")
-                @Config.Name("Cave Spider - Poison Resistance Infusion Cost")
-                @Config.RangeInt(min = 0, max = 100)
-                public static int caveSpider_poisonResistanceInfusionCost = 1;
+                    @Config.Comment("If true, a player that has the creature power of a creature that no longer gives one behaves as if \n" +
+                            "they never got it. It happens when the power was removed or replaced with the Creature Powers API, or when the \n" +
+                            "mod of the creature was removed. The power is dropped, instead of causing errors when the player data is loaded")
+                    @Config.Name("Creature Powers - Fix Removed Power")
+                    @Config.RequiresMcRestart
+                    public static boolean creaturePowers_fixRemovedPower = true;
 
-                @Config.Comment("Amplifier of the Levitation effect that the Shulker power gives while the Witch's Hand is held")
-                @Config.Name("Shulker - Levitation Amplifier")
-                @Config.RangeInt(min = 0, max = 10)
-                public static int shulker_levitationAmplifier = 0;
+                    @Config.Comment("If true, a player that has the creature power of an undead creature (Zombie, Skeleton, Zombie Pigman, Husk, \n" +
+                            "Stray, Skeleton Horse...: any creature that Minecraft considers undead) burns in the sunlight. It is much slower than the \n" +
+                            "burning of the vampires: see 'Undead Sunlight' in 'Creature Powers Tweaks' for the rate")
+                    @Config.Name("Creature Powers - Tweak Undead Burn In Sunlight")
+                    @Config.RequiresMcRestart
+                    public static boolean creaturePowers_tweakUndeadBurnInSun = false;
 
-                @Config.Comment("Multiplier of the movement input of the player while levitating with the Shulker power. 0.3 is the same as sneaking")
-                @Config.Name("Shulker - Movement Multiplier")
-                @Config.RangeDouble(min = 0, max = 1)
-                public static double shulker_movementMultiplier = 0.3;
+                    @Config.Comment("Ticks between the checks of the sunlight for a player that has an undead creature power (see 'Creature Powers - Tweak Undead Burn In Sunlight'). The vampires of Witchery are checked every 20 ticks")
+                    @Config.Name("Undead Sunlight - Burn Interval")
+                    @Config.RangeInt(min = 1, max = 24000)
+                    public static int undeadSun_burnInterval = 200;
 
-                @Config.Comment("Endermites that are spawned when a player with the Endermite power hits an Enderman")
-                @Config.Name("Endermite - Spawn Count")
-                @Config.RangeInt(min = 0, max = 20)
-                public static int endermite_spawnCount = 3;
+                    @Config.Comment("Seconds that the player burns each time the sun reaches it")
+                    @Config.Name("Undead Sunlight - Fire Seconds")
+                    @Config.RangeInt(min = 1, max = 60)
+                    public static int undeadSun_fireSeconds = 2;
 
-                @Config.Comment("Creature charges that the Endermite power spends when it spawns Endermites")
-                @Config.Name("Endermite - Charge Cost")
-                @Config.RangeInt(min = 0, max = 20)
-                public static int endermite_chargeCost = 1;
+                    @Config.Comment("If true, a helmet protects the player from the sunlight. Vampires of Witchery are not protected by it")
+                    @Config.Name("Undead Sunlight - Helmet Protects")
+                    public static boolean undeadSun_helmetProtects = true;
 
-                @Config.Comment("Ticks between the checks of the sunlight for a player that has an undead creature power (see 'Creature Powers - Tweak Undead Burn In Sunlight'). The vampires of Witchery are checked every 20 ticks")
-                @Config.Name("Undead Sunlight - Burn Interval")
-                @Config.RangeInt(min = 1, max = 24000)
-                public static int undeadSun_burnInterval = 200;
+                    @Config.Comment("If true, a creature of the golem family (the Shulker, for example) that has a creature power can be enslaved and sacrificed. Witchery does not allow any golem to be enslaved. Needs the Creature Powers API")
+                    @Config.Name("Creature Powers - Tweak Enslave Golems With A Power")
+                    public static boolean creaturePowers_tweakEnslaveGolemsWithPower = true;
 
-                @Config.Comment("Seconds that the player burns each time the sun reaches it")
-                @Config.Name("Undead Sunlight - Fire Seconds")
-                @Config.RangeInt(min = 1, max = 60)
-                public static int undeadSun_fireSeconds = 2;
+                    public static class LlamaTweaks {
 
-                @Config.Comment("If true, a helmet protects the player from the sunlight. Vampires of Witchery are not protected by it")
-                @Config.Name("Undead Sunlight - Helmet Protects")
-                public static boolean undeadSun_helmetProtects = true;
+                        @Config.Comment("If true, the Llama gives the same creature power as the Horse. Scripts can still remove or replace it")
+                        @Config.Name("Enabled")
+                        @Config.RequiresMcRestart
+                        public static boolean llama_enabled = false;
 
-                @Config.Comment("Multiplier of the damage that a player with the Vex power takes")
-                @Config.Name("Vex - Damage Taken Multiplier")
-                @Config.RangeDouble(min = 0, max = 100)
-                public static double vex_damageTakenMultiplier = 2.0;
+                    }
 
-                @Config.Comment("Multiplier of the damage that a player with the Vex power deals")
-                @Config.Name("Vex - Damage Given Multiplier")
-                @Config.RangeDouble(min = 0, max = 100)
-                public static double vex_damageGivenMultiplier = 2.0;
+                    public static class MuleTweaks {
 
-                @Config.Comment("Ticks that the player is intangible when activating the Vex power (60 are 3 seconds)")
-                @Config.Name("Vex - Phase Duration")
-                @Config.RangeInt(min = 1, max = 72000)
-                public static int vex_phaseDuration = 60;
+                        @Config.Comment("If true, the Mule gives the same creature power as the Horse. Scripts can still remove or replace it")
+                        @Config.Name("Enabled")
+                        @Config.RequiresMcRestart
+                        public static boolean mule_enabled = false;
 
-                @Config.Comment("If true, the player always goes back to where the power was activated when it ends. If false, only if the player ended inside blocks")
-                @Config.Name("Vex - Always Return")
-                public static boolean vex_alwaysReturn = false;
+                    }
+
+                    public static class DonkeyTweaks {
+
+                        @Config.Comment("If true, the Donkey gives the same creature power as the Horse. Scripts can still remove or replace it")
+                        @Config.Name("Enabled")
+                        @Config.RequiresMcRestart
+                        public static boolean donkey_enabled = false;
+
+                    }
+
+                    public static class VindicatorTweaks {
+
+                        @Config.Comment("If true, the Vindicator gives the Zombie power of Witchery, without what this mod adds to the Zombie. Scripts can still remove or replace it")
+                        @Config.Name("Enabled")
+                        @Config.RequiresMcRestart
+                        public static boolean vindicator_enabled = false;
+
+                    }
+
+                    public static class SkeletonHorseTweaks {
+
+                        @Config.Comment("If true, the Skeleton Horse gives the power of the Horse and the lesser underwater respiration of the Skeleton. Scripts can still remove or replace it")
+                        @Config.Name("Enabled")
+                        @Config.RequiresMcRestart
+                        public static boolean skeletonHorse_enabled = false;
+
+                    }
+
+                    public static class HobgoblinTweaks {
+
+                        @Config.Comment("If true, the Hobgoblin gives a creature power: activating it gives Haste. Scripts can still remove or replace it")
+                        @Config.Name("Enabled")
+                        @Config.RequiresMcRestart
+                        public static boolean hobgoblin_enabled = false;
+
+                        @Config.Comment("Amplifier of the Haste effect that the Hobgoblin power gives when activated (1 is Haste II)")
+                        @Config.Name("Haste Amplifier")
+                        @Config.RangeInt(min = 0, max = 10)
+                        public static int hobgoblin_hasteAmplifier = 1;
+
+                        @Config.Comment("Ticks of the Haste effect that the Hobgoblin power gives (300 are 15 seconds)")
+                        @Config.Name("Haste Duration")
+                        @Config.RangeInt(min = 1, max = 72000)
+                        public static int hobgoblin_hasteDuration = 300;
+
+                    }
+
+                    public static class PolarBearTweaks {
+
+                        @Config.Comment("If true, the Polar Bear gives a creature power: Water Breathing and Strength when activated, and a faster swim. Scripts can still remove or replace it")
+                        @Config.Name("Enabled")
+                        @Config.RequiresMcRestart
+                        public static boolean polarBear_enabled = false;
+
+                        @Config.Comment("Amplifier of the Water Breathing effect that the Polar Bear power gives when activated")
+                        @Config.Name("Water Breathing Amplifier")
+                        @Config.RangeInt(min = 0, max = 10)
+                        public static int polarBear_waterBreathingAmplifier = 0;
+
+                        @Config.Comment("Amplifier of the Strength effect that the Polar Bear power gives when activated (1 is Strength II)")
+                        @Config.Name("Strength Amplifier")
+                        @Config.RangeInt(min = 0, max = 10)
+                        public static int polarBear_strengthAmplifier = 1;
+
+                        @Config.Comment("Ticks of the effects that the Polar Bear power gives when activated (600 are 30 seconds)")
+                        @Config.Name("Effects Duration")
+                        @Config.RangeInt(min = 1, max = 72000)
+                        public static int polarBear_effectDuration = 600;
+
+                        @Config.Comment("How much faster a player with the Polar Bear power swims: 1.3 is 30% faster. The player keeps its controls: it adds a part of the acceleration that swimming gives, in the direction of the keys")
+                        @Config.Name("Swim Boost")
+                        @Config.RangeDouble(min = 1, max = 3)
+                        public static double polarBear_swimBoost = 1.3;
+
+                    }
+
+                    public static class ParrotTweaks {
+
+                        @Config.Comment("If true, the Parrot gives the flight of the Bat, and a random sound when activated. Scripts can still remove or replace it")
+                        @Config.Name("Enabled")
+                        @Config.RequiresMcRestart
+                        public static boolean parrot_enabled = false;
+
+                    }
+
+                    public static class EndermanTweaks {
+
+                        @Config.Comment("If true, the Enderman power burns the player in water, and in the rain and snow. Scripts can still remove or replace it")
+                        @Config.Name("Enabled")
+                        @Config.RequiresMcRestart
+                        public static boolean enderman_enabled = false;
+
+                        @Config.Comment("Ticks between the hits of the Enderman power when the player is in water, or in the rain or snow")
+                        @Config.Name("Damage Interval")
+                        @Config.RangeInt(min = 1, max = 200)
+                        public static int enderman_damageInterval = 10;
+
+                        @Config.Comment("Damage of each hit of the Enderman power when the player is in water, or in the rain or snow")
+                        @Config.Name("Damage")
+                        @Config.RangeDouble(min = 0, max = 100)
+                        public static double enderman_damage = 1.0;
+
+                    }
+
+                    public static class EvokerTweaks {
+
+                        @Config.Comment("If true, the Evoker gives the Zombie power of Witchery, and summons Vexes against the creature that the player aims at. Scripts can still remove or replace it")
+                        @Config.Name("Enabled")
+                        @Config.RequiresMcRestart
+                        public static boolean evoker_enabled = false;
+
+                        @Config.Comment("Infusion energy that the Evoker power spends for each Vex it summons, on top of what any activation costs")
+                        @Config.Name("Infusion Cost")
+                        @Config.RangeInt(min = 0, max = 1000)
+                        public static int evoker_infusionCost = 10;
+
+                        @Config.Comment("Ticks that a Vex summoned with the Evoker power lives")
+                        @Config.Name("Vex Lifetime")
+                        @Config.RangeInt(min = 20, max = 72000)
+                        public static int evoker_vexLifetime = 600;
+
+                    }
+
+                    public static class GuardianTweaks {
+
+                        @Config.Comment("If true, the Guardian gives a creature power: it breathes underwater, spending a charge and infusion energy when the air runs out. Scripts can still remove or replace it")
+                        @Config.Name("Enabled")
+                        @Config.RequiresMcRestart
+                        public static boolean guardian_enabled = false;
+
+                        @Config.Comment("Creature charges that the Guardian and Stray powers spend to restore the air of the player when it runs out")
+                        @Config.Name("Charge Cost")
+                        @Config.RangeInt(min = 0, max = 20)
+                        public static int guardian_chargeCost = 1;
+
+                        @Config.Comment("Infusion energy that the Guardian and Stray powers spend to restore the air of the player when it runs out")
+                        @Config.Name("Infusion Cost")
+                        @Config.RangeInt(min = 0, max = 1000)
+                        public static int guardian_infusionCost = 5;
+
+                        @Config.Comment("Air (in ticks, 300 is a full bar) that the Guardian and Stray powers restore")
+                        @Config.Name("Air Restored")
+                        @Config.RangeInt(min = 1, max = 300)
+                        public static int guardian_airRestored = 300;
+
+                    }
+
+                    public static class ZombieTweaks {
+
+                        @Config.Comment("If true, the Zombie power turns healing into damage and poison into healing (and drains infusion energy for it). Scripts can still remove or replace it")
+                        @Config.Name("Enabled")
+                        @Config.RequiresMcRestart
+                        public static boolean zombie_enabled = false;
+
+                        @Config.Comment("Infusion energy that the Zombie power drains for each health point that Regeneration, Poison or Instant Health move. It also applies to the Husk and the Stray")
+                        @Config.Name("Infusion Per Health Point")
+                        @Config.RangeDouble(min = 0, max = 100)
+                        public static double zombie_infusionPerHealthPoint = 1.0;
+
+                    }
+
+                    public static class HuskTweaks {
+
+                        @Config.Comment("If true, the Husk gives the Zombie power, immunity to Hunger, and a refill of hunger when activated. Scripts can still remove or replace it")
+                        @Config.Name("Enabled")
+                        @Config.RequiresMcRestart
+                        public static boolean husk_enabled = false;
+
+                        @Config.Comment("Infusion energy that the Husk power spends for each point of hunger that it refills")
+                        @Config.Name("Infusion Per Hunger Point")
+                        @Config.RangeInt(min = 0, max = 100)
+                        public static int husk_infusionPerHungerPoint = 1;
+
+                    }
+
+                    public static class StrayTweaks {
+
+                        @Config.Comment("If true, the Stray gives the Zombie power and the Guardian power. Scripts can still remove or replace it")
+                        @Config.Name("Enabled")
+                        @Config.RequiresMcRestart
+                        public static boolean stray_enabled = false;
+
+                        @Config.Comment("Charges that sacrificing a Stray gives (a Zombie gives 10)")
+                        @Config.Name("Sacrifice Charges")
+                        @Config.RequiresMcRestart
+                        @Config.RangeInt(min = 1, max = 20)
+                        public static int stray_sacrificeCharges = 5;
+                    }
+
+                    public static class CaveSpiderTweaks {
+
+                        @Config.Comment("If true, the Cave Spider gives the Spider power, resistance to poison, and poisons what the player hits. Scripts can still remove or replace it")
+                        @Config.Name("Enabled")
+                        @Config.RequiresMcRestart
+                        public static boolean caveSpider_enabled = false;
+
+                        @Config.Comment("Chance (0 to 1) that a creature hit by a player with the Cave Spider power is poisoned (or healed, if undead)")
+                        @Config.Name("Poison Chance")
+                        @Config.RangeDouble(min = 0, max = 1)
+                        public static double caveSpider_poisonChance = 0.1;
+
+                        @Config.Comment("Ticks of the Poison that the Cave Spider power gives (100 are 5 seconds)")
+                        @Config.Name("Poison Duration")
+                        @Config.RangeInt(min = 1, max = 72000)
+                        public static int caveSpider_poisonDuration = 100;
+
+                        @Config.Comment("Amplifier of the Poison that the Cave Spider power gives (0 is Poison I)")
+                        @Config.Name("Poison Amplifier")
+                        @Config.RangeInt(min = 0, max = 10)
+                        public static int caveSpider_poisonAmplifier = 0;
+
+                        @Config.Comment("Health points that the Cave Spider power gives to an undead creature that it would have poisoned: undead cannot be poisoned in Minecraft. 4 is what Poison I does in 5 seconds")
+                        @Config.Name("Undead Heal")
+                        @Config.RangeDouble(min = 0, max = 100)
+                        public static double caveSpider_undeadHeal = 4.0;
+
+                        @Config.Comment("Fraction (0 to 1) of the duration that the Cave Spider power removes from every Poison effect applied to the player")
+                        @Config.Name("Poison Resistance")
+                        @Config.RangeDouble(min = 0, max = 1)
+                        public static double caveSpider_poisonResistance = 0.2;
+
+                        @Config.Comment("Infusion energy that the Cave Spider power spends each time it shortens a Poison effect. Without it, the effect is not shortened")
+                        @Config.Name("Poison Resistance Infusion Cost")
+                        @Config.RangeInt(min = 0, max = 100)
+                        public static int caveSpider_poisonResistanceInfusionCost = 1;
+
+                    }
+
+                    public static class ShulkerTweaks {
+
+                        @Config.Comment("If true, the Shulker gives a creature power: immunity to Levitation, and levitating while the Witch's Hand is held. Scripts can still remove or replace it")
+                        @Config.Name("Enabled")
+                        @Config.RequiresMcRestart
+                        public static boolean shulker_enabled = false;
+
+                        @Config.Comment("Amplifier of the Levitation effect that the Shulker power gives while the Witch's Hand is held")
+                        @Config.Name("Levitation Amplifier")
+                        @Config.RangeInt(min = 0, max = 10)
+                        public static int shulker_levitationAmplifier = 0;
+
+                        @Config.Comment("Multiplier of the movement input of the player while levitating with the Shulker power. 0.3 is the same as sneaking")
+                        @Config.Name("Movement Multiplier")
+                        @Config.RangeDouble(min = 0, max = 1)
+                        public static double shulker_movementMultiplier = 0.3;
+
+                    }
+
+                    public static class EndermiteTweaks {
+
+                        @Config.Comment("If true, the Endermite gives a creature power: no Endermites from the Ender Pearls of the player, and Endermites against the Endermen that it hits. Scripts can still remove or replace it")
+                        @Config.Name("Enabled")
+                        @Config.RequiresMcRestart
+                        public static boolean endermite_enabled = false;
+
+                        @Config.Comment("Endermites that are spawned when a player with the Endermite power hits an Enderman")
+                        @Config.Name("Spawn Count")
+                        @Config.RangeInt(min = 0, max = 20)
+                        public static int endermite_spawnCount = 3;
+
+                        @Config.Comment("Creature charges that the Endermite power spends when it spawns Endermites")
+                        @Config.Name("Charge Cost")
+                        @Config.RangeInt(min = 0, max = 20)
+                        public static int endermite_chargeCost = 1;
+
+                        @Config.Comment("Ticks that the Endermites summoned by the power live. They also disappear when the Enderman they hunt is dead")
+                        @Config.Name("Hunt Lifetime")
+                        @Config.RangeInt(min = 20, max = 72000)
+                        public static int endermite_huntLifetime = 1200;
+
+                    }
+
+                    public static class VexTweaks {
+
+                        @Config.Comment("If true, the Vex gives a creature power: double damage taken and dealt, and intangibility when activated. Scripts can still remove or replace it")
+                        @Config.Name("Enabled")
+                        @Config.RequiresMcRestart
+                        public static boolean vex_enabled = false;
+
+                        @Config.Comment("Multiplier of the damage that a player with the Vex power takes")
+                        @Config.Name("Damage Taken Multiplier")
+                        @Config.RangeDouble(min = 0, max = 100)
+                        public static double vex_damageTakenMultiplier = 2.0;
+
+                        @Config.Comment("Multiplier of the damage that a player with the Vex power deals")
+                        @Config.Name("Damage Given Multiplier")
+                        @Config.RangeDouble(min = 0, max = 100)
+                        public static double vex_damageGivenMultiplier = 2.0;
+
+                        @Config.Comment("Ticks that the player is intangible when activating the Vex power (60 are 3 seconds)")
+                        @Config.Name("Phase Duration")
+                        @Config.RangeInt(min = 1, max = 72000)
+                        public static int vex_phaseDuration = 60;
+
+                        @Config.Comment("If true, the player always goes back to where the power was activated when it ends. If false, only if the player ended inside blocks")
+                        @Config.Name("Always Return")
+                        public static boolean vex_alwaysReturn = false;
+
+                    }
+
+                }
 
             }
 
@@ -2138,7 +2385,6 @@ public class ModConfig {
             @Config.Comment("Configuration for patches related to other spell effects")
             @Config.Name("Other Spell Effects Tweaks")
             public static OtherSpellTweaks others;
-
 
             @Config.Comment("Fix crash an Entity (such as Lord of Torment, or Lilith) uses a Spell that has been disabled. " +
                     "As a side effect of enabling this, spell projectiles will have a default size and a random color.")

@@ -2,7 +2,7 @@ package com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.power
 
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerContext;
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerHandler;
-import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.CreaturePowersTweaks;
+import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks.EvokerTweaks;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.monster.EntityVex;
@@ -23,7 +23,7 @@ public class EvokerPower implements CreaturePowerHandler {
     @Override
     public int getActivationCost(CreaturePowerContext.Activation context) {
         // +1: the energy that every activation costs, which W:R charges before the Vex is summoned
-        if (target(context) == null || !context.hasInfusionEnergy(CreaturePowersTweaks.evoker_infusionCost + 1)) {
+        if (target(context) == null || !context.hasInfusionEnergy(EvokerTweaks.evoker_infusionCost + 1)) {
             context.deny();
         }
         return 0;
@@ -33,7 +33,7 @@ public class EvokerPower implements CreaturePowerHandler {
     public void onActivate(CreaturePowerContext.Activation context) {
         EntityLivingBase target = target(context);
         if (target == null) return;
-        if (!context.consumeInfusionEnergy(CreaturePowersTweaks.evoker_infusionCost)) return;
+        if (!context.consumeInfusionEnergy(EvokerTweaks.evoker_infusionCost)) return;
 
         EntityPlayer player = context.getPlayer();
         World world = context.getWorld();
@@ -44,7 +44,7 @@ public class EvokerPower implements CreaturePowerHandler {
         vex.moveToBlockPosAndAngles(spawn, 0.0F, 0.0F);
         vex.onInitialSpawn(world.getDifficultyForLocation(spawn), null);
         vex.setBoundOrigin(player.getPosition());
-        vex.setLimitedLife(CreaturePowersTweaks.evoker_vexLifetime);
+        vex.setLimitedLife(EvokerTweaks.evoker_vexLifetime);
         // A Vex looks for the nearest player: it would attack its summoner
         PowerMobs.huntOnly(vex, target);
         world.spawnEntity(vex);

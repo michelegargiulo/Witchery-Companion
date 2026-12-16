@@ -9,7 +9,21 @@ import java.util.ArrayList;
 /** Helpers for the creatures that the powers spawn */
 public final class PowerMobs {
 
+    /** Persistent data of a hunting creature: when it must disappear (world time) and the target that it hunts */
+    public static final String UNTIL_TAG = "witcherycompanion_hunt_until";
+    public static final String TARGET_TAG = "witcherycompanion_hunt_target";
+
     private PowerMobs() { }
+
+    /**
+     * Same as {@link #huntOnly(EntityLiving, EntityLivingBase)}, and the creature also disappears after that many ticks, or when
+     * the target is dead (see HuntedMobsEvents, which only runs for Endermites)
+     */
+    public static void huntOnly(EntityLiving mob, EntityLivingBase target, int lifetimeTicks) {
+        huntOnly(mob, target);
+        mob.getEntityData().setLong(UNTIL_TAG, mob.world.getTotalWorldTime() + lifetimeTicks);
+        mob.getEntityData().setUniqueId(TARGET_TAG, target.getUniqueID());
+    }
 
     /**
      * Makes a creature that was just spawned attack only that target. Creatures such as the Vex and the Endermite look for

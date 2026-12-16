@@ -2,7 +2,7 @@ package com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.power
 
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerContext;
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerHandler;
-import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.CreaturePowersTweaks;
+import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks.ShulkerTweaks;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.MobEffects;
 import net.minecraft.potion.PotionEffect;
@@ -49,7 +49,7 @@ public class ShulkerPower implements CreaturePowerHandler {
                 applying = true;
                 try {
                     player.addPotionEffect(new PotionEffect(MobEffects.LEVITATION, EFFECT_TICKS,
-                            CreaturePowersTweaks.shulker_levitationAmplifier, true, false));
+                            ShulkerTweaks.shulker_levitationAmplifier, true, false));
                 } finally {
                     applying = false;
                 }
@@ -63,7 +63,7 @@ public class ShulkerPower implements CreaturePowerHandler {
     @Override
     public float getInputMultiplier(CreaturePowerContext context) {
         if (context.isUsingWitchHand() && context.getPlayer().isPotionActive(MobEffects.LEVITATION)) {
-            return (float) CreaturePowersTweaks.shulker_movementMultiplier;
+            return (float) ShulkerTweaks.shulker_movementMultiplier;
         }
         return 1.0F;
     }

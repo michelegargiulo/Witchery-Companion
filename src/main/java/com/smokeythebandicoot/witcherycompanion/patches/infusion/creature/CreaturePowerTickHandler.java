@@ -46,14 +46,14 @@ public class CreaturePowerTickHandler {
         CreaturePower power = data.getPower();
         if (power == null) {
             // The creature does not give a power anymore (removed or replaced with the API): the player never had it
-            if (ModConfig.PatchesConfiguration.InfusionTweaks.creaturePowers_fixRemovedPower) {
+            if (ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks.creaturePowers_fixRemovedPower) {
                 extension.creaturePower = null;
                 Infusion.syncPlayer(player.world, player);
             }
             return;
         }
 
-        if (ModConfig.PatchesConfiguration.InfusionTweaks.creaturePowers_tweakUndeadBurnInSun) {
+        if (ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks.creaturePowers_tweakUndeadBurnInSun) {
             UndeadSunlight.tick(player, data);
         }
 

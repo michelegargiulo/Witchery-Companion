@@ -78,7 +78,7 @@ public final class CreaturePowerApi {
 
     /** False if the API was turned off in the config: nothing registered here has any effect */
     public static boolean isEnabled() {
-        return ModConfig.PatchesConfiguration.InfusionTweaks.creaturePowers_tweakEnableApi;
+        return ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks.creaturePowers_tweakEnableApi;
     }
 
     /**
@@ -198,6 +198,10 @@ public final class CreaturePowerApi {
     @Nullable
     public static CreaturePower getPower(Entity entity) {
         return CreaturePowerManager.INSTANCE.getPower(entity);
+    }
+
+    public static boolean hasPower(Entity entity) {
+        return getPower(entity) != null;
     }
 
     public static boolean hasPower(ResourceLocation entityId) {

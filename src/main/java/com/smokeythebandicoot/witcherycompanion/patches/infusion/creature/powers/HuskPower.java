@@ -2,7 +2,7 @@ package com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.power
 
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerContext;
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerHandler;
-import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.CreaturePowersTweaks;
+import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks.HuskTweaks;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.MobEffects;
 import net.minecraft.util.FoodStats;
@@ -42,7 +42,7 @@ public class HuskPower implements CreaturePowerHandler {
     }
 
     private static int cost(FoodStats food) {
-        return PowerMath.huskInfusionCost(food.getFoodLevel(), CreaturePowersTweaks.husk_infusionPerHungerPoint);
+        return PowerMath.huskInfusionCost(food.getFoodLevel(), HuskTweaks.husk_infusionPerHungerPoint);
     }
 
 }

@@ -5,7 +5,7 @@ import com.smokeythebandicoot.witcherycompanion.api.CreaturePowerApi;
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CompositeHandler;
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerDefinition;
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerHandler;
-import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.CreaturePowersTweaks;
+import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks;
 import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.CaveSpiderPower;
 import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.DrownGuardPower;
 import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.EndermanPower;
@@ -13,6 +13,7 @@ import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers
 import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.EndermitePower;
 import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.EvokerPower;
 import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.HobgoblinPower;
+import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.HuntedMobsEvents;
 import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.HuskPower;
 import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.ParrotPower;
 import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.PolarBearPower;
@@ -44,51 +45,67 @@ public final class ExtendedCreaturePowers {
 
     public static void register() {
         // The same power of W:R as another creature: the very same power, so the charges of both stack
-        CreaturePowerApi.associateDefault(id("minecraft:llama"), HORSE);
-        CreaturePowerApi.associateDefault(id("minecraft:mule"), HORSE);
-        CreaturePowerApi.associateDefault(id("minecraft:donkey"), HORSE);
+        if (CreaturePowersTweaks.LlamaTweaks.llama_enabled) CreaturePowerApi.associateDefault(id("minecraft:llama"), HORSE);
+        if (CreaturePowersTweaks.MuleTweaks.mule_enabled) CreaturePowerApi.associateDefault(id("minecraft:mule"), HORSE);
+        if (CreaturePowersTweaks.DonkeyTweaks.donkey_enabled) CreaturePowerApi.associateDefault(id("minecraft:donkey"), HORSE);
         // The Zombie of the data of W:R, without what this mod adds to the Zombie
-        CreaturePowerApi.associateDefault(id("minecraft:vindication_illager"), ZOMBIE);
+        if (CreaturePowersTweaks.VindicatorTweaks.vindicator_enabled) CreaturePowerApi.associateDefault(id("minecraft:vindication_illager"), ZOMBIE);
 
         // Horse, and the lesser underwater respiration of the Skeleton (its other ability, shooting arrows, is not included)
-        add("minecraft:skeleton_horse", new CreaturePowerDefinition(power("skeleton_horse"))
-                .includePower(HORSE)
-                .includeAbilities(SKELETON, Collections.singleton(id("witchery:drown_prevention"))), null);
+        if (CreaturePowersTweaks.SkeletonHorseTweaks.skeletonHorse_enabled)
+            add("minecraft:skeleton_horse", new CreaturePowerDefinition(power("skeleton_horse"))
+                    .includePower(HORSE)
+                    .includeAbilities(SKELETON, Collections.singleton(id("witchery:drown_prevention"))), null);
 
-        add("witchery:goblin", new CreaturePowerDefinition(power("hobgoblin")), new HobgoblinPower());
+        if (CreaturePowersTweaks.HobgoblinTweaks.hobgoblin_enabled)
+            add("witchery:goblin", new CreaturePowerDefinition(power("hobgoblin")), new HobgoblinPower());
 
-        add("minecraft:polar_bear", new CreaturePowerDefinition(power("polar_bear")), new PolarBearPower());
+        if (CreaturePowersTweaks.PolarBearTweaks.polarBear_enabled)
+            add("minecraft:polar_bear", new CreaturePowerDefinition(power("polar_bear")), new PolarBearPower());
 
         // Only the passive ability of the Bat (flying): the other one is the night vision that the bat gives on activation
-        add("minecraft:parrot", new CreaturePowerDefinition(power("parrot"))
-                .includeAbilities(BAT, Collections.singleton(id("witchery:fly"))), new ParrotPower());
+        if (CreaturePowersTweaks.ParrotTweaks.parrot_enabled)
+            add("minecraft:parrot", new CreaturePowerDefinition(power("parrot"))
+                    .includeAbilities(BAT, Collections.singleton(id("witchery:fly"))), new ParrotPower());
 
-        add("minecraft:enderman", new CreaturePowerDefinition(power("enderman")).includePower(ENDERMAN), new EndermanPower());
+        if (CreaturePowersTweaks.EndermanTweaks.enderman_enabled)
+            add("minecraft:enderman", new CreaturePowerDefinition(power("enderman")).includePower(ENDERMAN), new EndermanPower());
 
-        add("minecraft:evocation_illager", new CreaturePowerDefinition(power("evoker")).includePower(ZOMBIE), new EvokerPower());
+        if (CreaturePowersTweaks.EvokerTweaks.evoker_enabled)
+            add("minecraft:evocation_illager", new CreaturePowerDefinition(power("evoker")).includePower(ZOMBIE), new EvokerPower());
 
-        add("minecraft:guardian", new CreaturePowerDefinition(power("guardian")), new DrownGuardPower());
+        if (CreaturePowersTweaks.GuardianTweaks.guardian_enabled)
+            add("minecraft:guardian", new CreaturePowerDefinition(power("guardian")), new DrownGuardPower());
 
         // Zombie, Husk and Stray have the Zombie's reversed healing
-        add("minecraft:zombie", new CreaturePowerDefinition(power("zombie")).includePower(ZOMBIE), new ZombiePower());
+        if (CreaturePowersTweaks.ZombieTweaks.zombie_enabled)
+            add("minecraft:zombie", new CreaturePowerDefinition(power("zombie")).includePower(ZOMBIE), new ZombiePower());
 
-        add("minecraft:husk", new CreaturePowerDefinition(power("husk")).includePower(ZOMBIE),
-                new CompositeHandler(new ZombiePower(), new HuskPower()));
+        if (CreaturePowersTweaks.HuskTweaks.husk_enabled)
+            add("minecraft:husk", new CreaturePowerDefinition(power("husk")).includePower(ZOMBIE),
+                    new CompositeHandler(new ZombiePower(), new HuskPower()));
 
-        add("minecraft:stray", new CreaturePowerDefinition(power("stray"))
-                .includePower(ZOMBIE)
-                .setSacrificeCharges(CreaturePowersTweaks.stray_sacrificeCharges),
-                new CompositeHandler(new ZombiePower(), new DrownGuardPower()));
+        if (CreaturePowersTweaks.StrayTweaks.stray_enabled)
+            add("minecraft:stray", new CreaturePowerDefinition(power("stray"))
+                    .includePower(ZOMBIE)
+                    .setSacrificeCharges(CreaturePowersTweaks.StrayTweaks.stray_sacrificeCharges),
+                    new CompositeHandler(new ZombiePower(), new DrownGuardPower()));
 
         // Everything the Spider does, and then some
-        add("minecraft:cave_spider", new CreaturePowerDefinition(power("cave_spider")).includePower(SPIDER), new CaveSpiderPower());
+        if (CreaturePowersTweaks.CaveSpiderTweaks.caveSpider_enabled)
+            add("minecraft:cave_spider", new CreaturePowerDefinition(power("cave_spider")).includePower(SPIDER), new CaveSpiderPower());
 
-        add("minecraft:shulker", new CreaturePowerDefinition(power("shulker")), new ShulkerPower());
+        if (CreaturePowersTweaks.ShulkerTweaks.shulker_enabled)
+            add("minecraft:shulker", new CreaturePowerDefinition(power("shulker")), new ShulkerPower());
 
-        add("minecraft:endermite", new CreaturePowerDefinition(EndermitePower.ID), new EndermitePower());
-        MinecraftForge.EVENT_BUS.register(EndermiteEvents.INSTANCE);
+        if (CreaturePowersTweaks.EndermiteTweaks.endermite_enabled) {
+            add("minecraft:endermite", new CreaturePowerDefinition(EndermitePower.ID), new EndermitePower());
+            MinecraftForge.EVENT_BUS.register(EndermiteEvents.INSTANCE);
+            MinecraftForge.EVENT_BUS.register(HuntedMobsEvents.INSTANCE);
+        }
 
-        add("minecraft:vex", new CreaturePowerDefinition(power("vex")), new VexPower());
+        if (CreaturePowersTweaks.VexTweaks.vex_enabled)
+            add("minecraft:vex", new CreaturePowerDefinition(power("vex")), new VexPower());
     }
 
     private static void add(String entityId, CreaturePowerDefinition definition, CreaturePowerHandler handler) {

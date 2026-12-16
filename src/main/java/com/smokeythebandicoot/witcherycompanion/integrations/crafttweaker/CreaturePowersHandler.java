@@ -30,7 +30,7 @@ public class CreaturePowersHandler {
     /** Checks the config switches. Scripts are not an error when the feature is off: they are just ignored, with a warning */
     static boolean enabled() {
         if (ModConfig.IntegrationConfigurations.CraftTweakerIntegration.enableCreaturePowers &&
-                ModConfig.PatchesConfiguration.InfusionTweaks.creaturePowers_tweakEnableApi) {
+                ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks.creaturePowers_tweakEnableApi) {
             return true;
         }
         CraftTweakerAPI.logWarning("Creature Powers are disabled in the Witchery: Companion config, the script line is ignored");

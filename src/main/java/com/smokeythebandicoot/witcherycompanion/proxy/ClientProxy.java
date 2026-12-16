@@ -63,7 +63,7 @@ public class ClientProxy extends CommonProxy {
         // Coven tab of the Creative Medallion. Does nothing if the config disables it
         MinecraftForge.EVENT_BUS.register(CreativeMedallionTabHandler.class);
 
-        if (ModConfig.PatchesConfiguration.InfusionTweaks.creaturePowers_tweakEnableApi)
+        if (ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks.creaturePowers_tweakEnableApi)
             MinecraftForge.EVENT_BUS.register(CreaturePowerClientEvents.INSTANCE);
 
         if (ModConfig.PatchesConfiguration.TransformationTweaks.vampire_tweakOverhaulAbilitiesKeybind) {

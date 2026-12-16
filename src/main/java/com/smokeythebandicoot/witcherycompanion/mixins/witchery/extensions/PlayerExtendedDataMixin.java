@@ -54,7 +54,7 @@ public abstract class PlayerExtendedDataMixin extends WitcheryExtendedData<Entit
      * registered anymore (the mod was removed): the player data cannot be loaded. The power is dropped before it is read **/
     @Inject(method = "read", remap = false, at = @At("HEAD"))
     private void witcherycompanion$dropUnknownCreaturePower(NBTTagCompound tag, CallbackInfo ci) {
-        if (!ModConfig.PatchesConfiguration.InfusionTweaks.creaturePowers_fixRemovedPower) return;
+        if (!ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks.creaturePowers_fixRemovedPower) return;
         if (!tag.hasKey("CreatureAbility")) return;
         String id = tag.getCompoundTag("CreatureAbility").getString("ID");
         if (id.isEmpty() || EntityList.getClass(new ResourceLocation(id)) == null) {

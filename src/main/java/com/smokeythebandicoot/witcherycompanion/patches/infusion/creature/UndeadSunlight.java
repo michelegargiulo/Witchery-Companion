@@ -1,6 +1,6 @@
 package com.smokeythebandicoot.witcherycompanion.patches.infusion.creature;
 
-import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.CreaturePowersTweaks;
+import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks;
 import com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.powers.PowerMath;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;

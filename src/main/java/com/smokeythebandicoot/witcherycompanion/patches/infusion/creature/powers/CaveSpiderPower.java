@@ -2,7 +2,7 @@ package com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.power
 
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerContext;
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerHandler;
-import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.CreaturePowersTweaks;
+import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks.CaveSpiderTweaks;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.init.MobEffects;
 import net.minecraft.potion.PotionEffect;
@@ -22,8 +22,8 @@ public class CaveSpiderPower implements CreaturePowerHandler {
         PotionEffect effect = context.getEffect();
         if (reapplying || effect.getPotion() != MobEffects.POISON) return;
 
-        int cost = CreaturePowersTweaks.caveSpider_poisonResistanceInfusionCost;
-        int reduced = PowerMath.shortenedDuration(effect.getDuration(), CreaturePowersTweaks.caveSpider_poisonResistance);
+        int cost = CaveSpiderTweaks.caveSpider_poisonResistanceInfusionCost;
+        int reduced = PowerMath.shortenedDuration(effect.getDuration(), CaveSpiderTweaks.caveSpider_poisonResistance);
         if (reduced == effect.getDuration() || !context.hasInfusionEnergy(cost)) return;
 
         context.consumeInfusionEnergy(cost);
@@ -40,14 +40,14 @@ public class CaveSpiderPower implements CreaturePowerHandler {
 
     @Override
     public void onAttack(CreaturePowerContext.Attack context) {
-        if (context.getWorld().rand.nextDouble() >= CreaturePowersTweaks.caveSpider_poisonChance) return;
+        if (context.getWorld().rand.nextDouble() >= CaveSpiderTweaks.caveSpider_poisonChance) return;
 
         EntityLivingBase target = context.getTarget();
         if (target.isEntityUndead()) {
-            target.heal((float) CreaturePowersTweaks.caveSpider_undeadHeal);
+            target.heal((float) CaveSpiderTweaks.caveSpider_undeadHeal);
         } else {
-            target.addPotionEffect(new PotionEffect(MobEffects.POISON, CreaturePowersTweaks.caveSpider_poisonDuration,
-                    CreaturePowersTweaks.caveSpider_poisonAmplifier));
+            target.addPotionEffect(new PotionEffect(MobEffects.POISON, CaveSpiderTweaks.caveSpider_poisonDuration,
+                    CaveSpiderTweaks.caveSpider_poisonAmplifier));
         }
     }
 

@@ -2,7 +2,7 @@ package com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.power
 
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerContext;
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerHandler;
-import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.CreaturePowersTweaks;
+import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks.ZombieTweaks;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.MobEffects;
 import net.minecraft.potion.Potion;
@@ -53,7 +53,7 @@ public class ZombiePower implements CreaturePowerHandler {
 
     /** Drains what the health points cost, or what is left if there is not enough */
     private static void drain(CreaturePowerContext context, float healthPoints) {
-        int cost = PowerMath.zombieInfusionCost(healthPoints, CreaturePowersTweaks.zombie_infusionPerHealthPoint);
+        int cost = PowerMath.zombieInfusionCost(healthPoints, ZombieTweaks.zombie_infusionPerHealthPoint);
         context.consumeInfusionEnergy(Math.min(cost, context.getInfusionEnergy()));
     }
 

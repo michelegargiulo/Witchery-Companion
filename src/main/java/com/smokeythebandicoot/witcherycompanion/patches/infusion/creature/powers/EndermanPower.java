@@ -2,7 +2,7 @@ package com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.power
 
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerContext;
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerHandler;
-import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.CreaturePowersTweaks;
+import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks.EndermanTweaks;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.math.BlockPos;
@@ -16,10 +16,10 @@ public class EndermanPower implements CreaturePowerHandler {
     public void onServerTick(CreaturePowerContext context) {
         EntityPlayer player = context.getPlayer();
         if (player.isCreative() || player.isSpectator()) return;
-        if (!PowerMath.isDue(player.ticksExisted, CreaturePowersTweaks.enderman_damageInterval)) return;
+        if (!PowerMath.isDue(player.ticksExisted, EndermanTweaks.enderman_damageInterval)) return;
 
         if (player.isInWater() || isPrecipitating(context.getWorld(), player)) {
-            player.attackEntityFrom(DamageSource.DROWN, (float) CreaturePowersTweaks.enderman_damage);
+            player.attackEntityFrom(DamageSource.DROWN, (float) EndermanTweaks.enderman_damage);
         }
     }
 

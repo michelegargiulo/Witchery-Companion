@@ -2,7 +2,7 @@ package com.smokeythebandicoot.witcherycompanion.patches.infusion.creature.power
 
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerContext;
 import com.smokeythebandicoot.witcherycompanion.api.creaturepower.CreaturePowerHandler;
-import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.CreaturePowersTweaks;
+import com.smokeythebandicoot.witcherycompanion.config.ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks.GuardianTweaks;
 import net.minecraft.util.DamageSource;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
@@ -18,13 +18,13 @@ public class DrownGuardPower implements CreaturePowerHandler {
         LivingHurtEvent event = context.getEvent();
         if (event.isCanceled() || event.getSource() != DamageSource.DROWN) return;
 
-        int charges = CreaturePowersTweaks.guardian_chargeCost;
-        int energy = CreaturePowersTweaks.guardian_infusionCost;
+        int charges = GuardianTweaks.guardian_chargeCost;
+        int energy = GuardianTweaks.guardian_infusionCost;
         if (!context.hasCharges(charges) || !context.hasInfusionEnergy(energy)) return;
 
         context.consumeCharges(charges);
         context.consumeInfusionEnergy(energy);
-        context.getPlayer().setAir(CreaturePowersTweaks.guardian_airRestored);
+        context.getPlayer().setAir(GuardianTweaks.guardian_airRestored);
         event.setCanceled(true);
     }
 

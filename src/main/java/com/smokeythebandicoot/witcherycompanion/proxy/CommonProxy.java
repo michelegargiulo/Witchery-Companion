@@ -2,6 +2,7 @@ package com.smokeythebandicoot.witcherycompanion.proxy;
 
 import com.smokeythebandicoot.witcherycompanion.api.progress.CapabilityWitcheryProgress;
 import com.smokeythebandicoot.witcherycompanion.commands.WitcheryBloodCommand;
+import com.smokeythebandicoot.witcherycompanion.commands.WitcheryInfusionCommand;
 import com.smokeythebandicoot.witcherycompanion.commands.WitcheryCovenCommand;
 import com.smokeythebandicoot.witcherycompanion.commands.WitcheryProgressCommand;
 import com.smokeythebandicoot.witcherycompanion.commands.WitcherySkillCommand;
@@ -52,12 +53,12 @@ public class CommonProxy {
         if (ModConfig.PatchesConfiguration.InfusionTweaks.soulBrews_fixPersistency)
             MinecraftForge.EVENT_BUS.register(SymbolEffectPatch.INSTANCE);
 
-        if (ModConfig.PatchesConfiguration.InfusionTweaks.creaturePowers_tweakEnableApi ||
-                ModConfig.PatchesConfiguration.InfusionTweaks.creaturePowers_fixRemovedPower ||
-                ModConfig.PatchesConfiguration.InfusionTweaks.creaturePowers_tweakUndeadBurnInSun)
+        if (ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks.creaturePowers_tweakEnableApi ||
+                ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks.creaturePowers_fixRemovedPower ||
+                ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks.creaturePowers_tweakUndeadBurnInSun)
             MinecraftForge.EVENT_BUS.register(CreaturePowerTickHandler.INSTANCE);
 
-        if (ModConfig.PatchesConfiguration.InfusionTweaks.creaturePowers_tweakEnableApi)
+        if (ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks.creaturePowers_tweakEnableApi)
             MinecraftForge.EVENT_BUS.register(CreaturePowerEventHandler.INSTANCE);
 
         if (ModConfig.PatchesConfiguration.RiteEffectsTweaks.PriorIncarnationTweaks.priorIncarnation_fixNbtNotRemoved)
@@ -94,12 +95,12 @@ public class CommonProxy {
         ModConfig.ConfigSyncHandler.reloadConfig();
 
         // Adds the ability type of the custom creature powers to the registry of W:R. After W:R filled it (its preInit)
-        if (ModConfig.PatchesConfiguration.InfusionTweaks.creaturePowers_tweakEnableApi) {
+        if (ModConfig.PatchesConfiguration.InfusionTweaks.InfernalInfusionTweaks.CreaturePowersTweaks.creaturePowers_tweakEnableApi) {
             ScriptedAbilitySerializer.register();
 
-            // Before the scripts run (they run in postInit or later): what a script says about a creature wins over these
-            if (ModConfig.PatchesConfiguration.InfusionTweaks.creaturePowers_tweakExtendedPowers)
-                ExtendedCreaturePowers.register();
+            // The extended powers that are enabled in the config. They are defaults: whatever a script says about a creature
+            // wins over them, whichever runs first
+            ExtendedCreaturePowers.register();
         }
 
         // Init compats
@@ -143,6 +144,7 @@ public class CommonProxy {
         event.registerServerCommand(new WitcheryBloodCommand());
         event.registerServerCommand(new WitcheryCovenCommand());
         event.registerServerCommand(new WitcherySkillCommand());
+        event.registerServerCommand(new WitcheryInfusionCommand());
     }
 
     protected void registerLootConditions() {
