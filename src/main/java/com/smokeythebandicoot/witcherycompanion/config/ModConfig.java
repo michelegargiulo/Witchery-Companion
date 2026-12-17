@@ -1752,7 +1752,7 @@ public class ModConfig {
 
                     public static class ShulkerTweaks {
 
-                        @Config.Comment("If true, the Shulker gives a creature power: immunity to Levitation, and levitating while the Witch's Hand is held. Scripts can still remove or replace it")
+                        @Config.Comment("If true, the Shulker gives a creature power: levitating while the Witch's Hand is held, immunity to fall damage and to Levitation (for charges). Scripts can still remove or replace it")
                         @Config.Name("Enabled")
                         @Config.RequiresMcRestart
                         public static boolean shulker_enabled = false;
@@ -1766,6 +1766,20 @@ public class ModConfig {
                         @Config.Name("Movement Multiplier")
                         @Config.RangeDouble(min = 0, max = 1)
                         public static double shulker_movementMultiplier = 0.3;
+
+                        @Config.Comment("Infusion energy that levitating costs every second (paid when each second starts, and when the player starts). 0 for free. Levitating stops, as if the hand was released, when the player cannot pay it")
+                        @Config.Name("Infusion Cost Per Second")
+                        @Config.RangeInt(min = 0, max = 100)
+                        public static int shulker_infusionCostPerSecond = 1;
+
+                        @Config.Comment("Creature charges that the power spends each time it cancels a Levitation effect (the ones of the Shulker bullets, for example). A player that does not have them gets the effect. 0 for free")
+                        @Config.Name("Charges Per Cancelled Levitation")
+                        @Config.RangeInt(min = 0, max = 20)
+                        public static int shulker_chargesPerCancelledLevitation = 1;
+
+                        @Config.Comment("If true, a player with the Shulker power takes no fall damage: levitating and letting go of the hand high in the air would otherwise kill it")
+                        @Config.Name("Fall Damage Immunity")
+                        public static boolean shulker_fallDamageImmunity = true;
 
                     }
 
