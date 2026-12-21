@@ -768,6 +768,13 @@ public class ModConfig {
             @Config.Name("Circle - Fix Incomplete Circles Recognized")
             public static boolean circle_fixIncompleteCirclesRecognized = true;
 
+            @Config.Comment("If true, fixes rites performed at a Bound Waystone failing without a message (the items are " +
+                    "returned) when there is no altar near the waystone: Witchery checks the altar next to the circle when the " +
+                    "rite starts, but then takes the power from an altar next to the waystone. With this fix the altar next " +
+                    "to the circle pays, including the upkeep of the Rite of Protection")
+            @Config.Name("Circle - Fix Altar Power Of Remote Rites")
+            public static boolean circle_fixRemoteRitePower = true;
+
             @Config.Comment("If true, fixes rite conditions that are negated (\"negate\": true) always passing, because the " +
                     "negation was never applied. With this fix, Rite of Total Eclipse and its portable version can only be " +
                     "performed during the day, as their data intends. Setting this to false restores the previous behaviour")
