@@ -55,6 +55,8 @@ public abstract class RiteEffectForestationMixin {
             if (!witcherycompanion$canBeFertilized(block)) {
                 break;
             }
+            // Applying bone meal uses up the item: W:R gives it a new stack each time, so the stack is not left empty
+            bonemeal.setCount(1);
             ItemDye.applyBonemeal(bonemeal, world, pos);
         }
 

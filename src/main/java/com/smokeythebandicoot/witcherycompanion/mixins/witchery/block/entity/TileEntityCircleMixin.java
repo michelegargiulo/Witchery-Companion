@@ -6,6 +6,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.smokeythebandicoot.witcherycompanion.api.progress.ProgressUtils;
 import com.smokeythebandicoot.witcherycompanion.api.progress.WitcheryProgressEvent;
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig;
+import com.smokeythebandicoot.witcherycompanion.patches.rite.RiteRange;
 import com.smokeythebandicoot.witcherycompanion.utils.CovenSummonPositions;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.BlockPos;
@@ -14,6 +15,7 @@ import net.msrandom.witchery.block.entity.TileEntityCircle;
 import net.msrandom.witchery.block.entity.WitcheryTileEntity;
 import net.msrandom.witchery.rite.RiteHandler;
 import net.msrandom.witchery.rite.effect.RiteEffect;
+import net.msrandom.witchery.rite.sacrifice.RiteSacrifice;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -24,9 +26,26 @@ import java.util.concurrent.atomic.AtomicInteger;
  * [Feature] Unlock secret recipes
  * [Bugfix] Crash (IndexOutOfBoundsException) when a rite is started with a Seer Stone by a player that has no coven
  * [Bugfix] Crash (ArrayIndexOutOfBoundsException) when a circle summons more than 6 Coven Witches
+ * [Tweak] Configurable range that each witch of the coven adds to the range of a rite (see RiteRange)
  */
 @Mixin(TileEntityCircle.class)
 public abstract class TileEntityCircleMixin extends WitcheryTileEntity {
+
+    /**
+     * Both calls of a rite effect, and the call of the sacrifices, go through the run method of RiteHandler, which has the range
+     * of the rite. See RiteRange: the method is run again, with the range of the config
+     */
+    @WrapOperation(method = "update", at = @At(value = "INVOKE", remap = false,
+            target = "Lnet/msrandom/witchery/rite/effect/RiteEffect;run(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;ILjava/util/concurrent/atomic/AtomicInteger;Lnet/msrandom/witchery/block/entity/TileEntityCircle$ActivatedRitual;)Lnet/msrandom/witchery/rite/RiteHandler$Result;"))
+    private RiteHandler.Result witcherycompanion$effectRangePerWitch(RiteEffect instance, World world, BlockPos blockPos, int ticks, AtomicInteger stage, TileEntityCircle.ActivatedRitual ritual, Operation<RiteHandler.Result> original) {
+        return RiteRange.run(instance, world, blockPos, ticks, stage, ritual, original);
+    }
+
+    @WrapOperation(method = "update", at = @At(value = "INVOKE", remap = false,
+            target = "Lnet/msrandom/witchery/rite/sacrifice/RiteSacrifice;run(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;ILjava/util/concurrent/atomic/AtomicInteger;Lnet/msrandom/witchery/block/entity/TileEntityCircle$ActivatedRitual;)Lnet/msrandom/witchery/rite/RiteHandler$Result;"))
+    private RiteHandler.Result witcherycompanion$sacrificeRangePerWitch(RiteSacrifice instance, World world, BlockPos blockPos, int ticks, AtomicInteger stage, TileEntityCircle.ActivatedRitual ritual, Operation<RiteHandler.Result> original) {
+        return RiteRange.run(instance, world, blockPos, ticks, stage, ritual, original);
+    }
 
     @WrapOperation(method = "update", at = @At(value = "INVOKE", ordinal = 1, remap = false,
             target = "Lnet/msrandom/witchery/rite/effect/RiteEffect;run(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;ILjava/util/concurrent/atomic/AtomicInteger;Lnet/msrandom/witchery/block/entity/TileEntityCircle$ActivatedRitual;)Lnet/msrandom/witchery/rite/RiteHandler$Result;"))
