@@ -7,12 +7,6 @@ jar in the resource packs folder.
 ## Current Features (as of v0.36.3-beta):
 
 ### Bugfixes:
-- **Common**
-  - **[Common]** Fix crash when pulling null entity
-  - **[Common]** Fix some misspelled language entries (for us_en) and add the few missing ones
-  - **[Common]** Fix Spectator players falling into the void after changing dimension or reloading world
-  - **[Common]** Prevent the `/locate` command to be fully replaced by Witchery, and instead modify the Vanilla one
-  - **[Loot]** Fix crash with Levelled random enchant
 - **Blocks**
   - **[Altar]** Fix Altar not providing power on world load/reload
   - **[Altar]** Fix Placed Items (Arthana, Pentacle, etc.) not dropping anything when breaking Altar blocks below them
@@ -65,6 +59,18 @@ jar in the resource packs folder.
   - **[Brew of Frog's Tongue]** Fix crash when the brew pulls a null entity
   - **[Brew of Raising]** Fix crash on some dispersal methods (by @MsRandom)
   - **[Brew of Tidal Hold]** Fix entity suffocation in ghost blocks
+- **Circle Magic**
+  - Fix crash when golden glyph is right-clicked with a seer stone on a valid ritual when the player has no Coven
+  - Fix incomplete circles being recognized as valid
+  - Fix rites remote rites (rites with a bound waystone) checking for an altar at the *target* location instead the one at the origin
+- **Common**
+  - **[Common]** Fix crash when pulling null entity
+  - **[Common]** Fix some misspelled language entries (for us_en) and add the few missing ones
+  - **[Common]** Fix Spectator players falling into the void after changing dimension or reloading world
+  - **[Common]** Prevent the `/locate` command to be fully replaced by Witchery, and instead modify the Vanilla one
+  - **[Loot]** Fix crash with Levelled random enchant
+- **Dimensions**
+  - **[Spirit World]** Fix endless spawn of Nightmares
 - **Entity**
   - **[All Familiars]** Fix Familiars (Owl, Toad, Cat) losing their owner on world reload or on dimension change
   - **[Coven Witch]** Fix Brew of the Grotesque quest requiring a negative amount of items
@@ -85,10 +91,15 @@ jar in the resource packs folder.
   - **[Winged Monkey]** Fix Defend Owner AI
   - **[Winged Monkey]** Fix Sitting Behavior
   - **[Winged Monkey]** Fix Crash when interacted with some items
-- **Infusions**
-  - **[Soul Brews]** Fix losing Soul brews (so the Mystic Branch knowledge) upon death
 - **Fluids**
   - **[Soul Brews]** Enable Forge Universal Bucket, otherwise fluids like Flowing Spirit could not be picked up (non-configurable)
+- **Infusions**
+  - **[Soul Brews]** Fix losing Soul brews (so the Mystic Branch knowledge) upon death
+- **Integrations**
+  - **[Botania]** Fix crash when a vampire player dies and Baubles is installed but Botania is not
+  - **[Thaumcraft]** Fix Thaumcraft Integration registering aspects too early
+  - **[Just Enough Items]** Fix JEI force reloading on world load or dimension change, causing the game to hang and 
+  breaking other mods interacting with JEI (e.g. Calculator & Groovyscript)
 - **Items**
   - **[Arthana]** Fix opening Altar GUI when right-clicking on the altar to place it
   - **[Boline]** Fix not having attack speed attribute
@@ -106,8 +117,6 @@ jar in the resource packs folder.
 - **Potions**
   - **[Fortune]** Fix Brew of Fortune having no effect
 - **Rites**
-  - **[Common]** Fix crash when golden glyph is right-clicked with a seer stone on a valid ritual when the player has no Coven
-  - **[Common]** Fix incomplete circles being recognized as valid
   - **[Rite of Broken Earth]** Fix NPE when foci location could not be determined
   - **[Rite of Prior Incarnation]** Fix "WitcheryPriIncUsr" NBT data persisting after item pickup
   - **[Rite of Binding]** (Copy Waystone version) Fix result always being an empty bound waystone
@@ -120,25 +129,9 @@ jar in the resource packs folder.
 - **World**
   - **[Apothecary]** Fix crash when generating book in chests and item frames when Tinkers' Construct or Thaumcraft are 
   installed due to duplicate loot pool entries
-- **Dimensions**
-  - **[Spirit World]** Fix endless spawn of Nightmares
-- **Integrations**
-  - **[Botania]** Fix crash when a vampire player dies and Baubles is installed but Botania is not
-  - **[Thaumcraft]** Fix Thaumcraft Integration registering aspects too early
-  - **[Just Enough Items]** Fix JEI force reloading on world load or dimension change, causing the game to hang and 
-  breaking other mods interacting with JEI (e.g. Calculator & Groovyscript)
 
 
 ### Tweaks
-- **Brews**
-  - **[Common]** Tweak to modify Cauldron Ritual range multiplier per member of the Witch Coven
-  - **[Common]** Tweak to disable power ceiling. Fixes some 'non bugs' related to the impossibility of applying certain
-    brews with power greater than one (healing, damage, etc)
-  - **[Common]** Tweak to force all brews to still apply effect to blocks/entities even if the 'ignore' modifiers
-    are applied. This is needed for example to make a Brew of Blast, with ignore blocks modifier, to make an explosion when
-    hitting a block (but the explosion won't damage terrain). Each brew is then delegated to ignore the effects, depending
-    on applied modifiers
-  - **[Common]** Tweak to customize Power Ceiling
 - **Blocks**
   - **[Altar]** Dyeable Altars 
   - **[Crystal Ball]** Tweak to customize cooldown 
@@ -150,6 +143,21 @@ jar in the resource packs folder.
   - **[Witch's Cauldron]** Tweak to set glass bottle size to 250mB instead of 333/334mB (depending on whether draining or filling)
   - **[Witches Oven]** Implement recipe caching to improve performance. In large modpacks
   - **[Spirit Portal Block]** Tweak to change texture and transparency to better reflect the original Witchery texture
+- **Brews**
+  - **[Common]** Tweak to modify Cauldron Ritual range multiplier per member of the Witch Coven
+  - **[Common]** Tweak to disable power ceiling. Fixes some 'non bugs' related to the impossibility of applying certain
+    brews with power greater than one (healing, damage, etc)
+  - **[Common]** Tweak to force all brews to still apply effect to blocks/entities even if the 'ignore' modifiers
+    are applied. This is needed for example to make a Brew of Blast, with ignore blocks modifier, to make an explosion when
+    hitting a block (but the explosion won't damage terrain). Each brew is then delegated to ignore the effects, depending
+    on applied modifiers
+  - **[Common]** Tweak to customize Power Ceiling
+- **Dimensions**
+  - **[Spirit World]** Tweak to modify spawn cap of Nightmare entities around each player
+  - **[Spirit World]** Tweak to modify spawn cooldown of Nightmares
+  - **[Spirit World]** Tweak to modify default dimension ID to 11 (configurable)
+  - **[Torment]** Tweak to modify default dimension ID to 12 (configurable)
+  - **[Mirror World]** Tweak to modify default dimension ID to 13 (configurable)
 - **Entities**
   - **[Common]** (For almost all entities) Tweak to give them their own loot table instead of hard-coded loot 
   - **[Baba Yaga]** Tweak to modify gifts given to owners frequency, max distance and max items
@@ -209,12 +217,6 @@ jar in the resource packs folder.
   - **[Moving Earth]** Tweak to configure indicators of failure (smoke particles and sounds) will be generated near the
     unmovable block
   - **[Prior Incarnation]** Tweak to completely remove this rite from the game (useful if a there's a conflicting mod or one that provides the same or better functionality is installed)
-- **Dimensions**
-  - **[Spirit World]** Tweak to modify spawn cap of Nightmare entities around each player
-  - **[Spirit World]** Tweak to modify spawn cooldown of Nightmares
-  - **[Spirit World]** Tweak to modify default dimension ID to 11 (configurable)
-  - **[Torment]** Tweak to modify default dimension ID to 12 (configurable)
-  - **[Mirror World]** Tweak to modify default dimension ID to 13 (configurable)
 - **Potions**
   - **[Common]** Elytra cannot be used while resized (enabled by default)
   - **[Common]** Add all missing potion effects Icons and Descriptions
@@ -231,7 +233,46 @@ jar in the resource packs folder.
 
 ### New Content
 - **New Rites**
-  - Add Forestation rites
+  - Add Forestation rites (Dark Oak and Acacia), enabled by default
+- **New Creature Powers** (all disabled by default)
+  - **Cave Spider**
+    - Can do everything Spiders can
+    - Passive: Resistance to poison, attacking has a chance to poison the victim
+  - **Enderman**
+    - Passive: takes damage while touching water and while standing in the rain. Seek shelter!
+  - **Endermite**
+    - Passive: cancels the chance of spawning an Endermite when using an Ender pearl. Attacking endermen will spawn endermites to attack it
+  - **Evoker**
+    - Being an undead, has the sun allergy
+    - Passive: attacking an enemy will summon a temporary Vex that attacks the target
+  - **Guardian**
+    - Passive: When player runs out of air underwater, a charge is spent and air meter is fully replenished
+  - **Hobgoblin**
+    - Active: Gives Haste II for 15 seconds
+  - **Husk**
+    - Being an undead, has the sun allergy
+    - Passive: Immune to hunger potion effect
+    - Active: Spends a charge to completely refill hunger bar and saturation
+  - **Parrot**
+    - Active: Spends a charge to play a random sound: a Spider noise, Creeper Fuse or Zombie noise. Scare your friends!
+  - **Polar Bear**
+    - Passive: Player swims faster
+    - Active: Gives Water Breathing I and Strength II for 30 seconds
+  - **Rabbit**
+    - Passive: Halves fall damage, consuming infusion energy for each saves HP
+    - Active: Gives Jump Boost
+  - **Shulker**
+    - Passive: Consumes a charge to negate a Levitation status effect, also completely negates fall damage
+    - Active: Gives levitation status effect, stops as soon as the player stops using the Witch's Hand
+  - **Stray**
+    - Being an undead, has the sun allergy
+    - Passive: When player runs out of air underwater, a charge is spent and air meter is fully replenished
+    **Undead**: They now burn in the sun (players with a power of any undead will gain sun allergy and burn in the sunlight)
+  - **Vex**
+    - Passive: Takes and Deals double damage
+    - Active: Player becomes intangible for a short time
+  - **Zombie**
+    - Passive: Inverted healing: Regeneration damages players with the Zombie creature power, up to 0.5 hearths. Poison regenerates HP instead
 
 
 ### Integrations
