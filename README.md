@@ -4,8 +4,9 @@ A Companion to Witchery: Resurrected fixing bugs, crashes, patching things and a
 configurability. Witchery: Resurrected is a required dependency, and is the original 1.7.10 Witchery
 jar in the resource packs folder.
 
-## Current Features (as of v0.36.3-beta):
 
+
+## Current Features (as of v0.40.0-beta):
 ### Bugfixes:
 - **Blocks**
   - **[Altar]** Fix Altar not providing power on world load/reload
@@ -216,6 +217,10 @@ jar in the resource packs folder.
   - **[Moving Earth]** Tweak to configure a blacklist of blockstates that the ritual should not move
   - **[Moving Earth]** Tweak to configure indicators of failure (smoke particles and sounds) will be generated near the
     unmovable block
+  - **[Teleportation Rites]** (Waystone, Creature Waystone and Entity Transposition) Tweak to charge extra altar power for each teleported entity, growing with the distance (linear or exponential, per block or per chunk), with a configurable cap
+  - **[Teleportation Rites]** Tweak to charge a flat amount of extra altar power for cross-dimensional teleportation, or to disable it entirely
+  - **[Teleportation Rites]** Tweak to scale the extra cost differently when the teleported entity is a player or any other entity
+  - **[Teleportation Rites]** Tweak to remove the fixed power cost of teleportation rites (the 3000 power of the Entity Transposition rite)
   - **[Prior Incarnation]** Tweak to completely remove this rite from the game (useful if a there's a conflicting mod or one that provides the same or better functionality is installed)
 - **Potions**
   - **[Common]** Elytra cannot be used while resized (enabled by default)

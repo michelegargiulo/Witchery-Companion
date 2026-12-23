@@ -135,6 +135,7 @@ public class ModConfig {
             @Config.Name("Others")
             public static OtherBrewTweaks others;
 
+
             @Config.Comment("Needs to be enabled for some Brew Patches to work. Enabled for extended flexibility on when certain" +
                     "brews should be applied")
             @Config.Name("Common - Extend Flexibility")
@@ -314,6 +315,7 @@ public class ModConfig {
             @Config.Comment("Configuration for patches related to other devices (Spinning Wheel, Poppet Shelf, etc.)")
             @Config.Name("Other Devices Tweaks")
             public static OtherDevicesTweaks otherDevices;
+
 
             @Config.Comment("Fix Alder Door rendering when disguised, as the rendering of the door does not reflect its state " +
                     "(for example it renders open while it is closed, etc.)")
@@ -796,6 +798,7 @@ public class ModConfig {
             @Config.Comment("Configuration for patches related to Torment Dimension")
             @Config.Name("Torment Dimension Tweaks")
             public static TormentDimensionTweaks torment;
+
 
             @Config.Comment("Specify a list of Dimension IDs where circle magic (rituals started from Circle Glyphs) is " +
                     "disabled, like Witchery already does for the Spirit World. Players get the same 'circle magic is being " +
@@ -2268,6 +2271,10 @@ public class ModConfig {
             @Config.Name("Rite Of Prior Incarnation Tweaks")
             public static PriorIncarnationTweaks priorIncarnation;
 
+            @Config.Comment("Configuration for patches related to the teleportation rites (Waystone, Creature Waystone and Entity Transposition)")
+            @Config.Name("Teleportation Rites Tweaks")
+            public static TeleportationRitesTweaks teleportation;
+
             @Config.Comment("Configuration for patches related to other rite effects")
             @Config.Name("Other Rite Effect Tweaks")
             public static OtherRiteEffectsTweaks others;
@@ -2357,6 +2364,119 @@ public class ModConfig {
 
             }
 
+            public static class TeleportationRitesTweaks {
+
+                @Config.Comment("Sets how the extra altar power required by the teleportation rites (Waystone, Creature Waystone and " +
+                        "Entity Transposition) grows with the distance an entity is teleported. The extra power is charged for " +
+                        "each entity that is actually teleported, on top of the power the rite already requires. Distance is the " +
+                        "3D distance, in blocks, between the entity and its destination (for Entity Transposition: between the " +
+                        "entity and the circle). One chunk is 16 blocks, and the distance in chunks is the distance in blocks / 16. " +
+                        "Teleporting to another dimension ignores this setting and uses 'Teleportation Rites - Cross Dimension Flat " +
+                        "Cost' instead. Valid values:\n" +
+                        "NONE: no extra power based on distance (default Witchery behavior)\n" +
+                        "LINEAR_PER_BLOCK: extra power = 'Linear Cost Per Block' * distance in blocks\n" +
+                        "LINEAR_PER_CHUNK: extra power = 'Linear Cost Per Chunk' * distance in chunks\n" +
+                        "EXPONENTIAL_PER_CHUNK: extra power = 'Exponential Scale' * ('Exponential Growth Per Chunk' ^ distance in chunks - 1)\n" +
+                        "EXPONENTIAL_PER_BLOCK: extra power = 'Exponential Scale' * ('Exponential Growth Per Block' ^ distance in blocks - 1)")
+                @Config.Name("Teleportation Rites - Distance Cost Mode")
+                public static ETeleportationDistanceCostMode teleportationRites_distanceCostMode = ETeleportationDistanceCostMode.NONE;
+
+                @Config.Comment("LINEAR_PER_BLOCK mode only: altar power required for each block of distance. For example, with a " +
+                        "value of 2.0 teleporting an entity 500 blocks away requires 1000 extra power. Default: 1.0, but it has " +
+                        "no effect unless the Distance Cost Mode is LINEAR_PER_BLOCK")
+                @Config.Name("Teleportation Rites - Linear Cost Per Block")
+                @Config.RangeDouble(min = 0.0, max = 1000000.0)
+                public static double teleportationRites_linearCostPerBlock = 1.0;
+
+                @Config.Comment("LINEAR_PER_CHUNK mode only: altar power required for each chunk (16 blocks) of distance. For example, " +
+                        "with a value of 10.0 teleporting an entity 10 chunks away requires 100 extra power. Default: 10.0, but it has " +
+                        "no effect unless the Distance Cost Mode is LINEAR_PER_CHUNK")
+                @Config.Name("Teleportation Rites - Linear Cost Per Chunk")
+                @Config.RangeDouble(min = 0.0, max = 1000000.0)
+                public static double teleportationRites_linearCostPerChunk = 10.0;
+
+                @Config.Comment("Exponential modes only: the scale factor of the formula 'scale * (growth ^ distance - 1)', so the cost is zero " +
+                        "at distance 0 and grows faster and faster with the distance. Default: 1.0, but it has no effect unless the " +
+                        "Distance Cost Mode is one of the EXPONENTIAL modes")
+                @Config.Name("Teleportation Rites - Exponential Scale")
+                @Config.RangeDouble(min = 0.0, max = 1000000.0)
+                public static double teleportationRites_exponentialScale = 1.0;
+
+                @Config.Comment("EXPONENTIAL_PER_BLOCK mode only: the growth factor applied for each block of distance. Small values go " +
+                        "a long way: with a scale of 1.0, a growth of 1.005 requires about 12 power at 500 blocks, a growth of " +
+                        "1.01 requires about 144 at 500 blocks and about 20000 at 1000 blocks. If the result is too big for any " +
+                        "altar the teleportation is simply impossible: use 'Max Extra Cost' to set a limit. Default: 1.005")
+                @Config.Name("Teleportation Rites - Exponential Growth Per Block")
+                @Config.RangeDouble(min = 1.0, max = 2.0)
+                public static double teleportationRites_exponentialGrowthPerBlock = 1.005;
+
+                @Config.Comment("EXPONENTIAL_PER_CHUNK mode only: the growth factor applied for each chunk (16 blocks) of distance. With a " +
+                        "scale of 1.0, a growth of 1.08 requires about 12 power at 32 chunks (512 blocks), and about 138 at 64 " +
+                        "chunks (1024 blocks). If the result is too big for any altar the teleportation is simply impossible: " +
+                        "use 'Max Extra Cost' to set a limit. Default: 1.08")
+                @Config.Name("Teleportation Rites - Exponential Growth Per Chunk")
+                @Config.RangeDouble(min = 1.0, max = 2.0)
+                public static double teleportationRites_exponentialGrowthPerChunk = 1.08;
+
+                @Config.Comment("If greater than zero, caps the extra power charged for each teleported entity (after distance, " +
+                        "cross-dimension and player/entity multipliers). 0 means no cap. Default: 0")
+                @Config.Name("Teleportation Rites - Max Extra Cost")
+                @Config.RangeDouble(min = 0.0, max = 100000000.0)
+                public static double teleportationRites_maxExtraCost = 0.0;
+
+                @Config.Comment("If false, teleportation rites cannot send entities to another dimension (the rite fails and the " +
+                        "player gets back the sacrificed items). Applies to the Waystone, Creature Waystone and Entity " +
+                        "Transposition rites. Default: true, as in Witchery. Note that Witchery already forbids teleporting " +
+                        "to and from the Spirit World and the Mirror dimension with these rites")
+                @Config.Name("Teleportation Rites - Allow Cross Dimension")
+                public static boolean teleportationRites_allowCrossDimension = true;
+
+                @Config.Comment("Extra altar power required to teleport an entity to another dimension, regardless of the " +
+                        "distance (the distance setting is not used in this case). Charged for each entity, before the " +
+                        "player/entity multipliers. Default: 0, as in Witchery")
+                @Config.Name("Teleportation Rites - Cross Dimension Flat Cost")
+                @Config.RangeDouble(min = 0.0, max = 100000000.0)
+                public static double teleportationRites_crossDimensionFlatCost = 0.0;
+
+                @Config.Comment("Multiplier applied to the extra power (distance based or cross-dimension) charged for each teleported " +
+                        "entity that is a player. Use it with the multiplier for other entities to make teleporting players " +
+                        "cheaper or more expensive than teleporting anything else. Default: 1.0")
+                @Config.Name("Teleportation Rites - Player Cost Multiplier")
+                @Config.RangeDouble(min = 0.0, max = 1000000.0)
+                public static double teleportationRites_playerCostMultiplier = 1.0;
+
+                @Config.Comment("Multiplier applied to the extra power (distance based or cross-dimension) charged for each teleported " +
+                        "entity that is not a player (creatures, items, etc.). Default: 1.0")
+                @Config.Name("Teleportation Rites - Other Entities Cost Multiplier")
+                @Config.RangeDouble(min = 0.0, max = 1000000.0)
+                public static double teleportationRites_otherEntityCostMultiplier = 1.0;
+
+                @Config.Comment("If true, removes the fixed power cost that teleportation rites require in their data: in the base mod " +
+                        "this is the 3000 power of the Entity Transposition rite (the Waystone rites have none). The extra power " +
+                        "set by the other options of this category is not affected. The change is applied when the rites " +
+                        "are loaded (world load or datapack reload), and the rite description in the book is updated too. Default: false")
+                @Config.Name("Teleportation Rites - Remove Base Power Cost")
+                public static boolean teleportationRites_removeBasePowerCost = false;
+
+                public enum ETeleportationDistanceCostMode {
+                    // No extra power based on distance
+                    NONE,
+
+                    // Linear in the distance in blocks
+                    LINEAR_PER_BLOCK,
+
+                    // Linear in the distance in chunks (blocks / 16)
+                    LINEAR_PER_CHUNK,
+
+                    // Exponential in the distance in chunks (blocks / 16)
+                    EXPONENTIAL_PER_CHUNK,
+
+                    // Exponential in the distance in blocks
+                    EXPONENTIAL_PER_BLOCK,
+                }
+
+            }
+
             public static class PriorIncarnationTweaks {
 
                 @Config.Comment("If true, when player opens a container the Witchery-added NBT for rite of Prior " +
@@ -2441,6 +2561,7 @@ public class ModConfig {
             @Config.Comment("Configuration for patches related to other spell effects")
             @Config.Name("Other Spell Effects Tweaks")
             public static OtherSpellTweaks others;
+
 
             @Config.Comment("Fix crash an Entity (such as Lord of Torment, or Lilith) uses a Spell that has been disabled. " +
                     "As a side effect of enabling this, spell projectiles will have a default size and a random color.")

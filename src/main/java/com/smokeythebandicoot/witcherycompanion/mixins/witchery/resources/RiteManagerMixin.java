@@ -8,6 +8,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.smokeythebandicoot.witcherycompanion.api.CustomRiteApi;
 import com.smokeythebandicoot.witcherycompanion.config.ModConfig;
 import com.smokeythebandicoot.witcherycompanion.patches.rite.ForestationRites;
+import com.smokeythebandicoot.witcherycompanion.utils.TeleportationRiteUtils;
 import net.minecraft.resources.ResourceManager;
 import net.minecraft.util.ResourceLocation;
 import net.msrandom.witchery.resources.RiteManager;
@@ -25,6 +26,7 @@ import java.util.Map;
 /**
  * Mixin:
  * [Tweak] Disable Rite of Prior Incarnation
+ * [Tweak] Teleportation Rites: optionally removes the fixed power cost of the teleportation rites
  * [Feature] Fires a WitcheryContentReloadEvent when rites are updated
  * [Integration] CraftTweaker Custom Rites: custom rites are appended to the rite data that is about to be loaded, and are
  *      not replaced by the copy received from the server when client and server share the RiteManager (singleplayer)
@@ -48,6 +50,15 @@ public abstract class RiteManagerMixin {
             }
         }
         return result;
+    }
+
+    /** Right before the parsed rites are sent to the clients, removes the fixed power cost of teleportation rites (if
+     * enabled), so that both the server and the clients (rite matching, book description) agree on the rite **/
+    @Inject(method = "apply(Ljava/util/Map;Lnet/minecraft/resources/ResourceManager;)V", remap = false,
+            at = @At(value = "INVOKE", remap = false,
+                    target = "Lnet/msrandom/witchery/network/WitcheryNetworkChannel;sendToAll(Lnet/msrandom/witchery/network/WitcheryNetworkPacket;)V"))
+    private void witcherycompanion$removeTeleportationBasePowerCost(Map<ResourceLocation, ? extends JsonElement> value, ResourceManager resourceManager, CallbackInfo ci) {
+        TeleportationRiteUtils.removeBasePowerCost(RiteManager.INSTANCE);
     }
 
     /** Appends the additional forestation rites (see ForestationRites) and the custom rites (see CustomRiteApi) to the rite

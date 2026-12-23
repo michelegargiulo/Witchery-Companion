@@ -191,6 +191,8 @@
     "witchery.rite.effect.RiteEffectPartEarthMixin",
     "witchery.rite.effect.RiteEffectPartEarth.DirectionMixin",
     "witchery.rite.effect.RiteEffectProtectionCircleMixin",
+    "witchery.rite.effect.RiteEffectTeleportEntityMixin",
+    "witchery.rite.effect.RiteEffectTeleportToWaystoneMixin",
     "witchery.rite.RiteConditions.RiteConditionMixin",
     "witchery.rite.Rite.RiteIsMatchCircleGlyphMixin",
     "witchery.rite.RiteMixin",
